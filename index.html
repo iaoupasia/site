@@ -5,7 +5,7 @@
   <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IA ou PAS IA ? Créer, vérifier, fabriquer · RED DROP</title>
 <meta name="description" content="CREATIVE LAB : tu rêves, on crée. TRUST LAB : tu doutes, on vérifie. Le Lab 3D fabrique à ThoFou. RED DROP du 1er au 4 décembre : 10 IAcoins offerts aux 300 premiers. Et toujours le quiz, le calendrier de l’Avent et les bons réflexes contre les arnaques.">
@@ -384,6 +384,7 @@ dialog.page ul li { padding-left:16px; border-left:3px solid var(--rouge); }
 .lien-defi { margin-top:14px; }
 .defi-revele .tampon-rapport { font-size:1.05rem; transform:rotate(-2deg); }
 </style>
+<script defer src="/parcours-boutique.js"></script>
 </head>
 <body>
 <canvas id="ciel" aria-hidden="true"></canvas>
@@ -497,7 +498,7 @@ dialog.page ul li { padding-left:16px; border-left:3px solid var(--rouge); }
     <a class="logo logo-petit" href="#haut" aria-label="IA ou PAS IA ?, retour en haut"><span class="ia">IA ou </span><span class="pas">PAS IA ?</span></a>
     <a class="bouton bouton-petit" href="#rejoindre">Rejoindre</a>
     <nav class="onglets" aria-label="Sections du site">
-      <a href="#red-drop">RED DROP</a><a href="#trust-challenge">Trust Challenge</a><a href="#creative-lab">Créer</a><a href="#trust-lab">Vérifier</a><a href="#ia-coins">IAcoins</a><a href="#lab">Boutique 3D</a><a href="#pros">Pros &amp; commerçants</a><a href="#a-venir">Bientôt</a><a href="#quiz">Quiz</a><a href="#avent">Calendrier de l’Avent</a><a href="#pere-noel">Le Père Noël te répond</a><a href="#arnaques">Arnaques à l’IA</a><a href="#rejoindre">Parrainage</a><a href="#accompagnement">Accompagnement</a><a href="#confiance">Confiance</a><a href="#histoire">Notre histoire</a>
+      <a href="#red-drop">RED DROP</a><a href="#trust-challenge">Trust Challenge</a><a href="#creative-lab">Créer</a><a href="#trust-lab">Vérifier</a><a href="#ia-coins">IAcoins</a><a href="/catalogue.html">Boutique</a><a href="#lab">Boutique 3D</a><a href="#pros">Pros &amp; commerçants</a><a href="#a-venir">Bientôt</a><a href="#quiz">Quiz</a><a href="#avent">Calendrier de l’Avent</a><a href="#pere-noel">Le Père Noël te répond</a><a href="#arnaques">Arnaques à l’IA</a><a href="#rejoindre">Parrainage</a><a href="#accompagnement">Accompagnement</a><a href="#confiance">Confiance</a><a href="#histoire">Notre histoire</a>
     </nav>
   </header>
   <a class="bandeau" id="bandeau" href="#avent" hidden></a>
@@ -631,6 +632,8 @@ dialog.page ul li { padding-left:16px; border-left:3px solid var(--rouge); }
             <option>Retouche photo IA (dès 10 IAcoins)</option>
             <option>PAS IA : retouche humaine (dès 9,90 €, sur devis)</option>
             <option>Voix ou Motion : prévenez-moi à l’ouverture</option>
+            <option>Voix off — demande de devis</option>
+            <option>Clip court — demande de devis</option>
           </select></label>
           <label>Ton idée<textarea name="idee" maxlength="600" required placeholder="Un phare breton sous les étoiles, en style cinéma…"></textarea></label>
           <label>Ton style<select name="style"><option>Naturel</option><option>Manga</option><option>Cinéma</option><option>Fantasy</option><option>Mode</option><option>Humour</option><option>Surprends-moi</option></select></label>
@@ -825,6 +828,10 @@ dialog.page ul li { padding-left:16px; border-left:3px solid var(--rouge); }
             <option>Diagnostic offert de 30 minutes</option>
             <option>Session découverte de 2 h (10 €)</option>
             <option>Coaching sur mesure</option>
+            <option>Palier 100 € — demande d’informations</option>
+            <option>Palier 300 € — demande d’informations</option>
+            <option>VIP — demande d’informations</option>
+            <option>GOLD — demande d’informations</option>
             <option>Visuels ou vidéo pour mon activité</option>
             <option>TRUST LAB Pro</option>
             <option>Une pièce du Lab 3D pour ma vitrine</option>
@@ -1245,7 +1252,7 @@ function dejaVu() { try { return sessionStorage.getItem('iaoupasia.vu') === '1';
 function montrerSite(anime) {
   if (ouvert) return; ouvert = true;
   try { sessionStorage.setItem('iaoupasia.vu', '1'); } catch (e) {}
-  function bascule() { seuil.hidden = true; site.hidden = false; window.scrollTo(0, 0); caseCourante = -1; majAvent(); routeur(); }
+  function bascule() { seuil.hidden = true; site.hidden = false; caseCourante = -1; majAvent(); routeur(); var cible = d.getElementById(location.hash.slice(1)); if (cible) cible.scrollIntoView(); else if (!location.hash) window.scrollTo(0, 0); }
   if (!anime || calme) { bascule(); return; }
   $('#seuil-date').textContent = fr('Les portes sont ouvertes !');
   seuil.classList.add('ouvre');
@@ -1509,11 +1516,12 @@ function soumettre(f) {
     if (!jeu) { montrerParrainage(); r.appendChild(el('p', '', 'Ton code de parrainage : ' + D.code + '. Partage ton lien : ' + C.site + '?p=' + D.code)); }
   });
 }
-/* Les boutons déclenchent tout au clic : aucune page ne se recharge, rien ne part ailleurs que prévu. */
-function declencher(f) { if (!f) return; if (f.id === 'f-noel') noel(f); else if (f.getAttribute('data-envoi')) soumettre(f); }
-d.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('form .bouton') : null; if (b) { ev.preventDefault(); declencher(b.closest('form')); } });
-d.addEventListener('keydown', function (ev) { var c = ev.target; if (ev.key === 'Enter' && c.tagName === 'INPUT' && c.type !== 'checkbox' && c.form) { ev.preventDefault(); declencher(c.form); } });
-d.addEventListener('submit', function (ev) { ev.preventDefault(); });
+d.addEventListener('submit', function (ev) {
+  var f = ev.target;
+  if (f.id !== 'f-noel' && !f.hasAttribute('data-envoi')) return;
+  ev.preventDefault();
+  if (f.id === 'f-noel') noel(f); else soumettre(f);
+});
 $$('.fermer').forEach(function (b) { b.addEventListener('click', function () { var g = b.closest('dialog'); if (g.close) g.close(); else g.removeAttribute('open'); }); });
 $$('a[data-interet]').forEach(function (a) { a.addEventListener('click', function () { $$('#f-rejoindre input[name=interets]').forEach(function (i) { if (i.value === a.dataset.interet) i.checked = true; }); }); });
 
@@ -1651,7 +1659,11 @@ function envoyer(f) {
   c.onclick = function () { try { navigator.clipboard.writeText(texte).then(function () { c.textContent = 'Copié'; }, function () {}); } catch (e) {} };
   r.appendChild(c);
 }
-d.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('form[data-demande] .bouton') : null; if (b) { ev.preventDefault(); envoyer(b.closest('form')); } });
+d.addEventListener('submit', function (ev) {
+  if (!ev.target.matches('form[data-demande]')) return;
+  ev.preventDefault();
+  envoyer(ev.target);
+});
 })();
 </script>
 
@@ -1707,6 +1719,6 @@ d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#defi
 montrer();
 })();
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
+
 </body>
 </html>
