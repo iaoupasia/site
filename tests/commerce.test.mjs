@@ -67,3 +67,37 @@ test("un webhook signé non pertinent reçoit 200 sans commande", async () => {
   assert.equal(response.status, 200);
   assert.equal((await response.json()).ignored, true);
 });
+
+
+test("aucune ouverture meme avec Stripe configure sans feu vert final", async () => {
+  const valid = {
+    ENABLE_REAL_PAYMENTS:"true", SELLER_READY:"true",WITHDRAWAL_READY:"true",
+    DB:{},RESEND_API_KEY:"secret",RESEND_FROM:"test@notification.iaoupasia.com",
+    ATELIER_EMAIL:"atelier@iaoupasia.com",STRIPE_SECRET_KEY:"sk_live_example",
+    STRIPE_WEBHOOK_SECRET:"whsec_example",PUBLIC_BASE_URL:"https://www.iaoupasia.com",
+    CGV_URL:"https://www.iaoupasia.com/conditions-vente.html",CGV_VERSION:"v1",
+    PRICES_JSON:JSON.stringify({"lutin-etoile":"price_good", "inconnu":"price_other"})
+  };
+  assert.equal(checkoutReady(valid), false);
+  assert.equal((await (await catalogue({env:valid})).json()).checkoutEnabled, false);
+  const approved={...valid,CHECKOUT_VALIDATED:"true"};
+  assert.equal(checkoutReady(approved), true);
+  const status=await (await catalogue({env:approved})).json();
+  assert.equal(status.open,true);
+  assert.deepEqual(status.availableSkus,["lutin-etoile"]);
+  const declined=await checkout({request:request("/api/checkout",{
+    sku:"inconnu",quantity:1,delivery:"pickup",cgvAccepted:true
+  }),env:approved});
+  assert.equal(declined.status,409);
+});
+
+test("une URL de CGV non officielle interdit les paiements",() => {
+  assert.equal(checkoutReady({
+    ENABLE_REAL_PAYMENTS:"true",SELLER_READY:"true",WITHDRAWAL_READY:"true",
+    CHECKOUT_VALIDATED:"true",DB:{},RESEND_API_KEY:"resend",RESEND_FROM:"x@notification.iaoupasia.com",
+    ATELIER_EMAIL:"atelier@iaoupasia.com",STRIPE_SECRET_KEY:"sk_live_example",
+    STRIPE_WEBHOOK_SECRET:"whsec_example",PUBLIC_BASE_URL:"https://www.iaoupasia.com",
+    CGV_URL:"https://third-party.invalid/terms",CGV_VERSION:"v1",
+    PRICES_JSON:'{"lutin-etoile":"price_good"}'
+  }),false);
+});
