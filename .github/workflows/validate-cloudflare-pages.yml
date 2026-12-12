@@ -17,6 +17,8 @@ jobs:
           persist-credentials: false
       - name: Tester Stripe et retractation sans paiement réel
         run: npm test
+      - name: Compiler les fonctions Cloudflare (Wrangler)
+        run: npx --yes wrangler@4 pages functions build functions --outdir .pages-bundle
       - name: Construire la production Cloudflare (simulation)
         env:
           CF_PAGES: "1"
