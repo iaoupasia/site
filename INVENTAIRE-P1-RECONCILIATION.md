@@ -1,6 +1,6 @@
 # P1 — Inventaire de réconciliation pour l’issue #4
 
-**État du 12 décembre 2026.** Base publique auditée : `main` à `4eca002b7f8a120d3459dc702d8eaacf9f576163`. L’inventaire de cette base est disponible ci-dessous. La concordance avec Work reste à établir sur les sources du 11 décembre.
+**État du 12 décembre 2026.** Base publique auditée : `main` à `4eca002b7f8a120d3459dc702d8eaacf9f576163`. Le déploiement privé Netlify accessible correspond au commit historique `5b51f9da11c81a6f40e928fa3c4119121576be1d`. La comparaison avec ce déploiement est terminée. La branche locale et le livrable Work complet restent à retrouver.
 
 ## Sources et différences établies
 
@@ -11,7 +11,26 @@
 | [PR #3](https://github.com/iaoupasia/site/pull/3) | Intégrée (`9f5dc42`). 10 fichiers. Trois fiches consultables, trois SKU autorisés par le code de paiement et garde-fous du checkout. |
 | Quatre branches de travail distantes | Toutes ancêtres de `main` au moment de l’audit. Aucun commit supplémentaire sur ces branches. |
 | Branche Work `p1-version-privee` | Non retrouvée dans l’espace Cloud de cette reprise ni dans les références distantes. |
-| Aperçu Netlify du 11 décembre | Accès réservé aux comptes invités. Le dépôt ne permet pas de reconstituer à lui seul l’arborescence ou le journal de tests privés. |
+| Déploiement privé Netlify du 11 décembre | Vérifié dans le tableau de bord authentifié : Git, branche `main` au commit `5b51f9d`. Le manifeste de déploiement contient deux fichiers, `index.html` et `apercu.jpg`. |
+| Version commerciale Netlify du 11 décembre | Tâche démarrée sur `5b51f9d`, interrompue avant génération de l’aperçu. L’historique consulté montre l’inventaire de l’existant et des échanges de cadrage. Netlify indique qu’aucun aperçu n’a été généré pour cette version. Le filtre des versions archivées ne renvoie aucune version. |
+
+## Concordance avec le déploiement privé accessible
+
+La [comparaison Git](https://github.com/iaoupasia/site/compare/5b51f9da11c81a6f40e928fa3c4119121576be1d...4eca002b7f8a120d3459dc702d8eaacf9f576163) confirme que `5b51f9d` est un ancêtre de la base auditée. Depuis ce commit, 30 fichiers ont été ajoutés et `index.html` a été modifié. Aucun chemin du déploiement historique n’a été supprimé ou renommé. Le blob d’`apercu.jpg` est identique. Le diff du HTML historique représente 27 lignes ajoutées et 14 retirées, principalement pour le référencement, les entrées vers le catalogue et le studio, les offres supplémentaires, la rétractation et la gestion des formulaires.
+
+| Élément | Déploiement privé `5b51f9d` | `main` à `4eca002` |
+| --- | --- | --- |
+| Pages | 1 page HTML, 16 sections dans l’accueil et quatre dialogues légaux | Accueil et sections conservés. 7 pages HTML supplémentaires |
+| Catalogue et familles | Lab 3D, Creative Lab, Trust Lab et offres professionnelles présentés dans l’accueil. Aucun catalogue à six familles dans le manifeste | Catalogue distinct à six familles, studio et simulation 3D |
+| Lab 3D | Lanterne Atlas 49 €, lentilles 15 € et 19 €, Grand Père Noël 20 cm 24,90 €, bonhomme de neige et sur-mesure sur devis. Plans gratuits annoncés, galerie d’atelier vide | Mêmes offres et tarifs historiques. Simulation de remise et trois fiches de figurines ajoutées |
+| Offres professionnelles | Diagnostic offert, session de 2 h à 10 € par commerce, coaching sur devis et prestations audiovisuelles déjà visibles | Offres historiques conservées. Paliers 100 €, 300 €, VIP et GOLD ajoutés avec détails à confirmer. Le cadrage commercial du 11 décembre décrit des prestations supplémentaires qui restent à rapprocher du livrable Work |
+| Parcours | Navigation et formulaires historiques dans l’accueil. Journal des 10 parcours Work absent du déploiement | Formulaires historiques conservés. Dix présélections du catalogue supplémentaires |
+| Paiement | Aucun lien Stripe TEST dans les deux fichiers déployés. Achat IAcoins désactivé | Trois liens Stripe TEST dans une page dédiée. Checkout réel verrouillé. Aucun des six liens supplémentaires annoncés n’a été retrouvé |
+| Visuels et vidéos | Image d’aperçu et illustrations intégrées dans l’accueil. Aucun fichier vidéo dans le manifeste. Visuels d’impression annoncés | Aperçu et illustrations historiques conservés, clip public ajouté. Fichiers et droits des médias Work non établis |
+| Noël et variantes | Calendrier et carte interactive. Le déploiement ne contient pas les fiches du Lutin, du Gardien ni de la Fée, ni la finition luminescente ou son tarif | Les trois fiches ajoutées ne permettent pas de déterminer les prix ou variantes du livrable Work. L’écart éventuel sur le Lutin reste à vérifier |
+| Retrait, livraison et légal | Retrait à Thorigné-Fouillard, expédition métropolitaine et envoi des packs par e-mail annoncés. Mentions légales, confidentialité, règlement et charte dans l’accueil | Simulation France, Belgique, Suisse et retrait sous réserve de confirmation. Rétractation Cloudflare ajoutée et actuellement indisponible en ligne. CGV finales et médiation Work à retrouver |
+
+Les éléments du 11 décembre uniquement annoncés dans la passation restent **non vérifiables** à partir de ce déploiement. La liste des 16 pages, le relevé des 10 tests et les 9 liens Stripe TEST exigent toujours la branche Work ou son export. Aucun fichier historique manquant à réintégrer n’a été identifié dans le manifeste vérifié.
 
 ## Pages et surfaces publiques
 
@@ -103,7 +122,8 @@ Les trois fiches Stripe partagent la limite de quantité de 1 à 3, le retrait s
 ## Contrôles de la base
 
 - `npm test` : 8 réussis. Build production et build aperçu réussis. L’aperçu émet `X-Robots-Tag: noindex, nofollow`.
+- Comparaison locale en Chromium mobile des deux révisions de l’accueil, avec date de décembre fixe et réseau intercepté : navigation, 16 sections, formulaires, IAcoins verrouillés, présélection 3D et validation sans envoi, zoom Trust Challenge, quiz, calendrier, carte du Père Noël et confidentialité. Les vérifications passent sur les deux révisions. Ce sont des contrôles de régression de cette reprise.
 - Contrôles Chromium en production : six familles et largeur mobile du catalogue, dix présélections, prix et boutons de paiement masqués pour les trois fiches, quatre articles × cinq remises dans le simulateur, dialogue de confidentialité, chargement des métadonnées du clip et affichage de l’indisponibilité de la rétractation.
 - Les huit pages HTML, l’aperçu JPEG et le MP4 répondent HTTP 200 en production. Les trois API de lecture indiquent que les achats et la rétractation en ligne sont indisponibles.
 - CI sur la base auditée : [validation Cloudflare](https://github.com/iaoupasia/site/actions/runs/49022351351) et [surveillance publique](https://github.com/iaoupasia/site/actions/runs/49022351396) réussies.
-- Les différences privées restent à établir par comparaison des fichiers et des parcours avec la version Work d’origine. La validation de l’issue dépend de cette comparaison et des tests de bout en bout en mode TEST. Les données, médias et preuves privés restent dans un espace privé.
+- Les différences avec le déploiement privé accessible sont documentées ci-dessus. La comparaison avec le livrable Work complet reste à établir sur sa source d’origine. La validation de l’issue dépend de cette comparaison et des tests de bout en bout en mode TEST. Les données, médias et preuves privés restent dans un espace privé.
