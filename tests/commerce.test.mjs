@@ -101,3 +101,70 @@ test("une URL de CGV non officielle interdit les paiements",() => {
     PRICES_JSON:'{"lutin-etoile":"price_good"}'
   }),false);
 });
+
+
+test("webhook de commande signe : enregistrement et emails envoyes une seule fois", async t => {
+  const storage=new Map();
+  const notifications=[];
+  const oldFetch=globalThis.fetch;
+  globalThis.fetch=async (url,options) => {
+    if(url!=="https://api.resend.com/emails") throw Error("Unexpected network call");
+    notifications.push({url,body:JSON.parse(options.body),key:options.headers["Idempotency-Key"]});
+    return new Response(JSON.stringify({id:"email_"+notifications.length}),{
+      status:200,headers:{"content-type":"application/json"}
+    });
+  };
+  t.after(()=>{globalThis.fetch=oldFetch;});
+  const DB={
+    prepare(sql){
+      return {
+        bind(...args){
+          return {
+            async run(){
+              if(sql.startsWith("INSERT OR IGNORE")) {
+                if(!storage.has(args[0])) storage.set(args[0],{customer_ack_sent:0,atelier_notice_sent:0});
+              } else if(sql.includes("customer_ack_sent=1")) {
+                storage.get(args[0]).customer_ack_sent=1;
+              } else if(sql.includes("atelier_notice_sent=1")) {
+                storage.get(args[0]).atelier_notice_sent=1;
+              } else throw Error("Unrecognized SQL in test: "+sql);
+              return {success:true};
+            },
+            async first(){return storage.get(args[0]);}
+          };
+        }
+      };
+    }
+  };
+  const secret="testing-key";
+  const event={
+    id:"evt_signed_123", type:"checkout.session.completed",livemode:true,
+    data:{object:{
+      id:"cs_live_test123",payment_status:"paid",currency:"eur",
+      amount_total:2990,customer_details:{email:"client@example.com"},
+      metadata:{sku:"lutin-etoile",quantity:"1",cgv_version:"test-2026"}
+    }}
+  };
+  const payload=JSON.stringify(event);
+  const ts=Math.floor(Date.now()/1000);
+  const sig=createHmac("sha256",secret).update(ts+"."+payload).digest("hex");
+  const invoke=()=>webhook({
+    request:new Request("https://www.iaoupasia.com/api/stripe-webhook",{
+      method:"POST",body:payload,headers:{"stripe-signature": "t="+ts+",v1="+sig}
+    }),
+    env:{DB,STRIPE_WEBHOOK_SECRET:"whsec_"+secret,RESEND_API_KEY:"fake-key",
+      RESEND_FROM:"facturation@notification.iaoupasia.com",ATELIER_EMAIL:"atelier@iaoupasia.com"}
+  });
+  const result1=await invoke();
+  assert.equal(result1.status,200);
+  assert.equal((await result1.json()).saved,true);
+  assert.equal(storage.size,1);
+  assert.equal(storage.get("cs_live_test123").customer_ack_sent,1);
+  assert.equal(storage.get("cs_live_test123").atelier_notice_sent,1);
+  assert.equal(notifications.length,2);
+  assert.equal(notifications[0].body.to[0],"client@example.com");
+  assert.equal(notifications[1].body.to[0],"atelier@iaoupasia.com");
+  const result2=await invoke();
+  assert.equal(result2.status,200);
+  assert.equal(notifications.length,2,"Aucun doublon d'e-mail sur une relivraison de webhook");
+});
