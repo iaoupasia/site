@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /boutique-test.html
+Disallow: /commande-confirmee.html
+
+Sitemap: https://www.iaoupasia.com/sitemap.xml
