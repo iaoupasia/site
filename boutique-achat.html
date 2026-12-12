@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IA OU PAS IA : préparez une commande de figurines 3D de Noël. Retrait sur rendez-vous et paiement sécurisé Stripe après ouverture.">
+  <title>Commande figurines 3D — IA OU PAS IA ?</title>
+  <link rel="stylesheet" href="/catalogue.css">
+  <style>
+    :root{color-scheme:dark}
+    main{max-width:780px;padding-bottom:50px}
+    .lead{max-width:720px;color:#ded6d9}
+    .panel{background:#1b1419;border:1px solid #6c3443;border-radius:20px;padding:clamp(18px,4vw,36px);margin:24px 0}
+    label{display:block;font-weight:650;margin-bottom:8px}
+    input[type=number]{background:#100d12;border:1px solid #9a6d7b;border-radius:8px;color:#fff;padding:12px;width:110px;font:inherit}
+    input[type=checkbox]{width:18px;height:18px;margin-right:8px;accent-color:#e32b3c}
+    .action{border:0;font:inherit;cursor:pointer}
+    .action:disabled{opacity:.5;cursor:not-allowed}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}
+    .price{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:800;margin:8px 0}
+    .small{color:#d4c6ca;font-size:.95rem}
+    .help{border-left:4px solid #d93b50;background:#321923;padding:12px 16px}
+    .error{color:#ffd4d7}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+    .summary{padding:10px 0}
+    .foot{font-size:.92rem;color:#d4c6ca}
+    #payment-area[hidden]{display:none}
+  </style>
+</head>
+<body>
+<header><a href="/">IA ou <strong>PAS IA ?</strong></a> · <a href="/catalogue.html">Retour à la boutique</a></header>
+<main>
+  <p class="eyebrow">LAB 3D • Noël 2026</p>
+  <h1 id="title">Votre figurine 3D</h1>
+  <p class="lead" id="description">Découvrez les créations de l'atelier. Aucune commande n'est enregistrée avant la confirmation du paiement par Stripe.</p>
+  <div class="panel">
+    <p class="eyebrow">Article</p>
+    <p id="product-name"><strong>Chargement…</strong></p>
+    <p class="price" id="unit-price">—</p>
+    <p class="small" id="sku"></p>
+    <p class="help">Retrait gratuit sur rendez-vous, après confirmation de l'atelier. Les livraisons ne sont pas encore proposées au paiement en ligne.</p>
+    <p id="availability" role="status" aria-live="polite">Vérification de la disponibilité de la commande…</p>
+    <form id="checkout" hidden>
+      <label for="quantity">Quantité (maximum 3)</label>
+      <input id="quantity" name="quantity" type="number" min="1" max="3" value="1" required>
+      <div class="summary"><strong>Total estimé à payer :</strong> <span id="total">—</span> · Retrait gratuit</div>
+      <p class="small">Le prix définitif sera présenté sur la page de paiement sécurisée Stripe avant toute validation.</p>
+      <label><input id="cgv-accepted" type="checkbox" required> J'ai lu et j'accepte les <a id="cgv-link" href="/catalogue.html">conditions générales de vente</a>.</label>
+      <div class="actions">
+        <button id="submit" class="action" disabled type="submit">Payer en sécurité avec Stripe</button>
+        <a href="mailto:labrech44@iaoupasia.com?subject=Question%20sur%20une%20figurine%203D">Poser une question</a>
+      </div>
+    </form>
+    <div id="fallback">
+      <a id="request-email" class="action" href="mailto:labrech44@iaoupasia.com?subject=Disponibilite%20figurine%203D">Demander disponibilité et délai</a>
+      <p class="small">La préparation d'une demande par e-mail ne constitue ni une réservation garantie ni une vente.</p>
+    </div>
+    <p id="message" role="alert" class="error" hidden></p>
+  </div>
+  <p class="foot">
+    <a href="/retractation.html">Renoncer au contrat ici</a> ·
+    <a href="/#mentions">Mentions légales</a> ·
+    <a href="mailto:labrech44@iaoupasia.com">Service client</a>
+  </p>
+</main>
+<script>
+(() => {
+  const products = {
+    "gardien-temps": {
+      name: "Le Gardien du Temps", amount: 2990,
+      description: "Création imprimée en 3D inspirée des histoires de Noël de Thorigné-Fouillard. Disponibilité et finition confirmées avant la préparation."
+    },
+    "lutin-etoile": {
+      name: "Le Lutin Étoilé", amount: 2990,
+      description: "Une figurine 3D du conte de Noël. Retrait sur rendez-vous après confirmation de l'atelier."
+    },
+    "fee-cyber-noel": {
+      name: "Fée Cyber-Magique de Noël", amount: 3990,
+      description: "Une figurine 3D féerique préparée par notre atelier. Retrait sur rendez-vous après confirmation."
+    }
+  };
+  const sku = new URLSearchParams(location.search).get("produit") || "";
+  const product = Object.hasOwn(products,sku) ? products[sku] : null;
+  const $ = id => document.getElementById(id);
+  const euro = cents => (cents/100).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+  const form=$("checkout"),button=$("submit"),qty=$("quantity"),terms=$("cgv-accepted");
+  if (!product) {
+    $("title").textContent="Référence indisponible";
+    $("product-name").textContent="Ce produit n'est pas proposé dans le catalogue.";
+    $("availability").textContent="Choisissez un article depuis la boutique.";
+    $("fallback").hidden=true;
+    return;
+  }
+  $("title").textContent=product.name;
+  $("description").textContent=product.description;
+  $("product-name").textContent=product.name;
+  $("unit-price").textContent=euro(product.amount);
+  $("sku").textContent="Référence : "+sku;
+  $("request-email").href="mailto:labrech44@iaoupasia.com?subject="+encodeURIComponent("Disponibilité : "+product.name);
+  const updateTotal=()=>{ $("total").textContent=euro(product.amount*Number(qty.value||1)); button.disabled=!terms.checked||!form.dataset.ready||!qty.checkValidity(); };
+  qty.addEventListener("input", updateTotal);
+  terms.addEventListener("change", updateTotal);
+  updateTotal();
+  fetch("/api/catalogue-state",{headers:{accept:"application/json"},cache:"no-store"})
+    .then(async r=>{if(!r.ok)throw Error("Etat du catalogue indisponible");return r.json()})
+    .then(state=>{
+      if(!state.checkoutEnabled || !state.availableSkus?.includes(sku) || !state.cgvUrl) {
+        $("availability").textContent=state.message||"Les paiements en ligne ne sont pas encore ouverts pour cette référence.";
+        return;
+      }
+      $("cgv-link").href=state.cgvUrl;
+      $("availability").textContent="Paiement disponible pour ce produit. Retrait sur rendez-vous uniquement.";
+      form.hidden=false;$("fallback").hidden=true;form.dataset.ready="1";updateTotal();
+    })
+    .catch(()=>{ $("availability").textContent="La boutique ne peut pas confirmer l'ouverture des paiements. Vous pouvez nous contacter par e-mail."; });
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(button.disabled || !form.dataset.ready)return;
+    button.disabled=true;
+    $("message").hidden=false;
+    $("message").textContent="Préparation de la page Stripe…";
+    try{
+      const response=await fetch("/api/checkout",{
+        method:"POST",headers:{"content-type":"application/json"},
+        body:JSON.stringify({sku,quantity:Number(qty.value),delivery:"pickup",cgvAccepted:terms.checked})
+      });
+      const data=await response.json();
+      if(!response.ok||!data.checkoutUrl||!data.checkoutUrl.startsWith("https://checkout.stripe.com/")) throw Error(data.error||"Paiement indisponible");
+      location.assign(data.checkoutUrl);
+    }catch(error){
+      $("message").textContent="Paiement non lancé : "+error.message+". Aucun débit effectué depuis cette page.";
+      updateTotal();
+    }
+  });
+})();
+</script>
+</body></html>
