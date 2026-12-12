@@ -24,6 +24,7 @@ for (const folder of ['assets', 'public-media']) {
   }
 }
 // Preview deployments must not be indexed; production pages remain indexable.
-if (process.env.CONTEXT !== 'production') {
+const isProduction = process.env.CONTEXT === 'production' || (process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH === 'main');
+if (!isProduction) {
   await writeFile(new URL('_headers', output), '/*\n  X-Robots-Tag: noindex, nofollow\n');
 }
