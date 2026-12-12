@@ -1,9 +1,22 @@
 import { reply, fail, jsonBody, sameOrigin, clean } from "../../lib/commerce-http.js";
 
+const approvedPhysicalSkus = new Set(["gardien-temps", "lutin-etoile", "fee-cyber-noel"]);
+
+function validCgvUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" &&
+      ["iaoupasia.com", "www.iaoupasia.com"].includes(url.hostname);
+  } catch {
+    return false;
+  }
+}
 export function checkoutReady(env) {
   return env.ENABLE_REAL_PAYMENTS === "true" &&
     env.SELLER_READY === "true" &&
     env.WITHDRAWAL_READY === "true" &&
+    env.CHECKOUT_VALIDATED === "true" &&
+    validCgvUrl(env.CGV_URL) &&
     !!(env.DB && env.RESEND_API_KEY && env.RESEND_FROM && env.ATELIER_EMAIL &&
       env.STRIPE_SECRET_KEY?.startsWith("sk_live_") &&
       env.STRIPE_WEBHOOK_SECRET?.startsWith("whsec_") &&
@@ -19,6 +32,7 @@ export async function onRequestPost({ request, env }) {
   try { body = await jsonBody(request); } catch { return fail("Demande invalide.", 400); }
   if (body.cgvAccepted !== true) return fail("Vous devez accepter les CGV avant de commander.", 400);
   const sku = clean(body.sku, 70);
+  if (!approvedPhysicalSkus.has(sku)) return fail("Référence non ouverte aux achats en ligne.", 409);
   const quantity = body.quantity;
   if (!/^[a-z0-9_-]{2,70}$/.test(sku) || !Number.isInteger(quantity) || quantity < 1 || quantity > 3) {
     return fail("Produit ou quantité invalide.", 400);

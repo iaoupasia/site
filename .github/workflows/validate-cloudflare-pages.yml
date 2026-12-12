@@ -28,6 +28,7 @@ jobs:
           node scripts/build-preview.mjs
           test -s dist/index.html
           test -s dist/catalogue.html
+          test -s dist/boutique-achat.html
           test -s dist/studio-multimedia.html
           test -s dist/retractation.html
           test -s dist/commande-confirmee.html
