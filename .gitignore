@@ -1,1 +1,5 @@
 /dist/
+/.work-private-audit/
+/.work-private/
+*.bundle
+compte-rendu-work-11-decembre.md
