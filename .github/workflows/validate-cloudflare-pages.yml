@@ -1,7 +1,7 @@
 name: Verifier le site avant publication
 on:
   push:
-    branches: [main]
+    branches: [main, p1-cloudflare-paiements-securises]
   pull_request:
 
 permissions:
