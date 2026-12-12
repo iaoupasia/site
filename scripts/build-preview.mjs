@@ -23,6 +23,8 @@ for (const folder of ['assets', 'public-media']) {
     if (error.code !== 'ENOENT') throw error;
   }
 }
+// Billable Worker invocations are limited to /api routes; static pages and media remain static.
+await writeFile(new URL("_routes.json", output), JSON.stringify({ version: 1, include: ["/api/*"], exclude: [] }, null, 2));
 // Preview deployments must not be indexed; production pages remain indexable.
 const isProduction = process.env.CONTEXT === 'production' || (process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH === 'main');
 if (!isProduction) {

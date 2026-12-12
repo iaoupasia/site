@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renoncer au contrat ici — IA ou PAS IA ?</title>
+<meta name="description" content="Envoyez gratuitement votre déclaration de rétractation à IA OU PAS IA et obtenez un accusé de réception.">
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
+*{box-sizing:border-box}body{margin:0;background:#0d0a10;color:#fff}
+main,header,footer{max-width:740px;margin:auto;padding:20px}
+header{border-bottom:1px solid #49313a;display:flex;justify-content:space-between;align-items:center;gap:12px}
+a{color:#ffd7e0}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1}h1 span{color:#ff4756}
+p,.help{color:#d7cdd2}
+form{padding:24px;background:#1d171e;border:1px solid #693845;border-radius:20px}
+label{display:block;font-weight:650;margin:15px 0 6px}
+input,textarea{width:100%;padding:13px;font:inherit;color:#fff;background:#151118;border:1px solid #886d78;border-radius:9px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #ffbdc7;outline-offset:3px}
+button{margin:25px 0 3px;padding:14px 20px;font:inherit;font-weight:800;background:#e52d3a;color:#fff;border:0;border-radius:9px;cursor:pointer}
+button:disabled{opacity:.5}
+aside,#result{padding:16px;border:1px solid #6b4850;border-radius:12px;margin:20px 0}
+#result{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{border-top:1px solid #49313a;margin-top:35px;font-size:.95rem}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
+<body>
+<header><a href="/"><strong>IA OU PAS IA ?</strong></a><a href="/catalogue.html">Boutique</a></header>
+<main><p>Service gratuit • Droit des consommateurs</p>
+<h1><span>Renoncer au contrat ici</span></h1>
+<p>Ce formulaire permet d'exprimer sans justification votre volonté de vous rétracter d'une commande en ligne, sous réserve des règles légales applicables. Votre demande sera datée et son contenu accusé réception par courriel lorsque le service est disponible.</p>
+<aside>Vous pouvez également adresser votre déclaration à <a href="mailto:labrech44@iaoupasia.com">labrech44@iaoupasia.com</a>. Les exceptions légales, notamment pour certains biens personnalisés ou contenus numériques sous conditions, nécessitent une analyse au cas par cas.</aside>
+<p id="online-status" role="status" aria-live="polite">Vérification de la disponibilité du formulaire…</p>
+<form id="withdrawal">
+<label for="fullname">Nom et prénom *</label><input id="fullname" name="fullname" required minlength="3" maxlength="150" autocomplete="name">
+<label for="email">Adresse e-mail pour recevoir l'accusé *</label><input id="email" name="email" type="email" required maxlength="254" autocomplete="email">
+<label for="orderRef">Commande ou contrat à identifier *</label><input id="orderRef" name="orderRef" required minlength="3" maxlength="150" placeholder="Numéro et date de commande, produit concerné">
+<label for="details">Précisions facultatives</label><textarea id="details" name="details" rows="4" maxlength="1500" placeholder="Articles concernés ou indications utiles (sans obligation de justifier votre décision)"></textarea>
+<input name="website" type="text" autocomplete="off" tabindex="-1" style="position:absolute;left:-10000px" aria-hidden="true">
+<p class="help">En cliquant sur le bouton ci-dessous, vous transmettez votre décision de rétractation à IA OU PAS IA.</p>
+<button type="submit" id="send">Confirmer la rétractation</button>
+</form>
+<div id="result" role="status" aria-live="polite" hidden></div></main>
+<footer><a href="/">Retour au site</a> · Contact : <a href="mailto:labrech44@iaoupasia.com">labrech44@iaoupasia.com</a></footer>
+<script>
+const onlineStatus = document.getElementById('online-status');
+const sendButton = document.getElementById('send');
+sendButton.disabled = true;
+fetch('/api/retractation', { headers: { accept: 'application/json' } })
+  .then(async r => { if (!r.ok) throw Error(); return r.json(); })
+  .then(data => {
+    sendButton.disabled = !data.available;
+    onlineStatus.textContent = data.available
+      ? 'Service de rétractation en ligne disponible.'
+      : 'Formulaire en ligne indisponible : envoyez votre déclaration par e-mail à labrech44@iaoupasia.com.';
+  })
+  .catch(() => {
+    sendButton.disabled = true;
+    onlineStatus.textContent = 'Formulaire en ligne indisponible : envoyez votre déclaration par e-mail à labrech44@iaoupasia.com.';
+  });
+document.getElementById('withdrawal').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.currentTarget,button=document.getElementById('send'),out=document.getElementById('result');
+  button.disabled=true;out.hidden=false;out.textContent="Enregistrement en cours…";
+  const data=Object.fromEntries(new FormData(f).entries());
+  try{
+    const res=await fetch('/api/retractation',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
+    const body=await res.json();
+    if(!res.ok)throw Error(body.error||'Service temporairement indisponible');
+    out.textContent='Déclaration reçue.\nRéférence : '+body.reference+'\nDate et heure (UTC) : '+body.receivedAt+
+      (body.acknowledgmentSent?'\nAccusé envoyé par courriel.':'\nIMPORTANT : accusé par courriel non confirmé.')+
+      (body.warning?'\n'+body.warning:'')+'\nConservez ces informations.';
+    f.reset();
+  }catch(err){
+    out.textContent='Envoi non confirmé : '+err.message+'\nVous pouvez envoyer votre déclaration directement à labrech44@iaoupasia.com.';
+  }finally{button.disabled=false;}
+});
+</script></body></html>
