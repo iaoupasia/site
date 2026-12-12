@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez nos créations multimédias assistées par IA : clips musicaux, images, voix et récits sur mesure. Exemple : Pourquoi toi ? par l'artiste virtuel Aksel Bgayet.">
+  <meta name="theme-color" content="#09090b">
+  <title>Studio multimédia – Clips, voix, images | IA ou PAS IA ?</title>
+  <style>
+    :root{color-scheme:dark;--bg:#09090b;--panel:#17171d;--red:#e32c35;--white:#f9f8f6;--muted:#c7c1c6}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 70% 8%,#3a101b,transparent 42%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
+    a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{border-bottom:1px solid #514047;background:#08080be8}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;flex-wrap:wrap}
+    .logo{font-weight:900;text-decoration:none;font-size:1.32rem}.logo b{color:var(--red)}
+    .nav a:not(.logo){font-size:.95rem}
+    .hero{padding:clamp(50px,8vw,95px) 0 42px}
+    .eyebrow{font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ff6a72;font-size:.82rem}
+    h1{max-width:880px;font-size:clamp(2.4rem,7.2vw,6.1rem);line-height:1.02;letter-spacing:-.045em;margin:.4em 0}
+    h1 span{color:#ff4756}
+    .lead{max-width:750px;color:var(--muted);font-size:clamp(1.08rem,2.1vw,1.35rem)}
+    .pills{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0}.pills span{padding:7px 12px;border:1px solid #644048;border-radius:30px;font-size:.85rem}
+    .frame{border:1px solid #703641;background:linear-gradient(130deg,#210d16,#100e14 60%,#1d0f18);border-radius:24px;padding:clamp(16px,3vw,32px);box-shadow:0 20px 80px #0007}
+    .frame h2{margin:.1em 0 .3em;font-size:clamp(1.6rem,3vw,2.4rem)}
+    .frame p{color:var(--muted)}
+    .film{aspect-ratio:16/9;width:100%;margin-top:24px;display:block;border-radius:13px;background:#050505}
+    .waiting{min-height:230px;display:grid;place-content:center;text-align:center;border:1px dashed #7e4955;border-radius:14px;margin-top:24px;padding:25px;background:linear-gradient(145deg,#24101a,#111015)}
+    .waiting strong{font-size:clamp(1.4rem,3vw,2rem)}.waiting p{margin:6px 0}
+    [hidden]{display:none!important}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0 60px}
+    .card{padding:22px;border:1px solid #39343a;background:var(--panel);border-radius:16px}
+    .card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
+    .action{display:inline-block;background:var(--red);color:white;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px;margin:20px 10px 0 0}
+    .secondary{background:transparent;border:1px solid #ad8b95}
+    .foot{border-top:1px solid #39343a;color:var(--muted);padding:30px 0;margin-top:45px;font-size:.93rem}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <header><nav class="wrap nav" aria-label="Navigation">
+    <a class="logo" href="/">IA ou <b>PAS IA ?</b></a>
+    <a href="/catalogue.html">Boutique &amp; prestations</a>
+    <a href="https://www.youtube.com/@IAouPASIA" rel="noopener noreferrer" target="_blank">Les Refuges Sonores</a>
+  </nav></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Créations • Musique • Cinéma • Intelligence artificielle</div>
+      <h1>Vous avez une idée ? <span>On vous répondra avec du rêve.</span></h1>
+      <p class="lead">Un clip, une chanson, une voix ou un souvenir à transformer en images ? Notre studio combine imagination humaine et outils IA pour donner vie à vos histoires.</p>
+      <div class="pills"><span>Clips musicaux</span><span>Vidéos personnalisées</span><span>Voix &amp; narration</span><span>Formats réseaux sociaux</span></div>
+    </section>
+    <section class="frame" aria-labelledby="titre-clip">
+      <p class="eyebrow">Exemple de réalisation • Clip musical</p>
+      <h2 id="titre-clip">POURQUOI TOI ?</h2>
+      <strong>AKSEL BGAYET</strong> · Artiste virtuel · KABYLE SONGS RECORDS
+      <p>Un récit de cœur brisé, de courage et de renaissance. Paroles écrites en famille ; musique et voix générées avec Suno Pro. Réalisation audiovisuelle assistée par IA.</p>
+      <video id="clip" class="film" controls playsinline preload="metadata" hidden aria-label="Clip Pourquoi toi ? d'Aksel Bgayet">
+        <source src="/public-media/POURQUOI_TOI_CLIP_FINAL_SYNC.mp4" type="video/mp4">
+        Votre navigateur ne prend pas en charge les vidéos HTML5.
+      </video>
+      <div class="waiting" id="clip-waiting" role="status"><strong>Le clip arrive dans le Studio</strong><p>Le lecteur s'affichera dès que la vidéo sera publiée sur le site.</p></div>
+      <a class="action" href="mailto:labrech44@iaoupasia.com?subject=Mon%20idee%20de%20clip%20musical">Parlez-nous de votre projet</a>
+      <a class="action secondary" href="/catalogue.html">Découvrir les prestations</a>
+    </section>
+    <section aria-labelledby="titre-offres">
+      <h2 id="titre-offres">Et si nous racontions votre histoire ?</h2>
+      <div class="grid">
+        <article class="card"><h3>Un clip qui vous ressemble</h3><p>Un scénario, des personnages et un montage adaptés à votre chanson ou votre message.</p></article>
+        <article class="card"><h3>Une vidéo pour partager</h3><p>Des versions verticales pour les réseaux et horizontales pour votre site ou votre chaîne.</p></article>
+        <article class="card"><h3>Une ambiance qui transporte</h3><p>Découvrez aussi Les Refuges Sonores : images et sons de la mer bretonne, avec un rendez-vous proposé un jour sur deux.</p><p><a href="https://www.youtube.com/@IAouPASIA" target="_blank" rel="noopener noreferrer">Découvrir la chaîne YouTube</a></p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="foot"><div class="wrap">IA OU PAS IA ? · Création multimédia assistée par IA · <a href="/">Retour à l'accueil</a></div></footer>
+  <script>
+    const clip = document.getElementById('clip');
+    clip.addEventListener('loadedmetadata', () => {
+      clip.hidden = false;
+      document.getElementById('clip-waiting').hidden = true;
+    });
+  </script>
+</body></html>
