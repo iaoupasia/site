@@ -9,9 +9,9 @@ if [[ $# -ne 1 || ! -f "$1" ]]; then
   echo "Usage : bash scripts/audit-work-bundle.sh /chemin/p1-version-privee-2026-12-11.bundle" >&2
   exit 2
 fi
+bundle="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 root="$(git rev-parse --show-toplevel)"
 cd "$root"
-bundle="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 base_ref="refs/heads/main"
 import_ref="refs/remotes/work-recovery/p1-version-privee-2026-12-11"
 audit_dir="$root/.work-private-audit"
