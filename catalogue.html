@@ -20,6 +20,35 @@
     <article><p class="eyebrow">Services aux commerçants</p><h3>Session découverte de 2 h</h3><p>Un atelier en petit groupe à ThoFou pour travailler vos visuels, vos messages et les réflexes anti-arnaques.</p><a class="action" href="#offres-pro">Voir les offres professionnelles</a></article>
   </div>
 </section>
+<section class="section" id="figurines" aria-labelledby="titre-figurines">
+  <p class="eyebrow">Créations de Noël • Tarifs enregistrés dans Stripe</p>
+  <h2 id="titre-figurines">Figurines 3D de l'atelier</h2>
+  <p id="statut-boutique" role="status" aria-live="polite">Vérification de l'ouverture des commandes…</p>
+  <div class="p1-grid">
+    <article>
+      <p class="eyebrow">Création de Noël</p>
+      <h3>Le Gardien du Temps</h3>
+      <p>Une figurine du conte de Noël de Thorigné-Fouillard. Réalisation sur commande sous réserve de disponibilité.</p>
+      <p><strong>29,90 €</strong> · retrait sur rendez-vous</p>
+      <a class="action" href="/boutique-achat.html?produit=gardien-temps">Voir la fiche et les disponibilités</a>
+    </article>
+    <article>
+      <p class="eyebrow">Création de Noël</p>
+      <h3>Le Lutin Étoilé</h3>
+      <p>Une figurine imprimée en 3D, issue de notre univers de Noël. Délai confirmé avant préparation.</p>
+      <p><strong>29,90 €</strong> · retrait sur rendez-vous</p>
+      <a class="action" href="/boutique-achat.html?produit=lutin-etoile">Voir la fiche et les disponibilités</a>
+    </article>
+    <article>
+      <p class="eyebrow">Création de Noël</p>
+      <h3>Fée Cyber-Magique de Noël</h3>
+      <p>Une création 3D festive, à préparer par l'atelier après confirmation de faisabilité.</p>
+      <p><strong>39,90 €</strong> · retrait sur rendez-vous</p>
+      <a class="action" href="/boutique-achat.html?produit=fee-cyber-noel">Voir la fiche et les disponibilités</a>
+    </article>
+  </div>
+  <p>Les fichiers STL, prestations personnalisées et livraisons font l'objet d'une étude ou d'un devis distinct. Aucune commande payante ne sera ouverte sans confirmation de l'atelier.</p>
+</section>
 <section class="section" id="offres-pro" aria-labelledby="titre-offres-pro">
   <h2 id="titre-offres-pro">Offres professionnelles</h2>
   <div class="p1-grid">
@@ -34,9 +63,19 @@
 <section aria-labelledby="titre-remise">
   <h2 id="titre-remise">Retrait et livraison</h2>
   <p>Les tarifs, délais et modes de remise sont confirmés par écrit avant toute commande.</p>
-  <p><a href="/boutique-preparation.html">Simuler une réservation 3D</a> · <a href="/boutique-test.html">Essayer un paiement Stripe en mode test</a></p>
+  <p>Vente par correspondance non ouverte avant validation des frais de port. Les commandes disponibles, le cas échéant, indiquent clairement un retrait sur rendez-vous.</p>
 </section>
-<p class="section"><a href="/retractation.html">Renoncer au contrat ici</a> · <a href="mailto:labrech44@iaoupasia.com">Contact</a></p>\n</main>
+<p class="section"><a href="/retractation.html">Renoncer au contrat ici</a> · <a href="mailto:labrech44@iaoupasia.com">Contact</a></p>
+</main>
 <footer><a href="/#mentions">Mentions légales</a> · <a href="/#confidentialite">Confidentialité</a></footer>
+<script>
+fetch('/api/catalogue-state',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error();return r.json()})
+  .then(state=>{
+    document.getElementById('statut-boutique').textContent=state.checkoutEnabled
+      ? 'Certaines références peuvent être commandées en ligne avec Stripe. Les autres restent sur devis.'
+      : 'Le catalogue est consultable. Les paiements restent fermés jusqu’à validation des commandes, du retrait et de la rétractation.';
+  })
+  .catch(()=>{document.getElementById('statut-boutique').textContent='Disponibilité de la commande non confirmée. Pour toute demande, écrivez à labrech44@iaoupasia.com.'});
+</script>
 </body>
 </html>
