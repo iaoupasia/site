@@ -22,6 +22,7 @@ jobs:
             ["Accueil www","https://www.iaoupasia.com/", "html"],
             ["Catalogue","https://www.iaoupasia.com/catalogue.html", "html"],
             ["Catalogue du conte","https://www.iaoupasia.com/catalogue-etincelles.html", "html"],
+            ["LAB 3D","https://www.iaoupasia.com/lab-3d.html", "html"],
             ["Fiche produit","https://www.iaoupasia.com/boutique-achat.html?produit=lutin-etoile", "html"],
             ["Studio multimedia","https://www.iaoupasia.com/studio-multimedia.html", "html"],
             ["Accueil sans www","https://iaoupasia.com/", "html"],
@@ -40,6 +41,7 @@ jobs:
                 if(label.startsWith("Accueil") && !text.includes("Cloudflare, Inc.")) throw Error("Ancienne version du site encore servie, migration du domaine a verifier");
                 if(label==="Catalogue" && !text.includes("titre-figurines")) throw Error("Nouvelle boutique absente du deploiement");
                 if(label==="Catalogue du conte" && !text.includes("Fée-L.I.C.I.E.")) throw Error("Page du conte absente du deploiement");
+                if(label==="LAB 3D" && (!text.includes("idea-form") || !text.includes("categoryWeight") || !text.includes("STL"))) throw Error("Simulateur LAB 3D non servi");
                 if(label==="Fiche produit" && !text.includes("Payer en sécurité avec Stripe")) throw Error("Fiche Stripe non publiee");
               } else {
                 let body;try {body=JSON.parse(text);}catch {throw Error("La reponse API n est pas du JSON");}
