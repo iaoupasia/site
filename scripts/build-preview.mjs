@@ -23,7 +23,7 @@ for (const folder of ['assets', 'public-media']) {
     if (error.code !== 'ENOENT') throw error;
   }
 }
-// Preview deployments must not be indexed; production pages remain indexable.
+// Billable Worker invocations are limited to /api routes; static pages and media remain static.\nawait writeFile(new URL("_routes.json", output), JSON.stringify({ version: 1, include: ["/api/*"], exclude: [] }, null, 2));\n// Preview deployments must not be indexed; production pages remain indexable.
 const isProduction = process.env.CONTEXT === 'production' || (process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH === 'main');
 if (!isProduction) {
   await writeFile(new URL('_headers', output), '/*\n  X-Robots-Tag: noindex, nofollow\n');
