@@ -29,6 +29,7 @@ jobs:
           test -s dist/index.html
           test -s dist/catalogue.html
           test -s dist/catalogue-etincelles.html
+          test -s dist/lab-3d.html
           test -s dist/boutique-achat.html
           test -s dist/studio-multimedia.html
           test -s dist/retractation.html
