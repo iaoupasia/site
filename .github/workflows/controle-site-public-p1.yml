@@ -36,6 +36,7 @@ jobs:
               if(!res.ok) throw Error("HTTP "+res.status);
               if(kind==="html") {
                 if(!text.toLowerCase().includes("<html")) throw Error("La page ne contient pas de HTML");
+                if(label.startsWith("Accueil") && !text.includes("Cloudflare, Inc.")) throw Error("Ancienne version du site encore servie, migration du domaine a verifier");
                 if(label==="Catalogue" && !text.includes("titre-figurines")) throw Error("Nouvelle boutique absente du deploiement");
                 if(label==="Fiche produit" && !text.includes("Payer en sécurité avec Stripe")) throw Error("Fiche Stripe non publiee");
               } else {
