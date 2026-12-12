@@ -1,9 +1,3 @@
 [build]
   command = "node scripts/build-preview.mjs"
   publish = "dist"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
