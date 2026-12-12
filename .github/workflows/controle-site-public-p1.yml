@@ -1,0 +1,52 @@
+name: P1 - Surveiller le site public et les API
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "27 7 */3 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tester les pages et les API publiques sans paiement
+        env:
+          NODE_OPTIONS: "--dns-result-order=ipv4first"
+        run: |
+          node --input-type=module <<'JS'
+          const checks = [
+            ["Accueil www","https://www.iaoupasia.com/", "html"],
+            ["Catalogue","https://www.iaoupasia.com/catalogue.html", "html"],
+            ["Fiche produit","https://www.iaoupasia.com/boutique-achat.html?produit=lutin-etoile", "html"],
+            ["Studio multimedia","https://www.iaoupasia.com/studio-multimedia.html", "html"],
+            ["Accueil sans www","https://iaoupasia.com/", "html"],
+            ["API sante","https://www.iaoupasia.com/api/health", "health"],
+            ["API catalogue","https://www.iaoupasia.com/api/catalogue-state", "catalogue"],
+            ["API retractation","https://www.iaoupasia.com/api/retractation", "withdrawal"]
+          ];
+          let failed = false;
+          for (const [label,url,kind] of checks) {
+            try {
+              const res = await fetch(url,{headers:{"user-agent":"IAouPASIA-P1-Healthcheck/1.0"},signal:AbortSignal.timeout(20000),redirect:"follow"});
+              const text = await res.text();
+              if(!res.ok) throw Error("HTTP "+res.status);
+              if(kind==="html") {
+                if(!text.toLowerCase().includes("<html")) throw Error("La page ne contient pas de HTML");
+              } else {
+                let body;try {body=JSON.parse(text);}catch {throw Error("La reponse API n est pas du JSON");}
+                if(kind==="health" && body.site!=="IA OU PAS IA") throw Error("API sante incorrecte");
+                if(kind==="catalogue" && typeof body.checkoutEnabled!=="boolean") throw Error("API catalogue non fonctionnelle");
+                if(kind==="withdrawal" && typeof body.available!=="boolean") throw Error("API retractation non fonctionnelle");
+              }
+              console.log("OK "+label+" : HTTP "+res.status);
+            } catch(error) {
+              failed = true;
+              console.error("WARNING P1 "+label+" : "+error.message);
+            }
+          }
+          if(failed) process.exitCode = 1;
+          JS
