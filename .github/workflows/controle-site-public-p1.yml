@@ -23,6 +23,8 @@ jobs:
             ["Catalogue","https://www.iaoupasia.com/catalogue.html", "html"],
             ["Catalogue du conte","https://www.iaoupasia.com/catalogue-etincelles.html", "html"],
             ["LAB 3D","https://www.iaoupasia.com/lab-3d.html", "html"],
+            ["Plan du site","https://www.iaoupasia.com/sitemap.xml", "text"],
+            ["Robots","https://www.iaoupasia.com/robots.txt", "text"],
             ["Fiche produit","https://www.iaoupasia.com/boutique-achat.html?produit=lutin-etoile", "html"],
             ["Studio multimedia","https://www.iaoupasia.com/studio-multimedia.html", "html"],
             ["Accueil sans www","https://iaoupasia.com/", "html"],
@@ -43,6 +45,9 @@ jobs:
                 if(label==="Catalogue du conte" && !text.includes("Fée-L.I.C.I.E.")) throw Error("Page du conte absente du deploiement");
                 if(label==="LAB 3D" && (!text.includes("idea-form") || !text.includes("categoryWeight") || !text.includes("STL"))) throw Error("Simulateur LAB 3D non servi");
                 if(label==="Fiche produit" && !text.includes("Payer en sécurité avec Stripe")) throw Error("Fiche Stripe non publiee");
+              } else if (kind==="text") {
+                if(label==="Plan du site" && !text.includes("<urlset") ) throw Error("Sitemap XML non servi");
+                if(label==="Robots" && !text.includes("Sitemap: https://www.iaoupasia.com/sitemap.xml")) throw Error("Robots.txt non servi");
               } else {
                 let body;try {body=JSON.parse(text);}catch {throw Error("La reponse API n est pas du JSON");}
                 if(kind==="health" && body.site!=="IA OU PAS IA") throw Error("API sante incorrecte");
