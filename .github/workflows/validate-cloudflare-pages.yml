@@ -15,7 +15,9 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Tester Stripe et retractation sans paiement réel\n        run: npm test\n      - name: Construire la production Cloudflare (simulation)
+      - name: Tester Stripe et retractation sans paiement réel
+        run: npm test
+      - name: Construire la production Cloudflare (simulation)
         env:
           CF_PAGES: "1"
           CF_PAGES_BRANCH: "main"
@@ -24,7 +26,10 @@ jobs:
           node scripts/build-preview.mjs
           test -s dist/index.html
           test -s dist/catalogue.html
-          test -s dist/studio-multimedia.html\n          test -s dist/retractation.html\n          test -s dist/commande-confirmee.html\n          grep -q 'api/\\*' dist/_routes.json
+          test -s dist/studio-multimedia.html
+          test -s dist/retractation.html
+          test -s dist/commande-confirmee.html
+          grep -q 'api/\\*' dist/_routes.json
           test -s dist/public-media/POURQUOI_TOI_CLIP_FINAL_SYNC.mp4
           test ! -f dist/_headers
       - name: Verifier la protection des apercus
