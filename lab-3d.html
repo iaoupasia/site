@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d0b10">
+<meta name="description" content="LAB 3D IA OU PAS IA : transformez votre idée en objet imprimé ou fichier STL. Simulateur de devis, impression 3D, vidéo Creality, retrait local et option live privé.">
+<link rel="canonical" href="https://www.iaoupasia.com/lab-3d.html">
+<title>LAB 3D • De l'idée à l'impression | IA OU PAS IA ?</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b10;--surface:#20171e;--line:#683646;--red:#e6354a;--cream:#fffaf6;--muted:#d0bec4;--gold:#e5c28d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.58 system-ui,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(2.6rem,6.6vw,5.7rem);margin:.35em 0;letter-spacing:-.03em}h2{font-size:clamp(1.9rem,3.8vw,3rem);margin:.4em 0 1em}h3{font-size:1.3rem}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 5vw;background:#140f16;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.logo{text-decoration:none;font-weight:900;font-size:1.2rem}.logo strong{color:var(--red)}nav{display:flex;gap:17px;flex-wrap:wrap;font-size:.92rem}nav a{text-underline-offset:5px}
+main{width:min(1190px,92vw);margin:auto}.hero{padding:clamp(42px,8vw,105px) 0 60px;background:radial-gradient(ellipse at 85% 22%,#542132 0,transparent 48%)}
+.eyebrow{font-size:.77rem;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:var(--gold)}.lead{max-width:760px;color:#eddae0;font-size:1.15rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:13px 20px;border:1px solid #ce6576;border-radius:10px;font-weight:850;font:inherit;cursor:pointer;color:var(--cream);background:#35202a}
+.btn.primary{background:linear-gradient(120deg,#ea344a,#a21e34);border:0}.btn:disabled{opacity:.5;cursor:not-allowed}.note{border-left:4px solid var(--red);background:#2c1a22;padding:15px 20px;border-radius:0 12px 12px 0;max-width:930px}
+section{padding:35px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:15px}.tile,.panel{background:linear-gradient(145deg,#24181f,#171218);border:1px solid #593442;border-radius:16px;padding:22px}
+.tile p{color:var(--muted);margin:7px 0 12px}.tile button{border:0;background:transparent;color:#ffd2dc;font:inherit;cursor:pointer;text-decoration:underline;padding:4px 0;text-underline-offset:5px}
+.price-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:13px}
+.price-list article{background:#21151e;border:1px solid #5b313e;border-radius:14px;padding:18px}.price-list span{display:block;color:var(--muted);font-size:.9rem}.price-list strong{font-size:1.8rem;display:block;margin:10px 0}
+.columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:20px;align-items:start}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{margin:0 0 18px}.field label{display:block;font-weight:750;margin:0 0 8px}input,select,textarea{width:100%;font:inherit;padding:12px 13px;border:1px solid #8a6270;border-radius:8px;color:#fff;background:#110d13}
+textarea{min-height:110px;resize:vertical}.help{font-size:.85rem;color:var(--muted);margin-top:5px}
+fieldset{border:1px solid #6b4250;border-radius:10px;padding:15px;margin:0 0 19px}legend{padding:0 8px;font-weight:750}
+.choice{display:inline-flex;align-items:center;gap:7px;margin:5px 16px 5px 0}.choice input{width:auto;accent-color:var(--red)}
+.summary{position:sticky;top:96px}.summary dl{display:grid;grid-template-columns:1fr auto;gap:8px}.summary dt{color:var(--muted)}.summary dd{margin:0;font-weight:750;text-align:right}
+.total{font-size:clamp(2rem,4vw,2.7rem);font-weight:900;border-top:1px solid #634050;padding-top:18px;margin-top:18px;color:#fff}
+.status{background:#3c2330;border:1px solid #8a4c60;padding:12px;border-radius:10px;color:#ffe0e8;margin:18px 0}.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+footer{padding:30px 5vw;border-top:1px solid #56303b;color:var(--muted);background:#120e13;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:850px){.columns{grid-template-columns:1fr}.summary{position:static}}@media(max-width:540px){.form-grid{grid-template-columns:1fr}header{position:static}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/">IA ou <strong>PAS IA ?</strong></a><nav aria-label="Navigation LAB 3D"><a href="/catalogue.html">Boutique</a><a href="/catalogue-etincelles.html">Noël 3D</a><a href="/studio-multimedia.html">Créations vidéo</a><a href="#atelier">Préparer un devis</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="titre"><p class="eyebrow">LAB 3D • Créativité & fabrication à Thorigné-Fouillard</p>
+<h1 id="titre">Tu l'imagines.<br><span style="color:#ff6273">On le fabrique.</span></h1>
+<p class="lead">Un objet introuvable, une idée cadeau, un accessoire de rangement ? Décris ton projet. Nous préparons le modèle, vérifions sa faisabilité sur Creality K1C et proposons une fabrication adaptée.</p>
+<div class="actions"><a class="btn primary" href="#atelier">Imaginer mon objet</a><a class="btn" href="/catalogue-etincelles.html">Voir les créations de Noël</a></div>
+<p class="note"><strong>Préparation de devis uniquement :</strong> aucun paiement sur cette page, aucun fichier envoyé à un serveur. Prix, matériau, disponibilité, délai et droits des modèles sont vérifiés avant une éventuelle vente.</p>
+</section>
+<section aria-labelledby="titre-univers">
+<p class="eyebrow">Choisis un univers ou invente le tien</p><h2 id="titre-univers">12 idées pour commencer</h2>
+<div class="grid" id="univers">
+<article class="tile"><h3>Bureau & tech</h3><p>Serre-câbles, supports téléphone et rangements de connecteurs.</p><button type="button" data-cat="Bureau et tech" data-idea="Je voudrais un rangement de câbles personnalisé pour mon bureau.">Imaginer un accessoire</button></article>
+<article class="tile"><h3>Maison & cuisine</h3><p>Organiseurs de tiroirs et crochets hors contact alimentaire.</p><button type="button" data-cat="Maison et cuisine" data-idea="Je voudrais un petit organiseur pour un tiroir de la maison.">Imaginer pour la maison</button></article>
+<article class="tile"><h3>Déco & plantes</h3><p>Cache-pots, vases décoratifs, lettres et motifs personnalisés.</p><button type="button" data-cat="Décoration et plantes" data-idea="Je voudrais un cache-pot décoratif sur mesure.">Imaginer ma déco</button></article>
+<article class="tile"><h3>Cadeaux & souvenirs</h3><p>Petits objets, plaques, supports à bijoux et souvenirs.</p><button type="button" data-cat="Cadeaux et souvenirs" data-idea="Je voudrais un cadeau décoratif personnalisé.">Créer un cadeau</button></article>
+<article class="tile"><h3>Voiture & mobilité</h3><p>Vide-poches non critiques, après vérification de la chaleur et du matériau.</p><button type="button" data-cat="Voiture et mobilité" data-idea="Je voudrais un vide-poches pour voiture, sans fonction de sécurité.">Décrire un rangement</button></article>
+<article class="tile"><h3>Vélo & sport</h3><p>Supports de rangement et présentoirs non sécuritaires.</p><button type="button" data-cat="Vélo et sport" data-idea="Je voudrais un support mural pour ranger un accessoire de sport.">Imaginer pour le sport</button></article>
+<article class="tile"><h3>Clubs & passions</h3><p>Porte-médailles, trophées et présentoirs de collection.</p><button type="button" data-cat="Clubs et passions" data-idea="Je voudrais un présentoir de collection personnalisé.">Créer pour mon club</button></article>
+<article class="tile"><h3>Animaux</h3><p>Patères de laisse, boîtes et plaques décoratives.</p><button type="button" data-cat="Animaux" data-idea="Je voudrais un support de laisse personnalisé pour mon animal.">Imaginer pour mon animal</button></article>
+<article class="tile"><h3>Jeux & loisirs</h3><p>Boîtes pour pions et accessoires de rangement.</p><button type="button" data-cat="Jeux et loisirs" data-idea="Je voudrais une boîte pour ranger des pions de jeu.">Imaginer un accessoire</button></article>
+<article class="tile"><h3>Éducation & sciences</h3><p>Objets démonstratifs sans fonction de sécurité.</p><button type="button" data-cat="Éducation et sciences" data-idea="Je voudrais un objet pédagogique de démonstration.">Imaginer une démonstration</button></article>
+<article class="tile"><h3>Commerces</h3><p>Supports d'étiquettes, vitrines et présentoirs.</p><button type="button" data-cat="Commerces et professionnels" data-idea="Je voudrais un présentoir personnalisé pour ma vitrine.">Créer pour mon commerce</button></article>
+<article class="tile"><h3>À toi d'inventer</h3><p>Décris une idée originale ou une pièce à imaginer.</p><button type="button" data-cat="Autre, idée libre" data-idea="">Proposer mon idée</button></article>
+</div></section>
+<section id="tarifs" aria-labelledby="titre-tarifs">
+<p class="eyebrow">Barème du brouillon LAB 3D • sous réserve de faisabilité</p><h2 id="titre-tarifs">Un prix estimé, pas une mauvaise surprise.</h2>
+<div class="price-list">
+<article><span>Mini • jusqu'à 50 g</span><strong>12,90 €</strong><span>Impression PLA+ indicative</span></article>
+<article><span>S • 51 à 150 g</span><strong>22,90 €</strong><span>Impression PLA+ indicative</span></article>
+<article><span>M • 151 à 300 g</span><strong>39,90 €</strong><span>Impression PLA+ indicative</span></article>
+<article><span>L • 301 à 500 g</span><strong>64,90 €</strong><span>Impression PLA+ indicative</span></article>
+<article><span>STL catalogue simple</span><strong>0,99 €</strong><span>Selon les licences et modèles disponibles</span></article>
+<article><span>STL catalogue premium</span><strong>1,99 €</strong><span>Selon les licences et modèles disponibles</span></article>
+</div>
+<p class="help">Le pack imprimé peut comprendre le STL et le timelapse Creality si l'atelier détient les droits nécessaires et que le fichier vidéo est disponible. La modélisation sur mesure et l'expédition ne sont pas incluses dans ces estimations. Live privé (sur réservation, 8 h max) : option indicative +14,90 € ; au-delà, devis.</p>
+</section>
+<section id="atelier" aria-labelledby="titre-atelier">
+<p class="eyebrow">Un projet, une estimation, puis un vrai échange</p><h2 id="titre-atelier">Prépare ton brief 3D</h2>
+<div class="columns">
+<form class="panel" id="idea-form" novalidate>
+<fieldset><legend>Où en es-tu ?</legend><label class="choice"><input type="radio" name="mode" value="idea" checked> J'ai une idée</label><label class="choice"><input type="radio" name="mode" value="file"> J'ai déjà un fichier</label></fieldset>
+<div class="form-grid">
+<div class="field"><label for="category">Univers</label><select id="category"><option>Autre, idée libre</option><option>Bureau et tech</option><option>Maison et cuisine</option><option>Décoration et plantes</option><option>Cadeaux et souvenirs</option><option>Voiture et mobilité</option><option>Vélo et sport</option><option>Clubs et passions</option><option>Animaux</option><option>Jeux et loisirs</option><option>Éducation et sciences</option><option>Commerces et professionnels</option></select></div>
+<div class="field"><label for="type">Livrable souhaité</label><select id="type"><option value="print">Objet imprimé + fichiers si autorisés</option><option value="file-basic">STL catalogue simple • 0,99 €</option><option value="file-premium">STL catalogue premium • 1,99 €</option><option value="design">Modèle inédit • sur devis</option></select></div>
+</div>
+<div class="field"><label for="idea">Décris ton idée (12 caractères minimum)</label><textarea id="idea" required minlength="12" maxlength="1600" placeholder="J'imagine un support 3D pour…"></textarea></div>
+<div class="form-grid">
+<div class="field"><label for="categoryWeight">Poids estimé (si impression)</label><select id="categoryWeight"><option value="small">S • 51 à 150 g</option><option value="mini">Mini • jusqu'à 50 g</option><option value="medium">M • 151 à 300 g</option><option value="large">L • 301 à 500 g</option><option value="custom">Autre • sur devis</option></select></div>
+<div class="field"><label for="quantity">Quantité (1 à 20)</label><input id="quantity" type="number" value="1" min="1" max="20" required></div>
+<div class="field"><label for="dimensions">Dimensions souhaitées</label><input id="dimensions" placeholder="Ex. 10 × 6 × 3 cm" maxlength="100"></div>
+<div class="field"><label for="color">Couleur souhaitée</label><select id="color"><option>Blanc</option><option>Noir</option><option>Rouge</option><option>Bleu</option><option>Rose</option><option>Autre / à confirmer</option></select></div>
+<div class="field"><label for="delivery">Mode de remise</label><select id="delivery"><option value="pickup">Retrait local sur rendez-vous</option><option value="shipping">Livraison • frais à confirmer</option><option value="digital">Fichier numérique par e-mail</option></select></div>
+<div class="field"><label for="live">Suivi vidéo privé</label><select id="live"><option value="none">Non</option><option value="private">Oui, max 8 h • +14,90 € indicatifs</option><option value="long">Plus de 8 h • devis</option></select></div>
+</div>
+<div class="field"><label for="file">Fichier de référence (facultatif)</label><input id="file" type="file" accept=".png,.jpg,.jpeg,.webp,.stl,.3mf,.obj,.step,.stp,.pdf"><p class="help">Le fichier ne sera pas téléversé. Il faudra le joindre manuellement à l'e-mail de demande.</p></div>
+<fieldset><legend>Préférence de paiement, pour information seulement</legend><label class="choice"><input type="radio" name="pay" value="card" checked> Carte bancaire directe</label><label class="choice"><input type="radio" name="pay" value="iacoins"> IAcoins facultatifs</label></fieldset>
+<p class="help">Ce formulaire traite le devis dans ton navigateur, sans conserver les données. Aucun produit n'est mis dans un panier ou vendu à cette étape.</p>
+<div class="cta-row"><button type="submit" class="btn primary">Préparer mon e-mail de devis</button><button type="button" id="copy" class="btn">Copier le brief</button></div><p id="feedback" aria-live="polite" role="status"></p>
+</form>
+<aside class="panel summary" aria-live="polite" aria-labelledby="recap"><p class="eyebrow">Estimation en temps réel</p><h3 id="recap">Ton idée en chiffres</h3><dl><dt>Mode</dt><dd id="r-type">Objet imprimé</dd><dt>Catégorie</dt><dd id="r-range">S • 51–150 g</dd><dt>Quantité</dt><dd id="r-qty">1</dd><dt>Remise</dt><dd id="r-ship">Retrait local</dd><dt>Pack</dt><dd id="r-bundle">STL / vidéo sous réserve</dd><dt>Live</dt><dd id="r-live">Non</dd></dl><div class="total" id="r-total">22,90 €</div><p id="r-note" class="help">Estimation hors conception, finitions et frais de transport. Confirmation écrite nécessaire.</p><p class="status">Aucune commande ni paiement n'est enregistré ici. Vérification humaine du STL, des matériaux et de la disponibilité avant devis ferme.</p><a class="btn" href="mailto:labrech44@iaoupasia.com?subject=Question%20au%20LAB%203D">Contacter l'atelier</a></aside>
+</div>
+</section>
+<section aria-labelledby="titre-securite"><p class="eyebrow">Qualité et sécurité</p><h2 id="titre-securite">Ce que nous acceptons, et ce que nous refusons</h2>
+<div class="grid"><article class="tile"><h3>Créations décoratives</h3><p>PLA et PLA+ pour des usages compatibles avec ces matériaux.</p></article><article class="tile"><h3>Pas de pièces vitales</h3><p>Pas de pièces de freinage, direction, EPI, médical ou jouets non conformes.</p></article><article class="tile"><h3>Droits et compatibilité</h3><p>Chaque STL, vidéo, G-code et réutilisation sont proposés uniquement si les droits et profils le permettent.</p></article></div>
+</section></main>
+<footer><span>IA OU PAS IA ? · LAB 3D · Thorigné-Fouillard</span><span><a href="/catalogue.html">Boutique</a> · <a href="/retractation.html">Rétractation</a> · <a href="/#mentions">Mentions légales</a> · <a href="mailto:labrech44@iaoupasia.com">Contact</a></span></footer>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id);
+const form=$("idea-form"),prices={mini:12.9,small:22.9,medium:39.9,large:64.9};
+const eur=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const labels={mini:"Mini • jusqu'à 50 g",small:"S • 51 à 150 g",medium:"M • 151 à 300 g",large:"L • 301 à 500 g",custom:"Poids à étudier"};
+function state(){return {mode:form.querySelector('[name="mode"]:checked').value,pay:form.querySelector('[name="pay"]:checked').value,category:$("category").value,type:$("type").value,idea:$("idea").value.trim(),weight:$("categoryWeight").value,quantity:Math.max(1,Math.min(20,Number($("quantity").value)||1)),dimensions:$("dimensions").value.trim(),color:$("color").value,delivery:$("delivery").value,live:$("live").value,filename:$("file").files[0]?.name||""};}
+function update(){const s=state(),digital=s.type!=="print",custom=s.type==="design",base=s.type==="file-basic"?.99:s.type==="file-premium"?1.99:prices[s.weight];
+if(digital && $("live").value!=="none")$("live").value="none";$("live").disabled=digital;
+if(digital&&$("delivery").value!=="digital")$("delivery").value="digital";
+if(!digital&&$("delivery").value==="digital")$("delivery").value="pickup";
+const live=!digital && s.live==="private",noPrice=custom||(!digital&&(s.weight==="custom"||s.live==="long"));
+$("r-type").textContent=s.type==="print"?"Objet imprimé":custom?"Modèle sur mesure":"Fichier STL catalogue";
+$("r-range").textContent=digital?"Hors impression":labels[s.weight];$("r-qty").textContent=String(s.quantity);
+$("r-ship").textContent=digital?"Envoi numérique":s.delivery==="shipping"?"Livraison à chiffrer":"Retrait local";
+$("r-bundle").textContent=digital?"Fichier si autorisé":"STL / vidéo sous réserve";
+$("r-live").textContent=digital?"Sans live":s.live==="long"?"Sur devis":live?"+14,90 € indicatifs":"Non";
+$("r-total").textContent=noPrice?"Sur devis":eur(base*s.quantity+(live?14.9:0));
+$("r-note").textContent=digital?"Catalogue de fichiers selon droits disponibles; la création originale est facturée sur devis.":"Barème indicatif, hors conception originale, finitions et frais de livraison. Vidéo Creality disponible seulement après validation et capture. Aucun prix ferme avant accord écrit.";
+}
+function brief(){const s=state();return ["IA OU PAS IA — LAB 3D — Demande de devis","Univers : "+s.category,"Projet : "+(s.mode==="idea"?"Je pars d'une idée":"J'ai un fichier"),"Description : "+(s.idea||"[à compléter]"),"Dimensions : "+(s.dimensions||"à confirmer"),"Livrable : "+$("type").selectedOptions[0].textContent,"Poids : "+labels[s.weight],"Quantité : "+s.quantity,"Couleur : "+s.color,"Remise : "+$("delivery").selectedOptions[0].textContent,"Suivi : "+$("live").selectedOptions[0].textContent,"Préférence : "+(s.pay==="card"?"Carte bancaire":"IAcoins facultatifs"),"Document à joindre manuellement : "+(s.filename||"aucun"),"Estimation indicative : "+$("r-total").textContent,"Sous réserve de faisabilité, licence et confirmation écrite.","Aucun paiement ni achat validé par cette demande."].join("\n");}
+form.addEventListener("input",update);form.addEventListener("change",update);
+document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{$("category").value=b.dataset.cat;$("idea").value=b.dataset.idea;form.querySelector('[name="mode"][value="idea"]').checked=true;update();location.hash="#atelier";$("idea").focus();}));
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(brief());$("feedback").textContent="Brief copié. Tu peux le coller dans un e-mail à l'atelier."}catch{$("feedback").textContent="La copie automatique est indisponible dans ce navigateur.";}});
+form.addEventListener("submit",e=>{e.preventDefault();if($("idea").value.trim().length<12){$("feedback").textContent="Décris ton idée en au moins 12 caractères.";$("idea").focus();return;}const subject=encodeURIComponent("LAB 3D — demande de devis — "+$("category").value);const body=encodeURIComponent(brief()+"\n\nNom :\nAdresse e-mail ou téléphone :");$("feedback").textContent="L'ouverture de ta messagerie va préparer ton e-mail, sans envoyer automatiquement ton fichier.";location.href="mailto:labrech44@iaoupasia.com?subject="+subject+"&body="+body;});
+update();
+})();
+</script>
+</body></html>
