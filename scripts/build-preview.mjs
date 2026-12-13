@@ -43,12 +43,11 @@ const restoredPublicPages = [
 for (const name of restoredPublicPages) {
   let html = await (await import('node:fs/promises')).readFile(new URL(name, work), 'utf8');
   // No original archive admin/test pages are ever copied into the public build.
-  html = html.replace(/<\/head>/i,'<link rel="stylesheet" href="/recuperation.css"><script defer src="/recuperation.js"></script></head>');
+  html = html.replace(/<\/head>/i,'<link rel="stylesheet" href="/recuperation-media.css"><script defer src="/recuperation.js"></script></head>');
   if (name === 'index.html') {
     // The historical promotion expired on December 4 and must never dominate the landing page.
     html = html.replace(/<a href="#red-drop">RED DROP<\/a>/g,'<a href="#noel-2026">Noël à ThoFou</a>');
     html = html.replace(/<section class="bloc reddrop" id="red-drop"/g,'<section hidden class="bloc reddrop" id="red-drop"');
-    html = html.replace(/\/media\/noel-thofou\.webp/g,'/media/noel-thofou.svg');
     html = html.replace(/\/media\/logo\.webp/g,'/media/logo.svg');
   }
   await writeFile(new URL(name, output), html);
@@ -57,9 +56,12 @@ const commonStylesheet = await (await import('node:fs/promises')).readFile(new U
 const commonScript = await (await import('node:fs/promises')).readFile(new URL('bridge.js',work), 'utf8');
 await writeFile(new URL('recuperation.css',output),commonStylesheet);
 await writeFile(new URL('recuperation.js',output),commonScript);
-for (const name of ['noel.css','univers.css','commerce.css','studio.css','boutique-noel.css','studio-home.css','atelier-avent.css','edition.css','ouverture.css']) {
-  await writeFile(new URL(name,output),commonStylesheet);
+const originalStylesheets=['noel.css','univers.css','commerce.css','studio.css','boutique-noel.css','studio-home.css','atelier-avent.css','edition.css','ouverture.css'];
+for (const name of originalStylesheets) {
+  const css = await (await import('node:fs/promises')).readFile(new URL(name,work),'utf8');
+  await writeFile(new URL(name,output),css);
 }
+await writeFile(new URL('recuperation-media.css',output),'.media-indisponible{display:grid;place-items:center;min-height:80px;padding:22px;border:1px dashed #7b4351;border-radius:12px;background:#28171f;color:#f5d6e0;text-align:center}');
 for (const name of ['noel.js','atelier-avent.js','commerce.js']) {
   await writeFile(new URL(name,output),commonScript);
 }
@@ -69,6 +71,11 @@ await mkdir(new URL('media/',output), {recursive:true});
 await writeFile(new URL('media/calendrier.json',output),JSON.stringify({photos:{},videos:{}},null,2));
 const winterBanner = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="628" viewBox="0 0 1200 628"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#240c16"/><stop offset="1" stop-color="#08080b"/></linearGradient></defs><rect width="1200" height="628" fill="url(#b)"/><g fill="#ffb5c3"><circle cx="140" cy="90" r="5"/><circle cx="910" cy="110" r="5"/><circle cx="1050" cy="280" r="7"/><circle cx="225" cy="450" r="4"/><circle cx="800" cy="480" r="5"/></g><text x="600" y="215" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="35" text-anchor="middle" letter-spacing="9">IA OU PAS IA ?</text><text x="600" y="330" fill="#ff4055" font-family="serif" font-weight="900" font-size="96" text-anchor="middle">NOËL À THOFOU</text><text x="600" y="408" fill="#ffffff" font-family="sans-serif" font-size="40" text-anchor="middle">LES SEPT ÉTINCELLES</text><text x="600" y="480" fill="#deb4c1" font-family="sans-serif" font-size="25" text-anchor="middle">L\'IA et l\'imagination, à hauteur d\'humain.</text></svg>';
 const logoSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="560" height="160" viewBox="0 0 560 160"><rect width="560" height="160" rx="18" fill="#0b090d"/><text x="280" y="101" font-family="sans-serif" font-size="62" font-weight="900" text-anchor="middle" fill="#ffffff">IA ou <tspan fill="#ed263e">PAS IA ?</tspan></text></svg>';
+const banner64=await (await import('node:fs/promises')).readFile(new URL('b64/noel-thofou.webp.b64',work),'utf8');
+const bannerBytes=Buffer.from(banner64,'base64');
+const actualHash=(await import('node:crypto')).createHash('sha256').update(bannerBytes).digest('hex');
+if(actualHash!=='b2453e08f8f3fda853929f66264f5524ca7aab3836a25392d4a821d318700bbc')throw Error('Le media Noel original est corrompu');
+await writeFile(new URL('media/noel-thofou.webp',output),bannerBytes);
 await writeFile(new URL('media/noel-thofou.svg',output),winterBanner);
 await writeFile(new URL('media/logo.svg',output),logoSvg);
 const figures=[
