@@ -37,7 +37,7 @@ if (!isProduction) {
 const work = new URL('../work-p1/', import.meta.url);
 const xpHero = await (await import('node:fs/promises')).readFile(new URL('experience-2026.html', work), 'utf8');
 const xpCss = await (await import('node:fs/promises')).readFile(new URL('experience-2026.css', work), 'utf8');
-const xpNav = '<nav class="onglets" aria-label="Explorer le site"><a href="#xp-univers">Découvrir</a><a href="/boutique.html">Boutique</a><a href="#creative-lab">Créer</a><a href="#trust-lab">Vérifier</a><a href="/lab-3d.html">Lab 3D</a><a href="/studio.html">Films &amp; sons</a><a href="/avant-premieres.html">Les Sept Étincelles</a><a href="/qui-sommes-nous.html">Qui sommes-nous ?</a></nav>';
+const xpNav = '<nav class="onglets" aria-label="Explorer le site"><a href="/boutique.html">Boutique</a><a href="#xp-univers">Découvrir</a><a href="#creative-lab">Créer</a><a href="#trust-lab">Vérifier</a><a href="/lab-3d.html">Lab 3D</a><a href="/studio.html">Films &amp; sons</a><a href="/avant-premieres.html">Les Sept Étincelles</a><a href="/qui-sommes-nous.html">Qui sommes-nous ?</a></nav>';
 const restoredPublicPages = [
   'index.html', 'avant-premieres.html', 'boutique.html', 'studio.html',
   'lab-3d.html', 'qui-sommes-nous.html', 'refuges-sonores.html',
