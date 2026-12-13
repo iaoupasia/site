@@ -39,6 +39,11 @@ jobs:
           test -s dist/catalogue.html
           test -s dist/lab-3d.html
           grep -Fq 'work-p1-2026-12-11-4b66d80' dist/index.html
+          grep -Fq 'id="xp-accueil"' dist/index.html
+          grep -Fq 'id="xp-paths-title"' dist/index.html
+          grep -Fq '<meta name="robots" content="index, follow">' dist/index.html
+          ! grep -Fq 'id="red-drop"' dist/index.html
+          test -s dist/experience-2026.css
           test -s dist/media/noel-thofou.webp
           test -s dist/media/le-film.mp4
           test -s dist/boutique-achat.html
@@ -97,7 +102,7 @@ jobs:
           for host in www.iaoupasia.com iaoupasia.com; do
             ok=0
             for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
-              if curl --fail --silent --show-error --location --max-time 25 "https://$host/" -o /tmp/p1-accueil.html && grep -Fq 'work-p1-2026-12-11-4b66d80' /tmp/p1-accueil.html; then
+              if curl --fail --silent --show-error --location --max-time 25 "https://$host/" -o /tmp/p1-accueil.html && grep -Fq 'work-p1-2026-12-11-4b66d80' /tmp/p1-accueil.html && grep -Fq 'id="xp-accueil"' /tmp/p1-accueil.html; then
                 echo "P1_WORK_PUBLIC:$host:YES"
                 ok=1
                 break
