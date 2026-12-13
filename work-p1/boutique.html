@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#351019">
-  <meta name="description" content="Retrouvez les figurines de l’Avent vues au Comptoir BorD, le conte Les Sept Étincelles et les créations 3D, son, image et vidéo d’IA OU PAS IA à Thorigné-Fouillard.">
-  <title>La boutique de Noël à ThoFou | IA OU PAS IA</title>
+  <meta name="description" content="Boutique IA OU PAS IA à Thorigné-Fouillard. Figurines et créations 3D, son, image, vidéo, vérifications et accompagnement des particuliers et des commerçants.">
+  <title>Boutique et prestations à ThoFou | IA OU PAS IA</title>
   <link rel="stylesheet" href="/commerce.css">
   <link rel="stylesheet" href="/atelier-avent.css">
   <link rel="stylesheet" href="/boutique-noel.css">
   <script defer src="/commerce.js"></script>
   <script defer src="/atelier-avent.js"></script>
+  <script defer src="/boutique-parcours.js"></script>
 </head>
 <body class="boutique-noel">
   <header class="bar">
@@ -20,23 +21,47 @@
         <a href="#collection">Boutique 3D</a>
         <a href="#media">Boutique Média</a>
         <a href="/refuges-sonores.html">Refuges Sonores</a>
-        <a href="#accompagnement">Accompagnement</a>
-        <a href="/#rejoindre">Devenir membre</a>
+        <a href="#particuliers">Particuliers</a>
+        <a href="#offres-pro">Commerçants</a>
+        <a href="#iacoins-boutique">IAcoins</a>
       </nav>
     </div>
   </header>
   <main id="catalogue">
+    <section class="block boutique-entree" aria-labelledby="titre-boutique">
+      <div class="wrap">
+        <h1 id="titre-boutique">Boutique et prestations</h1>
+        <p class="sectionlead">Créations 3D, images, voix, vidéos et accompagnement à Thorigné-Fouillard. Retrouvez une création de l’atelier ou parlez-nous de votre idée.</p>
+        <nav class="boutique-rayons" aria-label="Aller à un rayon">
+          <a href="#collection">Impression 3D</a>
+          <a href="#media-son">Voix</a>
+          <a href="#media-video">Vidéo et clips</a>
+          <a href="#media-image">Images</a>
+          <a href="/?offre=trust#f-trust">Vrai ou faux</a>
+          <a href="#offres-pro">Services aux commerces</a>
+        </nav>
+        <section class="boutique-etat" id="achat-en-ligne" aria-labelledby="titre-achat">
+          <h2 id="titre-achat">Achat en ligne</h2>
+          <p data-etat-paiement role="status">Le paiement par carte est en préparation. Pour connaître la disponibilité et le délai d’une pièce, consultez sa fiche.</p>
+          <ul class="boutique-achat-list">
+            <li><a href="/boutique-achat.html?produit=gardien-temps" data-sku="gardien-temps">Le Gardien du Temps</a></li>
+            <li><a href="/boutique-achat.html?produit=lutin-etoile" data-sku="lutin-etoile">Le Lutin Étoilé</a></li>
+            <li><a href="/boutique-achat.html?produit=fee-cyber-noel" data-sku="fee-cyber-noel">Fée Cyber-Magique de Noël</a></li>
+          </ul>
+        </section>
+      </div>
+    </section>
     <section class="noel-vitrine" aria-labelledby="titre-noel">
       <div class="wrap noel-vitrine-grille">
         <div>
           <p class="noel-lieu">Noël à Thorigné-Fouillard</p>
-          <h1 id="titre-noel">Ho ho ho,<br>la vitrine prend vie&nbsp;!</h1>
+          <h2 id="titre-noel">Ho ho ho,<br>la vitrine prend vie&nbsp;!</h2>
           <p>Tu as repéré un renne, un lutin ou un drôle de Père Noël chez Vincent au Comptoir BorD&nbsp;? Retrouve les figurines du calendrier, choisis ta finition et on l’imprime à deux pas.</p>
           <div class="noel-actions">
             <a class="action" href="#personnages-etincelles">Choisir ma figurine</a>
             <a class="action noel-secondaire" href="/#avent">Ouvrir le calendrier de l’Avent</a>
           </div>
-          <p class="noel-retrait"><strong>Retrait gratuit sous 48&nbsp;h maximum après confirmation de la commande</strong><br>Au Comptoir BorD, 9 allée du Marché, à Thorigné-Fouillard.</p>
+          <p class="noel-retrait"><strong>Retrait gratuit sur rendez-vous.</strong><br>L’atelier confirme le délai et le lieu à Thorigné-Fouillard.</p>
         </div>
         <figure class="noel-portrait">
           <img src="/media/atelier-avent/noel-noel.webp" width="768" height="1024" fetchpriority="high" alt="Noël-Noël, la figurine blanche du cousin du Père Noël, avec bonnet et grande barbe.">
@@ -78,20 +103,23 @@
           </div>
         </div>
         <div id="personnages-etincelles">
-          <h3 class="noel-sous-titre">Les figurines du calendrier de l’Avent</h3>
-          <p class="sectionlead">Choisis le personnage que tu as vu chez Vincent et découvre son histoire. Chaque fiche donne le prix, les finitions et un lien pour demander ta figurine en retrait. <!-- SUPPLEMENT_LUM --></p>
-          <div class="atelier-grille">
+          <h3 class="noel-sous-titre" id="titre-figurines" tabindex="-1">Les figurines du calendrier de l’Avent</h3>
+          <p class="sectionlead">Retrouve les personnages de la vitrine. Consulte la fiche de chaque figurine pour connaître les finitions et les modalités de retrait.</p>
+          <div class="atelier-grille" id="liste-figurines">
             <!-- FIGURINES_AVENT -->
-            <!-- DERNIERE_FIGURINE -->
           </div>
+          <nav class="boutique-pagination" aria-label="Pages des figurines" data-pagination hidden>
+            <button type="button" aria-controls="liste-figurines" data-page-precedente>Précédente</button>
+            <span data-page-etat role="status"></span>
+            <button type="button" aria-controls="liste-figurines" data-page-suivante>Suivante</button>
+          </nav>
           <p class="noel-note">La Fée L.I.C.I.E. et le Petit Roi des Étoiles sont à découvrir dans le conte.</p>
         </div>
         <details class="noel-annexe">
-          <summary>Autres créations 3D et essais de paiement</summary>
+          <summary>Autres créations 3D</summary>
           <div class="grid noel-historique">
           <article class="prd" id="fee-cyber-magique" data-product="fee-cyber-magique"><div class="visual"><div class="photo-frame" data-photo-box="fee-cyber-magique"><div class="photo-icon" aria-hidden="true">✦</div><span class="photo-state">Photographie réelle du modèle à ajouter</span></div></div><div class="info"><div class="cat">Création 3D · IA OU PAS IA</div><h3>Fée Cyber-Magique de Noël</h3><p class="brief">Une fée de Noël aux détails féeriques, créée dans notre atelier 3D.</p><p class="detail">Une pièce décorative fabriquée à la commande.</p><p class="detail"><!-- FINITIONS_PLA -->.</p><p class="detail"><!-- LUM_FEE --></p><p class="ip-product-kit">🎥 Film d’impression + STL partageable + G-code adaptés K1C / Bambu A1</p><div class="bottom"><strong class="cost">39,90 €</strong><span>Tarif confirmé</span></div><!-- SECURITE_FEE --><a class="ship-test-link" href="/test-paiement.html?produit=fee-cyber-magique">🧪 Tester le retrait gratuit · Stripe TEST</a><p class="ship-test-info">Simulation sans débit réel. Retrait gratuit sur rendez-vous au Comptoir BorD.</p></div></article><article class="prd" id="lutin-etoile" data-product="lutin-etoile"><div class="visual"><div class="photo-frame" data-photo-box="lutin-etoile"><div class="photo-icon" aria-hidden="true">★</div><span class="photo-state">Photographie réelle du modèle à ajouter</span></div></div><div class="info"><div class="cat">Création 3D · IA OU PAS IA</div><h3>Le Lutin Étoilé</h3><p><a href="/figurines/lutin-etoile.html">Voir la fiche du Lutin Étoilé</a></p><p class="brief">L'esprit farceur et magique de Noël en petit personnage imprimé en 3D.</p><p class="detail">Création décorative sur commande, avec petits détails de l'univers des Sept Étincelles.</p><p class="detail"><!-- FINITIONS_PLA -->.</p><p class="detail"><!-- LUM_LUTIN --></p><p class="ip-product-kit">🎥 Film d’impression + STL partageable + G-code adaptés K1C / Bambu A1</p><div class="bottom"><strong class="cost">19,90 € TTC</strong><span>Tarif confirmé</span></div><a class="ship-test-link" href="/test-paiement.html?produit=lutin-etoile">🧪 Tester le retrait gratuit · Stripe TEST</a><p class="ship-test-info">Simulation sans débit réel. Retrait gratuit sur rendez-vous au Comptoir BorD.</p></div></article><article class="prd" id="gardien-temps" data-product="gardien-temps"><div class="visual"><div class="photo-frame" data-photo-box="gardien-temps"><div class="photo-icon" aria-hidden="true">◷</div><span class="photo-state">Photographie réelle du modèle à ajouter</span></div></div><div class="info"><div class="cat">Création 3D · IA OU PAS IA</div><h3>Le Gardien du Temps</h3><p class="brief">Tic-Tac veille sur le compte à rebours de Noël.</p><p class="detail">Figurine décorative imprimée sur commande, inspirée de l'univers de Thorigné-Fouillard.</p><p class="detail"><!-- FINITIONS_PLA -->.</p><p class="detail"><!-- LUM_GARDIEN --></p><p class="ip-product-kit">🎥 Film d’impression + STL partageable + G-code adaptés K1C / Bambu A1</p><div class="bottom"><strong class="cost">29,90 €</strong><span>Tarif confirmé</span></div><!-- SECURITE_GARDIEN --><a class="ship-test-link" href="/test-paiement.html?produit=gardien-temps">🧪 Tester le retrait gratuit · Stripe TEST</a><p class="ship-test-info">Simulation sans débit réel. Retrait gratuit sur rendez-vous au Comptoir BorD.</p></div></article>
           </div>
-          <p id="test-stripe">Espace de validation · <a href="/test-paiement.html">Ouvrir la simulation Stripe</a></p>
         </details>
         <details class="noel-annexe" id="pack-fabrication">
           <summary>Le pack de fabrication pour les pièces éligibles</summary>
@@ -105,16 +133,16 @@
         <h2 id="titre-media">Boutique Média</h2>
         <p class="sectionlead"><strong>Fabrique ton délire en son, image ou vidéo.</strong> Raconte l’idée, le style et le format. L’atelier te confirme le devis et le délai.</p>
         <div class="p1-grid">
-          <article><h3>Son</h3><p>Une voix off, un message audio ou une ambiance sonore pour donner vie à ton idée.</p><a class="action" href="/?offre=son#f-creative">Proposer un projet son</a></article>
-          <article><h3>Image</h3><p>Un visuel pour une publication, une retouche ou une illustration à partir de ton brief.</p><a class="action" href="/?offre=image#f-creative">Proposer un projet image</a></article>
-          <article><h3>Vidéo et clips</h3><p>Un clip pour les réseaux, une scène animée ou une vidéo personnalisée.</p><a class="action" href="/?offre=video#f-creative">Proposer un projet vidéo</a><a href="/studio.html">Voir les exemples du studio</a></article>
+          <article id="media-son"><h3>Son</h3><p>Une voix off, un message audio ou une ambiance sonore pour donner vie à ton idée.</p><a class="action" href="/?offre=son#f-creative">Proposer un projet son</a></article>
+          <article id="media-image"><h3>Image</h3><p>Un visuel pour une publication, une retouche ou une illustration à partir de ton brief.</p><a class="action" href="/?offre=image#f-creative">Proposer un projet image</a></article>
+          <article id="media-video"><h3>Vidéo et clips</h3><p>Un clip pour les réseaux, une scène animée ou une vidéo personnalisée.</p><a class="action" href="/?offre=video#f-creative">Proposer un projet vidéo</a><a href="/studio-multimedia#titre-clip">Voir « Pourquoi toi ? »</a></article>
         </div>
       </div>
     </section>
 
     <section class="block" id="accompagnement" aria-labelledby="titre-accompagnement">
       <div class="wrap">
-        <h2 id="titre-accompagnement">Rayonner sur les réseaux avec l’IA</h2>
+        <h2 id="titre-accompagnement"><span id="particuliers">Particuliers</span> · Créer et transmettre avec l’IA</h2>
         <p class="sectionlead">Un accompagnement grand public pour trouver des idées, choisir le format adapté, organiser ses publications et garder sa voix. On travaille la méthode avec des exemples et des astuces à essayer chez soi.</p>
         <div class="p1-grid">
           <article><h3>10&nbsp;€</h3><p>Découvrir les premiers usages pour tes publications.</p><a class="action" href="/?offre=public10#f-pro">Me renseigner sur l’offre à 10&nbsp;€</a></article>
@@ -151,6 +179,25 @@
           <p>Session découverte de 2&nbsp;h à 10&nbsp;€ par commerce pour travailler les visuels, les messages et les réflexes anti-arnaques.</p>
           <p><a href="/?offre=pro10#f-pro">Demander une place</a> · <a href="/?offre=vip#f-pro">VIP</a> · <a href="/?offre=gold#f-pro">GOLD</a></p>
         </details>
+        <details class="noel-annexe" id="dmaic">
+          <summary>Améliorer un processus avec le DMAIC</summary>
+          <p>Pour les commerçants et les artisans, on applique une démarche Lean Six Sigma à un problème concret. Par exemple, réduire le temps passé à traiter les demandes clients.</p>
+          <ol class="boutique-dmaic">
+            <li><strong>Définir</strong> le problème et le résultat attendu.</li>
+            <li><strong>Mesurer</strong> ce qui se passe aujourd’hui.</li>
+            <li><strong>Analyser</strong> les causes du problème.</li>
+            <li><strong>Améliorer</strong> le processus et tester les changements.</li>
+            <li><strong>Contrôler</strong> les résultats et suivre leur évolution.</li>
+          </ol>
+          <p><a href="/?offre=pro10#f-pro">Parler de mon commerce à l’atelier</a></p>
+        </details>
+      </div>
+    </section>
+    <section class="block" id="iacoins-boutique" aria-labelledby="titre-iacoins-boutique">
+      <div class="wrap">
+        <h2 id="titre-iacoins-boutique">Offrir et utiliser des IAcoins</h2>
+        <p class="sectionlead">On prépare un solde utilisable dans toute la boutique IA OU PAS IA ?, avec la possibilité d’offrir une partie de ses IAcoins à un proche. L’achat, le transfert et l’utilisation du solde sont en préparation.</p>
+        <p><a href="/#ia-coins">En savoir plus sur les IAcoins</a></p>
       </div>
     </section>
     <section class="block noel-refuges" aria-labelledby="titre-refuges">
@@ -163,6 +210,12 @@
         <img src="/media/refuges-sonores/maree-de-minuit.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Estuaire breton imaginé sous un ciel bleu nuit, avec une traînée de lumière sur l’eau.">
       </div>
     </section>
+    <section class="block boutique-dark" id="dark" aria-labelledby="titre-dark">
+      <div class="wrap">
+        <h2 id="titre-dark">DARK arrive</h2>
+        <p>On vous annoncera son ouverture ici.</p>
+      </div>
+    </section>
   </main>
   <footer class="footer">
     <div class="wrap">
@@ -172,7 +225,7 @@
         <a href="/conditions-vente-projet.html">Projet de CGV et médiation</a>
         <a href="/retractation.html">Rétractation</a>
         <a href="/qui-sommes-nous.html">Qui sommes-nous&nbsp;? On a besoin de vous</a>
-        <a href="/zone-nocturne.html">Zone nocturne · 18+</a>
+        <a href="#dark">DARK</a>
         <a href="mailto:labrech44@iaoupasia.com">Nous écrire</a>
       </div>
     </div>

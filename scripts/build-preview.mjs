@@ -37,7 +37,7 @@ if (!isProduction) {
 const work = new URL('../work-p1/', import.meta.url);
 const xpHero = await (await import('node:fs/promises')).readFile(new URL('experience-2026.html', work), 'utf8');
 const xpCss = await (await import('node:fs/promises')).readFile(new URL('experience-2026.css', work), 'utf8');
-const xpNav = '<nav class="onglets" aria-label="Explorer le site"><a href="#xp-univers">Découvrir</a><a href="#creative-lab">Créer</a><a href="#trust-lab">Vérifier</a><a href="/lab-3d.html">Lab 3D</a><a href="/studio.html">Films &amp; sons</a><a href="/avant-premieres.html">Les Sept Étincelles</a><a href="/qui-sommes-nous.html">Qui sommes-nous ?</a></nav>';
+const xpNav = '<nav class="onglets" aria-label="Explorer le site"><a href="#xp-univers">Découvrir</a><a href="/boutique.html">Boutique</a><a href="#creative-lab">Créer</a><a href="#trust-lab">Vérifier</a><a href="/lab-3d.html">Lab 3D</a><a href="/studio.html">Films &amp; sons</a><a href="/avant-premieres.html">Les Sept Étincelles</a><a href="/qui-sommes-nous.html">Qui sommes-nous ?</a></nav>';
 const restoredPublicPages = [
   'index.html', 'avant-premieres.html', 'boutique.html', 'studio.html',
   'lab-3d.html', 'qui-sommes-nous.html', 'refuges-sonores.html',
@@ -76,6 +76,9 @@ for (const name of restoredPublicPages) {
     html = html.replace(/<section aria-labelledby="lab3d-title" id="lab3d-first"/i, '<section aria-labelledby="lab3d-title" id="lab3d-first" hidden');
     html = html.replace(/<section id="noel-2026" class="nf-hero"/i, '<section id="noel-2026" class="nf-hero" hidden');
     html = html.replace(/<body>/i, '<body>\n<a class="xp-skip" href="#xp-accueil">Aller au contenu</a>');
+    html = html.replace('Un seul porte-monnaie. Deux labs.', 'Un solde pour toute la boutique');
+    html = html.replace('Tes IAcoins servent à créer comme à vérifier. Un compte, un solde, zéro abonnement.', 'On prépare un solde IAcoins utilisable dans toute la boutique, pour la création, la vérification, la 3D et les autres prestations.');
+    html = html.replace('<a href="/zone-nocturne.html">Zone nocturne · 18+</a>', '<a href="/boutique.html#dark">DARK</a>');
   }
   if (name === 'boutique.html') {
     html = html.replace(/<details>\s*<summary>Simulation de paiement<\/summary>[\s\S]*?<\/details>/gi,'');
@@ -96,7 +99,7 @@ for (const name of originalStylesheets) {
   await writeFile(new URL(name,output),css);
 }
 await writeFile(new URL('recuperation-media.css',output),'.media-indisponible{display:grid;place-items:center;min-height:80px;padding:22px;border:1px dashed #7b4351;border-radius:12px;background:#28171f;color:#f5d6e0;text-align:center}');
-for (const name of ['studio.js','noel.js','atelier-avent.js','commerce.js','mer-de-saint-malo.js']) {
+for (const name of ['studio.js','noel.js','atelier-avent.js','commerce.js','mer-de-saint-malo.js','boutique-parcours.js']) {
   const script=await (await import('node:fs/promises')).readFile(new URL(name,work),'utf8');
   await writeFile(new URL(name,output),script);
 }
@@ -134,19 +137,20 @@ await writeFile(new URL('media/noel-thofou.webp',output),bannerBytes);
 await writeFile(new URL('media/noel-thofou.svg',output),winterBanner);
 await writeFile(new URL('media/logo.svg',output),logoSvg);
 const figures=[
-['atlas-compagnon','Atlas · Le compagnon bleu'],
-['chou-grognon','Chou Grognon · Le chou-fleur de Noël'],
-['floconix','Floconix · Le bonhomme de neige'],
-['gardien-etincelles','Le Gardien des Étincelles'],
-['lutin-etoile','Le Lutin Étoilé'],
-['noel-noel','Noël-Noël · Le cousin du Père Noël'],
-['pinky-paillette','Pinky Paillette · La Fée dorée'],
-['pistache','Pistache · Le voyageur de Noël'],
-['ren-bip','Ren’Bip · Le renne robot de Noël']
+  ['atlas-compagnon','Atlas · Le compagnon bleu','atlas-compagnon'],
+  ['chou-grognon','Chou Grognon · Le chou-fleur de Noël'],
+  ['floconix','Floconix · Le bonhomme de neige','floconix-portrait'],
+  ['gardien-etincelles','Le Gardien des Étincelles','gardien-etincelles'],
+  ['lutin-etoile','Le Lutin Étoilé','lutin-etoile'],
+  ['noel-noel','Noël-Noël · Le cousin du Père Noël','noel-noel'],
+  ['pinky-paillette','Pinky Paillette · La Fée dorée','fee-doree'],
+  ['pistache','Pistache · Le voyageur de Noël','pistache'],
+  ['ren-bip','Ren’Bip · Le renne robot de Noël','ren-bip']
 ];
+const textHtml = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 await mkdir(new URL('figurines/',output),{recursive:true});
 for (const [slug,label] of figures) {
-  const cleanLabel=label.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const cleanLabel=textHtml(label);
   const isLocked=slug==='aurelune';
   const page='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+cleanLabel+' | IA OU PAS IA</title><link rel="stylesheet" href="/recuperation.css"></head><body><header class="bar"><div class="wrap"><a class="logo" href="/">IA <em>OU PAS</em> IA ?</a><nav class="nav"><a href="/boutique.html">Boutique</a><a href="/avant-premieres.html">Les Sept Étincelles</a></nav></div></header><main class="wrap block"><p class="eyebrow">Créations de Noël · Lab 3D</p><h1>'+cleanLabel+'</h1><p>'+(isLocked?'Révélation prévue le 24 décembre. Aucune présentation anticipée.':'Figurine présentée dans le projet Les Sept Étincelles. Les photographies réelles, les caractéristiques et les conditions de vente doivent être vérifiées avant toute commande.')+'</p><p><a class="action" href="/boutique.html">Revenir à la boutique</a></p></main></body></html>';
   await writeFile(new URL('figurines/'+slug+'.html',output),page);
@@ -161,6 +165,22 @@ for(const [slug] of figures) {
   page=page.replace(/href="\/test-paiement\.html[^"]*"/gi,'href="/boutique-achat.html"');
   await writeFile(fname,page);
 }
+
+const boutiquePath = new URL('boutique.html', output);
+const boutique = await (await import('node:fs/promises')).readFile(boutiquePath, 'utf8');
+const figurinesMarker = '<!-- FIGURINES_AVENT -->';
+if (!boutique.includes(figurinesMarker)) throw Error('Emplacement des figurines absent de la boutique');
+const figureCards = figures.map(([slug, label, photo]) => {
+  const visual = photo
+    ? `<img src="/media/atelier-avent/${photo}.webp" width="360" height="270" loading="lazy" decoding="async" alt="">`
+    : '';
+  return `<article class="boutique-figurine" data-figurine>
+    ${visual}
+    <div><h4>${textHtml(label)}</h4><a href="/figurines/${slug}.html">Voir la fiche<span class="boutique-sr"> · ${textHtml(label)}</span></a></div>
+  </article>`;
+}).join('\n');
+await writeFile(boutiquePath, boutique.replace(figurinesMarker, figureCards));
+
 // Chaque dossier interne ou brouillon reste exclu des fichiers publics.
 for (const name of ['boutique-test.html','test-paiement.html','administration-medias.html','conditions-vente-projet.html','confidentialite-projet.html','boutique-preparation.html','atelier-notifications.html','commande-retrait.html','preparation-ouverture.html','preparation-livraison.html','retractation-projet.html','mentions-legales-projet.html']) {
   await rm(new URL(name,output),{force:true});

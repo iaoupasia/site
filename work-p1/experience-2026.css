@@ -40,6 +40,35 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .xp-button-light:hover{background:#ffd9e2}
 .xp-footnote{font-size:.82rem;color:#c7a8b1;margin:18px 0 0}
 .xp-footnote span{color:#fd7891}
+.xp-clip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  padding: clamp(1.2rem, 4vw, 2.5rem);
+  border: 1px solid #68404f;
+  border-radius: 1.25rem;
+  background: #21131c;
+}
+.xp-clip h2 {
+  margin: 0 0 .65rem;
+  color: #fff;
+  font: 800 clamp(1.75rem, 3.5vw, 3.2rem)/1.15 system-ui, sans-serif;
+}
+.xp-clip p { color: #f1e4e9; font-size: 1rem; line-height: 1.65; }
+.xp-clip .xp-clip-credit { color: #dcbbc6; }
+.xp-clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: .75rem;
+  background: #09070a;
+}
+@media (max-width: 760px) {
+  .xp-clip { grid-template-columns: minmax(0, 1fr); }
+}
 .xp-stage{min-width:0;background:#151118;border:1px solid rgba(255,255,255,.22);border-radius:27px;padding:15px;box-shadow:0 22px 110px #000c,0 0 0 1px #681b2d33;transform:rotate(1deg)}
 .xp-stage-top,.xp-stage-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .xp-stage-top{font-weight:800;font-size:.73rem;letter-spacing:.09em;color:#d9bdc7;padding:8px 6px 14px}

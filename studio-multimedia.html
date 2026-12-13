@@ -32,7 +32,7 @@
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0 60px}
     .card{padding:22px;border:1px solid #39343a;background:var(--panel);border-radius:16px}
     .card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
-    .action{display:inline-block;background:var(--red);color:white;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px;margin:20px 10px 0 0}
+    .action{display:inline-block;background:#b62038;color:white;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px;margin:20px 10px 0 0}
     .secondary{background:transparent;border:1px solid #ad8b95}
     .foot{border-top:1px solid #39343a;color:var(--muted);padding:30px 0;margin-top:45px;font-size:.93rem}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -41,13 +41,13 @@
 <body>
   <header><nav class="wrap nav" aria-label="Navigation">
     <a class="logo" href="/">IA ou <b>PAS IA ?</b></a>
-    <a href="/catalogue.html">Boutique &amp; prestations</a>
+    <a href="/boutique.html">Boutique &amp; prestations</a>
     <a href="https://www.youtube.com/@IAouPASIA" rel="noopener noreferrer" target="_blank">Les Refuges Sonores</a>
   </nav></header>
   <main class="wrap">
     <section class="hero">
       <div class="eyebrow">Créations • Musique • Cinéma • Intelligence artificielle</div>
-      <h1>Vous avez une idée ? <span>On vous répondra avec du rêve.</span></h1>
+      <h1>Imaginez. <span>On crée avec vous.</span></h1>
       <p class="lead">Un clip, une chanson, une voix ou un souvenir à transformer en images ? Notre studio combine imagination humaine et outils IA pour donner vie à vos histoires.</p>
       <div class="pills"><span>Clips musicaux</span><span>Vidéos personnalisées</span><span>Voix &amp; narration</span><span>Formats réseaux sociaux</span></div>
     </section>
@@ -56,13 +56,13 @@
       <h2 id="titre-clip">POURQUOI TOI ?</h2>
       <strong>AKSEL BGAYET</strong> · Artiste virtuel · KABYLE SONGS RECORDS
       <p>Un récit de cœur brisé, de courage et de renaissance. Paroles écrites en famille ; musique et voix générées avec Suno Pro. Réalisation audiovisuelle assistée par IA.</p>
-      <video id="clip" class="film" controls playsinline preload="metadata" hidden aria-label="Clip Pourquoi toi ? d'Aksel Bgayet">
+      <video id="clip" class="film" controls playsinline preload="metadata" poster="/public-media/pourquoi-toi-affiche.webp" aria-label="Clip Pourquoi toi ? d'Aksel Bgayet">
         <source src="/public-media/POURQUOI_TOI_CLIP_FINAL_SYNC.mp4" type="video/mp4">
-        Votre navigateur ne prend pas en charge les vidéos HTML5.
+        <a href="/public-media/POURQUOI_TOI_CLIP_FINAL_SYNC.mp4">Ouvrir la vidéo Pourquoi toi ?</a>
       </video>
-      <div class="waiting" id="clip-waiting" role="status"><strong>Le clip arrive dans le Studio</strong><p>Le lecteur s'affichera dès que la vidéo sera publiée sur le site.</p></div>
-      <a class="action" href="mailto:labrech44@iaoupasia.com?subject=Mon%20idee%20de%20clip%20musical">Parlez-nous de votre projet</a>
-      <a class="action secondary" href="/catalogue.html">Découvrir les prestations</a>
+      <p class="waiting" id="clip-waiting" role="status" hidden><a href="/public-media/POURQUOI_TOI_CLIP_FINAL_SYNC.mp4">Le lecteur n’a pas pu charger le clip. Ouvrir la vidéo directement.</a></p>
+      <a class="action" href="/?offre=video#f-creative">Parlez-nous de votre projet</a>
+      <a class="action secondary" href="/boutique.html#media">Découvrir les prestations</a>
     </section>
     <section aria-labelledby="titre-offres">
       <h2 id="titre-offres">Et si nous racontions votre histoire ?</h2>
@@ -76,9 +76,8 @@
   <footer class="foot"><div class="wrap">IA OU PAS IA ? · Création multimédia assistée par IA · <a href="/">Retour à l'accueil</a></div></footer>
   <script>
     const clip = document.getElementById('clip');
-    clip.addEventListener('loadedmetadata', () => {
-      clip.hidden = false;
-      document.getElementById('clip-waiting').hidden = true;
-    });
+    const showVideoFallback = () => { document.getElementById('clip-waiting').hidden = false; };
+    clip.addEventListener('error', showVideoFallback);
+    clip.querySelector('source').addEventListener('error', showVideoFallback);
   </script>
 </body></html>
