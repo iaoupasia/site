@@ -40,7 +40,8 @@ jobs:
               if(!res.ok) throw Error("HTTP "+res.status);
               if(kind==="html") {
                 if(!text.toLowerCase().includes("<html")) throw Error("La page ne contient pas de HTML");
-                if(label.startsWith("Accueil") && !text.includes("Cloudflare, Inc.")) throw Error("Ancienne version du site encore servie, migration du domaine a verifier");
+                if(label.startsWith("Accueil") && (!text.includes('work-p1-2026-12-11-4b66d80') || !text.includes('id="xp-accueil"'))) throw Error("La nouvelle experience IA OU PAS IA ne se trouve pas sur le domaine");
+                if(label.startsWith("Accueil") && text.includes('<meta name="robots" content="noindex, nofollow">')) throw Error("Indexation du nouveau site bloquee");
                 if(label==="Catalogue" && !text.includes("titre-figurines")) throw Error("Nouvelle boutique absente du deploiement");
                 if(label==="Catalogue du conte" && !text.includes("Fée-L.I.C.I.E.")) throw Error("Page du conte absente du deploiement");
                 if(label==="LAB 3D" && (!text.includes("idea-form") || !text.includes("categoryWeight") || !text.includes("STL"))) throw Error("Simulateur LAB 3D non servi");
