@@ -25,6 +25,9 @@ jobs:
             "https://iaoupasia.com/?utm_source=chatgpt&utm_medium=audit&utm_campaign=controle_domaines",
             "http://iaoupasia.fr/?utm_source=chatgpt&utm_medium=audit&utm_campaign=controle_domaines"
           ]
+          targets += [f"https://{domain}/catalogue.html?utm_source=chatgpt&utm_medium=audit&utm_campaign=controle_domaines" for domain in domains[1:]]
+          targets += [f"https://www.{domain}/?utm_source=chatgpt&utm_medium=audit&utm_campaign=controle_domaines" for domain in domains[1:]]
+          targets += ["https://www.iaoupasia.com/catalogue?utm_source=chatgpt&utm_medium=audit&utm_campaign=controle_domaines"]
           print("AUDIT_TIME_UTC",datetime.datetime.now(datetime.timezone.utc).isoformat(),flush=True)
           def probe(url):
             cmd = ["curl","-sS","-L","--max-redirs","9","--max-time","21","--connect-timeout","7","-D","-","-o","/dev/null","-w","\n@@AUDIT@@ %{http_code}|%{url_effective}|%{num_redirects}|%{ssl_verify_result}\n",url]
