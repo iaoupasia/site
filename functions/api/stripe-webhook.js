@@ -13,7 +13,7 @@ async function verifySignature(payload, signatureHeader, secret) {
   const signatures = entries.filter(([k]) => k === "v1").map(([,v]) => v);
   const t = Number(timestamp);
   if (!Number.isInteger(t) || Math.abs(Date.now() / 1000 - t) > 300 || signatures.length === 0) return false;
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret.slice(6)), {name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), {name:"HMAC",hash:"SHA-256"},false,["sign"]);
   const digest = await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(timestamp + "." + payload));
   const expected = [...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,"0")).join("");
   return signatures.some(value => constantTimeHexMatch(expected, value));
@@ -31,7 +31,9 @@ export async function onRequestPost({ request, env }) {
   let event;
   try { event = JSON.parse(raw); } catch { return fail("Événement illisible.", 400); }
   if (event.livemode !== true) return fail("Événement Stripe hors production.", 400);
-  if (event.type !== "checkout.session.completed") return reply({ received: true, ignored: true });
+  if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
+    return reply({ received: true, ignored: true });
+  }
   const session = event.data?.object;
   const email = session?.customer_details?.email || session?.customer_email;
   const sku = session?.metadata?.sku;

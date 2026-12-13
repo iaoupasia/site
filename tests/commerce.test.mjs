@@ -55,13 +55,13 @@ test("webhook Stripe rejette une signature invalide", async () => {
 test("un webhook signé non pertinent reçoit 200 sans commande", async () => {
   const payload = JSON.stringify({id:"evt_unused", livemode:true,type:"customer.created",data:{object:{}}});
   const t = Math.floor(Date.now()/1000);
-  const key = "testsecret";
+  const key = "whsec_testsecret";
   const sig = createHmac("sha256",key).update(t+"."+payload).digest("hex");
   const response = await webhook({
     request: new Request("https://www.iaoupasia.com/api/stripe-webhook", {
       method:"POST", headers:{"stripe-signature": "t="+t+",v1="+sig}, body:payload
     }),
-    env:{ DB:{}, STRIPE_WEBHOOK_SECRET:"whsec_"+key, RESEND_API_KEY:"x",
+    env:{ DB:{}, STRIPE_WEBHOOK_SECRET:key, RESEND_API_KEY:"x",
       RESEND_FROM:"mail@iaoupasia.com", ATELIER_EMAIL:"atelier@iaoupasia.com" }
   });
   assert.equal(response.status, 200);
@@ -136,7 +136,7 @@ test("webhook de commande signe : enregistrement et emails envoyes une seule foi
       };
     }
   };
-  const secret="testing-key";
+  const secret="whsec_testing-key";
   const event={
     id:"evt_signed_123", type:"checkout.session.completed",livemode:true,
     data:{object:{
@@ -145,17 +145,29 @@ test("webhook de commande signe : enregistrement et emails envoyes une seule foi
       metadata:{sku:"lutin-etoile",quantity:"1",cgv_version:"test-2026"}
     }}
   };
-  const payload=JSON.stringify(event);
-  const ts=Math.floor(Date.now()/1000);
-  const sig=createHmac("sha256",secret).update(ts+"."+payload).digest("hex");
-  const invoke=()=>webhook({
-    request:new Request("https://www.iaoupasia.com/api/stripe-webhook",{
-      method:"POST",body:payload,headers:{"stripe-signature": "t="+ts+",v1="+sig}
-    }),
-    env:{DB,STRIPE_WEBHOOK_SECRET:"whsec_"+secret,RESEND_API_KEY:"fake-key",
-      RESEND_FROM:"facturation@notification.iaoupasia.com",ATELIER_EMAIL:"atelier@iaoupasia.com"}
+  const invoke = (stripeEvent, signatureSecret = secret) => {
+    const payload = JSON.stringify(stripeEvent);
+    const ts = Math.floor(Date.now() / 1000);
+    const sig = createHmac("sha256", signatureSecret).update(ts + "." + payload).digest("hex");
+    return webhook({
+      request: new Request("https://www.iaoupasia.com/api/stripe-webhook", {
+        method: "POST", body: payload, headers: {"stripe-signature": "t=" + ts + ",v1=" + sig}
+      }),
+      env: {DB, STRIPE_WEBHOOK_SECRET: secret, RESEND_API_KEY: "fake-key",
+        RESEND_FROM: "facturation@notification.iaoupasia.com", ATELIER_EMAIL: "atelier@iaoupasia.com"}
+    });
+  };
+  const wrongSecret = await invoke(event, "testing-key");
+  assert.equal(wrongSecret.status, 400);
+  const unpaid = await invoke({
+    ...event,
+    data: {object: {...event.data.object, payment_status: "unpaid"}}
   });
-  const result1=await invoke();
+  assert.equal((await unpaid.json()).awaitingPayment, true);
+  assert.equal(storage.size, 0);
+
+  const paidEvent = {...event, id: "evt_paid_123", type: "checkout.session.async_payment_succeeded"};
+  const result1=await invoke(paidEvent);
   assert.equal(result1.status,200);
   assert.equal((await result1.json()).saved,true);
   assert.equal(storage.size,1);
@@ -164,7 +176,7 @@ test("webhook de commande signe : enregistrement et emails envoyes une seule foi
   assert.equal(notifications.length,2);
   assert.equal(notifications[0].body.to[0],"client@example.com");
   assert.equal(notifications[1].body.to[0],"atelier@iaoupasia.com");
-  const result2=await invoke();
+  const result2=await invoke(paidEvent);
   assert.equal(result2.status,200);
   assert.equal(notifications.length,2,"Aucun doublon d'e-mail sur une relivraison de webhook");
 });
