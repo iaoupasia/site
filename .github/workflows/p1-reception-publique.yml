@@ -1,0 +1,40 @@
+name: Reception P1 des vraies pages et medias du Work
+on:
+  push:
+    branches: [p1-reception-publique-20261213]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reception:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Controle concret du site public et des medias originaux
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, json, concurrent.futures, datetime
+          base="https://www.iaoupasia.com"
+          html=["/","/avant-premieres","/boutique","/studio","/lab-3d","/qui-sommes-nous","/refuges-sonores","/mer-de-saint-malo","/notice-securite-figurines","/catalogue","/boutique-achat","/retractation"]
+          media=["/media/noel-thofou.webp","/media/le-film.mp4","/media/confiance.mp4","/media/canard.mp4","/media/studio-demo.mp4","/media/refuges-sonores/maree-de-minuit.mp4","/media/atelier-avent/les-sept-etincelles-atelier.mp4","/media/mystere-thofou.mp3","/media/mer-saint-malo/la-mer-de-saint-malo.mp4","/media/mer-saint-malo/la-mer-de-saint-malo-tempete.mp4","/media/mer-saint-malo/shorts/saint-malo.mp4","/media/bonhomme-de-neige.zip","/media/studio-poster.webp","/media/atelier-avent/fee-doree.webp","/media/mer-saint-malo/miniature-tempete.jpg","/media/le-film.vtt","/media/studio-demo.vtt"]
+          others=["/media/etincelles-episode-1.mp4","/media/etincelles-episode-2.mp4","/media/etincelles-episode-3.mp4","/media/etincelles-episode-4.mp4","/media/etincelles-episode-5.mp4","/media/etincelles-episode-6.mp4","/media/etincelles-episode-7.mp4"]
+          private=["/administration-medias.html","/boutique-test.html","/preparation-ouverture.html","/conditions-vente-projet.html","/test-paiement.html"]
+          rows=[("page",p) for p in html]+[("media",p) for p in media]+[("possible_media",p) for p in others]+[("private",p) for p in private]
+          def check(item):
+            kind,path=item
+            req=urllib.request.Request(base+path,method="HEAD",headers={"User-Agent":"IAouPASIA-Launch-QA/1"})
+            try:
+              with urllib.request.urlopen(req,timeout=22) as r:
+                return dict(kind=kind,path=path,status=r.status,type=r.headers.get("Content-Type",""),length=r.headers.get("Content-Length",""),url=r.url)
+            except urllib.error.HTTPError as e:
+              return dict(kind=kind,path=path,status=e.code,type=e.headers.get("Content-Type",""),length=e.headers.get("Content-Length",""),url=e.url)
+            except Exception as e:
+              return dict(kind=kind,path=path,status=0,error=str(e)[:160])
+          with concurrent.futures.ThreadPoolExecutor(max_workers=14) as p: data=list(p.map(check,rows))
+          print("P1_PUBLIC_CHECK_UTC",datetime.datetime.now(datetime.timezone.utc).isoformat())
+          for r in data:print("P1_ITEM",json.dumps(r,ensure_ascii=False),flush=True)
+          failed=[r for r in data if (r['kind']=='page' and r['status']!=200) or (r['kind']=='media' and (r['status'] not in (200,206) or ('text/html' in r.get('type','')))) or (r['kind']=='private' and r['status'] in (200,206) and 'text/html' not in r.get('type',''))]
+          print("P1_SUMMARY",json.dumps({"items":len(data),"critical_missing":failed,"possible_media": [r for r in data if r['kind']=='possible_media']}))
+          # Nonfatal run, report failures in logs so the site is not silently described as complete.
+          PY
