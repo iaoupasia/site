@@ -49,6 +49,12 @@ for (const name of restoredPublicPages) {
     html = html.replace(/<a href="#red-drop">RED DROP<\/a>/g,'<a href="#noel-2026">Noël à ThoFou</a>');
     html = html.replace(/<section class="bloc reddrop" id="red-drop"/g,'<section hidden class="bloc reddrop" id="red-drop"');
   }
+  if (name === 'boutique.html') {
+    html = html.replace(/<details>\s*<summary>Simulation de paiement<\/summary>[\s\S]*?<\/details>/gi,'');
+    html = html.replace(/<a[^>]*href="\/test-paiement\.html[^"]*"[^>]*>[^<]*<\/a>/gi,'');
+    html = html.replace(/href="\/preparation-livraison\.html"/g,'href="mailto:labrech44@iaoupasia.com?subject=Question%20livraison"');
+    html = html.replace(/href="\/conditions-vente-projet\.html"/g,'href="/boutique-achat.html"');
+  }
   await writeFile(new URL(name, output), html);
 }
 const commonStylesheet = await (await import('node:fs/promises')).readFile(new URL('recuperation.css',work), 'utf8');
@@ -61,10 +67,10 @@ for (const name of originalStylesheets) {
   await writeFile(new URL(name,output),css);
 }
 await writeFile(new URL('recuperation-media.css',output),'.media-indisponible{display:grid;place-items:center;min-height:80px;padding:22px;border:1px dashed #7b4351;border-radius:12px;background:#28171f;color:#f5d6e0;text-align:center}');
-for (const name of ['noel.js','atelier-avent.js','commerce.js']) {
-  await writeFile(new URL(name,output),commonScript);
+for (const name of ['studio.js','noel.js','atelier-avent.js','commerce.js','mer-de-saint-malo.js']) {
+  const script=await (await import('node:fs/promises')).readFile(new URL(name,work),'utf8');
+  await writeFile(new URL(name,output),script);
 }
-await writeFile(new URL('studio.js',output),commonScript);
 // Build minimal truthfully labeled media and keep public original videos separately until uploaded.
 await mkdir(new URL('media/',output), {recursive:true});
 await writeFile(new URL('media/calendrier.json',output),JSON.stringify({photos:{},videos:{}},null,2));
@@ -117,6 +123,16 @@ for (const [slug,label] of figures) {
   await writeFile(new URL('figurines/'+slug+'.html',output),page);
 }
 
+await restoreMediaArchive('figurines-public.tar.gz',1,'cf96a2031cf680d9a999df13da4584cd4c04922b7087a557a121885e740f1676');
+for(const [slug] of figures) {
+  const fname=new URL('figurines/'+slug+'.html',output);
+  let page=await (await import('node:fs/promises')).readFile(fname,'utf8');
+  page=page.replace(/<details>\s*<summary>Simulation de paiement<\/summary>[\s\S]*?<\/details>/gi,'');
+  page=page.replace(/sous 48 h maximum après confirmation de la commande/gi,'selon le délai confirmé lors de la commande');
+  page=page.replace(/href="\/test-paiement\.html[^"]*"/gi,'href="/boutique-achat.html"');
+  await writeFile(fname,page);
+}
+// Chaque dossier interne ou brouillon reste exclu des fichiers publics.
 for (const name of ['boutique-test.html','test-paiement.html','administration-medias.html','conditions-vente-projet.html','confidentialite-projet.html','boutique-preparation.html','atelier-notifications.html','commande-retrait.html','preparation-ouverture.html','preparation-livraison.html','retractation-projet.html','mentions-legales-projet.html']) {
   await rm(new URL(name,output),{force:true});
 }
