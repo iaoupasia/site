@@ -1,0 +1,131 @@
+.boutique-noel {
+  --noel-ivoire: #fff3da;
+  --noel-or: #f5cd79;
+  --noel-vin: #351019;
+  --red: #b31539;
+  background: #191014;
+  color: var(--noel-ivoire);
+}
+.boutique-noel .bar {
+  background: #270c16f5;
+  border-color: #74434d;
+}
+.boutique-noel .logo em { color: #ff8296; }
+.boutique-noel a:focus-visible { outline: 3px solid #ffc96e; outline-offset: 4px; }
+.boutique-noel [id] { scroll-margin-top: 6rem; }
+.noel-vitrine {
+  padding: clamp(2.5rem, 7vw, 6rem) 0;
+  background: radial-gradient(ellipse at 87% 22%, #923444 0%, transparent 52%), var(--noel-vin);
+}
+.noel-vitrine-grille, .noel-livre-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(1.75rem, 6vw, 5rem);
+}
+.noel-lieu {
+  margin: 0 0 .7rem;
+  font-size: .82rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.noel-vitrine .noel-lieu { color: var(--noel-or); }
+.noel-vitrine h1, .noel-livre h2 {
+  margin: 0 0 1.2rem;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: .96;
+}
+.noel-vitrine h1 { font-size: clamp(2.75rem, 7vw, 6rem); }
+.noel-vitrine p:not(.noel-lieu) { max-width: 39rem; font-size: clamp(1rem, 2vw, 1.2rem); }
+.noel-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .75rem; margin-block: 1.4rem; }
+.boutique-noel .action.noel-secondaire { background: transparent; color: inherit; border: 1px solid currentColor; }
+.noel-vitrine .action:not(.noel-secondaire) { background: var(--noel-or); color: #321318; }
+.noel-retrait { padding-inline-start: 1rem; border-inline-start: 3px solid var(--noel-or); }
+.noel-portrait {
+  margin: 0;
+  padding: .6rem;
+  background: #fff0cf;
+  color: #4a2428;
+  border-radius: 46% 46% 1rem 1rem / 24% 24% 1rem 1rem;
+  box-shadow: 0 20px 55px #25061180;
+}
+.noel-portrait img {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 42vw, 520px);
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: inherit;
+}
+.noel-portrait figcaption { padding: .65rem .5rem .3rem; text-align: center; font-size: .85rem; }
+.noel-livre {
+  padding: clamp(2rem, 6vw, 4.5rem) 0;
+  background: #fff0d4;
+  color: #3b2027;
+}
+.noel-livre h2 { font-size: clamp(2.35rem, 5vw, 4.7rem); }
+.noel-livre-photo {
+  display: grid;
+  position: relative;
+  min-height: 230px;
+  max-height: 300px;
+  height: 28vw;
+  border-radius: 1rem;
+  overflow: hidden;
+  color: #fff;
+}
+.noel-livre-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 43%; }
+.noel-livre-photo span {
+  position: absolute;
+  bottom: .75rem;
+  left: .75rem;
+  max-width: calc(100% - 1.5rem);
+  background: #28151df2;
+  padding: .55rem .85rem;
+  border-radius: .45rem;
+  text-decoration: underline;
+}
+.boutique-noel section.block { padding-block: clamp(2.6rem, 6vw, 4.8rem); }
+.noel-projet {
+  padding: clamp(1rem, 3vw, 1.6rem);
+  margin: 0 0 2rem;
+  border: 1px solid #8e505c;
+  border-radius: 1rem;
+  background: #3f2029;
+}
+.noel-projet h3, .noel-projet p { margin: 0 0 .65rem; }
+.noel-projet .noel-actions { margin: 0; }
+.noel-sous-titre { font-size: clamp(1.35rem, 3vw, 2rem); margin-block: 1rem .5rem; }
+.noel-media { background: #2b1721; }
+.noel-annexe { padding: .85rem 0; border-top: 1px solid #764954; }
+.noel-annexe summary { cursor: pointer; font-weight: 750; }
+.noel-annexe summary:hover { text-decoration: underline; }
+.noel-historique { margin-top: 1rem; }
+.noel-note { color: #e5c4c7; }
+.noel-media .p1-grid .action + a { margin-top: .75rem; }
+.boutique-noel .p1-grid { margin-bottom: 0; }
+@media (max-width: 720px) {
+  .boutique-noel .bar .wrap { flex-wrap: wrap; }
+  .boutique-noel .nav { flex-wrap: wrap; }
+  .boutique-noel [id] { scroll-margin-top: 8rem; }
+  .noel-vitrine-grille, .noel-livre-grille { grid-template-columns: minmax(0, 1fr); }
+  .noel-portrait { max-width: 440px; }
+}
+@media (max-width: 380px) {
+  .boutique-noel .bar { position: static; }
+  .boutique-noel [id] { scroll-margin-top: 1rem; }
+}
+
+.noel-refuges { background: #132339; color: #edf7ff; }
+.noel-refuges .action { background: #bfdce6; color: #17212b; }
+.noel-refuges-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+.noel-refuges img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+@media (max-width: 700px) { .noel-refuges-grille { grid-template-columns: minmax(0, 1fr); } }
