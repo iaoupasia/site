@@ -1,0 +1,57 @@
+name: P1 - Verifier refonte avant publication
+on:
+  push:
+    branches: [p1-experience-ludique-dec2026]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Recuperer la refonte
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Tester securite, parcours et accessibilite
+        run: npm test
+      - name: Construire exactement le livrable Cloudflare
+        env:
+          CF_PAGES: "1"
+          CF_PAGES_BRANCH: main
+        run: npm run build
+      - name: Recette de la nouvelle page d accueil
+        run: |
+          set -eu
+          test -s dist/index.html
+          test -s dist/experience-2026.css
+          test -s dist/avant-premieres.html
+          test -s dist/boutique.html
+          test -s dist/studio.html
+          test -s dist/lab-3d.html
+          test -s dist/qui-sommes-nous.html
+          test -s dist/refuges-sonores.html
+          test -s dist/media/noel-thofou.webp
+          test -s dist/media/studio-poster.webp
+          test -s dist/media/le-film.mp4
+          test -s dist/media/atelier-avent/fee-doree.webp
+          test ! -f dist/administration-medias.html
+          test ! -f dist/test-paiement.html
+          test ! -f dist/boutique-test.html
+          test ! -f dist/_headers
+          python3 - <<'PY'
+          from pathlib import Path
+          html=Path('dist/index.html').read_text()
+          css=Path('dist/experience-2026.css').read_text()
+          assert 'id="xp-accueil"' in html, 'nouvel accueil manquant'
+          assert html.index('id="xp-accueil"') < html.index('id="lab3d-first"'), 'mauvais ordre'
+          assert 'LE FUTUR EST' in html and 'CHOISIS TON UNIVERS' in html
+          assert '<meta name="robots" content="index, follow">' in html, 'robots non corrige'
+          assert '<meta name="robots" content="noindex, nofollow">' not in html, 'noindex interdit'
+          assert 'id="red-drop"' not in html, 'ancienne campagne encore visible dans le DOM'
+          assert 'id="xp-defi"' in html and 'prefers-reduced-motion' in css
+          for anchor in ('trust-challenge','creative-lab','trust-lab','quiz','rejoindre'):
+              assert f'id="{anchor}"' in html, f'parcours perdu: {anchor}'
+          print('P1_QA_OK: nouvel accueil, noindex corrige, promos retirees, parcours et medias conserves.')
+          PY
