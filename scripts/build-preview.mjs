@@ -90,3 +90,7 @@ for (const [slug,label] of figures) {
   const page='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+cleanLabel+' | IA OU PAS IA</title><link rel="stylesheet" href="/recuperation.css"></head><body><header class="bar"><div class="wrap"><a class="logo" href="/">IA <em>OU PAS</em> IA ?</a><nav class="nav"><a href="/boutique.html">Boutique</a><a href="/avant-premieres.html">Les Sept Étincelles</a></nav></div></header><main class="wrap block"><p class="eyebrow">Créations de Noël · Lab 3D</p><h1>'+cleanLabel+'</h1><p>'+(isLocked?'Révélation prévue le 24 décembre. Aucune présentation anticipée.':'Figurine présentée dans le projet Les Sept Étincelles. Les photographies réelles, les caractéristiques et les conditions de vente doivent être vérifiées avant toute commande.')+'</p><p><a class="action" href="/boutique.html">Revenir à la boutique</a></p></main></body></html>';
   await writeFile(new URL('figurines/'+slug+'.html',output),page);
 }
+
+for (const name of ['boutique-test.html','test-paiement.html','administration-medias.html','conditions-vente-projet.html','confidentialite-projet.html','boutique-preparation.html','atelier-notifications.html','commande-retrait.html','preparation-ouverture.html','preparation-livraison.html','retractation-projet.html','mentions-legales-projet.html']) {
+  await rm(new URL(name,output),{force:true});
+}
