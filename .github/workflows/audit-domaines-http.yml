@@ -1,0 +1,46 @@
+name: Audit HTTP des six domaines IAOU PAS IA
+on:
+  push:
+    branches: [audit-domaines-http-20261213]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Tester en GET HTTP et HTTPS les variantes www et les UTM
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import subprocess, concurrent.futures, json, re, datetime, urllib.parse
+          domains = ["iaoupasia.com", "iaoupasia.fr", "iaoupasia.eu", "aiornotai.fr", "aiornotai.net", "iaornotia.com"]
+          targets = [f"{scheme}://{prefix}{domain}/" for domain in domains for scheme in ("http","https") for prefix in ("","www.")]
+          targets += [
+            "https://www.iaoupasia.com/catalogue.html",
+            "https://iaoupasia.com/catalogue.html",
+            "https://www.iaoupasia.com/lab-3d.html",
+            "https://www.iaoupasia.com/?utm_source=chatgpt&utm_medium=audit&utm_campaign=controle_domaines",
+            "https://iaoupasia.com/?utm_source=chatgpt&utm_medium=audit&utm_campaign=controle_domaines",
+            "http://iaoupasia.fr/?utm_source=chatgpt&utm_medium=audit&utm_campaign=controle_domaines"
+          ]
+          print("AUDIT_TIME_UTC",datetime.datetime.now(datetime.timezone.utc).isoformat(),flush=True)
+          def probe(url):
+            cmd = ["curl","-sS","-L","--max-redirs","9","--max-time","21","--connect-timeout","7","-D","-","-o","/dev/null","-w","\n@@AUDIT@@ %{http_code}|%{url_effective}|%{num_redirects}|%{ssl_verify_result}\n",url]
+            try:
+              p=subprocess.run(cmd,text=True,capture_output=True,timeout=25)
+              head=p.stdout
+              headers=re.findall(r'(?im)^HTTP/(?:1\.[01]|2|3)\s+([0-9]{3})[^\r\n]*\r?\n',head)
+              redirects=re.findall(r'(?im)^location:\s*([^\r\n]+)',head)
+              result=re.search(r'@@AUDIT@@ ([^\r\n]+)',head)
+              vals=result.group(1).split("|",3) if result else ["000","","0","-"]
+              return {"requested":url,"first":headers[0] if headers else "000","chain":headers,"locations":redirects,"final":vals[0],"effective":vals[1],"redirects":vals[2],"ssl_verify":vals[3],"curl_exit":p.returncode,"error":p.stderr.strip()[:190]}
+            except Exception as e:
+              return {"requested":url,"first":"000","chain":[],"locations":[],"final":"000","effective":"","redirects":"?","ssl_verify":"?","curl_exit":-1,"error":str(e)[:190]}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+            responses=list(pool.map(probe,targets))
+          for row in responses: print("HTTP_AUDIT_RESULT "+json.dumps(row,ensure_ascii=False),flush=True)
+          errors=sum((row["curl_exit"] != 0 or row["final"] in ("000","403","404","500","502","503","504")) for row in responses)
+          print("HTTP_AUDIT_SUMMARY",json.dumps({"total":len(responses),"non_success_or_errors":errors,"timestamp_utc":datetime.datetime.now(datetime.timezone.utc).isoformat()}),flush=True)
+          PY
