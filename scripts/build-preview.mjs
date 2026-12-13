@@ -35,6 +35,9 @@ if (!isProduction) {
 // Reprise P1 du Work du 11 decembre 2026 : pages publiques uniquement.
 // Conserver les modules et API Cloudflare construits dans le depot actuel.
 const work = new URL('../work-p1/', import.meta.url);
+const xpHero = await (await import('node:fs/promises')).readFile(new URL('experience-2026.html', work), 'utf8');
+const xpCss = await (await import('node:fs/promises')).readFile(new URL('experience-2026.css', work), 'utf8');
+const xpNav = '<nav class="onglets" aria-label="Explorer le site"><a href="#xp-univers">Découvrir</a><a href="#creative-lab">Créer</a><a href="#trust-lab">Vérifier</a><a href="/lab-3d.html">Lab 3D</a><a href="/studio.html">Films &amp; sons</a><a href="/avant-premieres.html">Les Sept Étincelles</a><a href="/qui-sommes-nous.html">Qui sommes-nous ?</a></nav>';
 const restoredPublicPages = [
   'index.html', 'avant-premieres.html', 'boutique.html', 'studio.html',
   'lab-3d.html', 'qui-sommes-nous.html', 'refuges-sonores.html',
@@ -43,11 +46,33 @@ const restoredPublicPages = [
 for (const name of restoredPublicPages) {
   let html = await (await import('node:fs/promises')).readFile(new URL(name, work), 'utf8');
   // No original archive admin/test pages are ever copied into the public build.
-  html = html.replace(/<\/head>/i,'<link rel="stylesheet" href="/recuperation-media.css"><script defer src="/recuperation.js"></script></head>');
+  // Pages publiques seulement : ne jamais conserver le noindex de l'archive de pre-ouverture.
+  html = html.replace(/<meta name="robots" content="noindex, nofollow">/gi, '<meta name="robots" content="index, follow">');
+  html = html.replace(/<\/head>/i,'<link rel="stylesheet" href="/recuperation-media.css"><link rel="stylesheet" href="/experience-2026.css"><script defer src="/recuperation.js"></script></head>');
   if (name === 'index.html') {
-    // The historical promotion expired on December 4 and must never dominate the landing page.
-    html = html.replace(/<a href="#red-drop">RED DROP<\/a>/g,'<a href="#noel-2026">Noël à ThoFou</a>');
-    html = html.replace(/<section class="bloc reddrop" id="red-drop"/g,'<section hidden class="bloc reddrop" id="red-drop"');
+    // La nouvelle page d'accueil remplace les anciennes campagnes, sans supprimer les vrais services.
+    html = html.replace(/<title>[^<]*<\/title>/i, '<title>IA OU PAS IA ? | Créer, vérifier, fabriquer — l’IA pour les humains</title>');
+    html = html.replace(/<meta name="description" content="[^"]*">/i, '<meta name="description" content="IA OU PAS IA ? L’IA pour les humains : création d’images et de vidéos, Vrai/Faux, impression 3D, studio et expériences accessibles. Né à Thorigné-Fouillard, ouvert à tous.">');
+    html = html.replace(/<nav class="onglets" aria-label="Sections du site">[\s\S]*?<\/nav>/i, xpNav);
+    html = html.replace(/<main id="haut">/i, '<main id="haut">\n' + xpHero);
+    if (!html.includes('id="xp-accueil"') || !html.includes('id="xp-paths-title"')) throw Error('Accueil nouvelle experience absent');
+    // La promo RED DROP (decembre 1-4) ne doit plus etre dans le HTML public.
+    const rdStart = html.indexOf('<section class="bloc reddrop" id="red-drop"');
+    if (rdStart > -1) {
+      const sectionTag = /<\/?section\b[^>]*>/gi;
+      sectionTag.lastIndex = rdStart;
+      let depth = 0, end = -1, match;
+      while ((match = sectionTag.exec(html))) {
+        depth += /^<\/section/i.test(match[0]) ? -1 : 1;
+        if (depth === 0) { end = sectionTag.lastIndex; break; }
+      }
+      if (end < 0) throw Error('Section RED DROP mal formee');
+      html = html.slice(0, rdStart) + '<!-- RED DROP historique archive (non publie) -->' + html.slice(end);
+    }
+    // L'ancien splash de Noel reste une archive invisible; le parcours est dans la nouvelle vitrine.
+    html = html.replace(/<section aria-labelledby="lab3d-title" id="lab3d-first"/i, '<section aria-labelledby="lab3d-title" id="lab3d-first" hidden');
+    html = html.replace(/<section id="noel-2026" class="nf-hero"/i, '<section id="noel-2026" class="nf-hero" hidden');
+    html = html.replace(/<body>/i, '<body>\n<a class="xp-skip" href="#xp-accueil">Aller au contenu</a>');
   }
   if (name === 'boutique.html') {
     html = html.replace(/<details>\s*<summary>Simulation de paiement<\/summary>[\s\S]*?<\/details>/gi,'');
@@ -60,6 +85,7 @@ for (const name of restoredPublicPages) {
 const commonStylesheet = await (await import('node:fs/promises')).readFile(new URL('recuperation.css',work), 'utf8');
 const commonScript = await (await import('node:fs/promises')).readFile(new URL('bridge.js',work), 'utf8');
 await writeFile(new URL('recuperation.css',output),commonStylesheet);
+await writeFile(new URL('experience-2026.css',output),xpCss);
 await writeFile(new URL('recuperation.js',output),commonScript);
 const originalStylesheets=['noel.css','univers.css','commerce.css','studio.css','boutique-noel.css','studio-home.css','atelier-avent.css','edition.css','ouverture.css'];
 for (const name of originalStylesheets) {
