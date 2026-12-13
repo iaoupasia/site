@@ -386,6 +386,35 @@ dialog.page ul li { padding-left:16px; border-left:3px solid var(--rouge); }
 .defi-revele .tampon-rapport { font-size:1.05rem; transform:rotate(-2deg); }
 </style>
 <script defer src="/parcours-boutique.js"></script>
+<style id="accueil2026-styles">
+.accueil2026{background:radial-gradient(ellipse at 75% 30%,rgba(232,28,36,.19),transparent 50%),linear-gradient(145deg,#0b0b10,#16090c 68%,#08080b);border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:clamp(22px,4vw,56px)!important;margin:20px auto 42px;overflow:hidden}
+.accueil2026-grid{display:grid;grid-template-columns:1.2fr 0.8fr;align-items:center;gap:26px;min-height:450px}
+.accueil2026-texte{text-align:left;position:relative;z-index:2}
+.accueil2026-kicker{color:#ff696e;letter-spacing:.18em;font-size:.81rem;font-weight:900;margin:0 0 23px}
+.accueil2026 h1{font-size:clamp(2.4rem,5.3vw,5.5rem);line-height:1.03;letter-spacing:-.045em;color:#fff;text-wrap:balance;margin:0 0 25px;font-weight:900}
+.accueil2026 h1 em{font-style:normal;color:#ff424b}
+.accueil2026-lead{font-size:clamp(1rem,1.45vw,1.3rem);line-height:1.65;color:#f1e8e9;max-width:680px;margin:0 0 26px}
+.accueil2026-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 26px}
+.accueil2026-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:12px 19px;border-radius:12px;font-weight:800;text-decoration:none!important;transition:transform .15s,background .15s}
+.accueil2026-btn:hover{transform:translateY(-3px)}
+.accueil2026-btn.primaire{background:#e81c24;color:white;box-shadow:0 10px 24px rgba(232,28,36,.25)}
+.accueil2026-btn.secondaire{background:#fff;color:#161014}
+.accueil2026-local{font-size:.87rem;color:#c5b7ba;line-height:1.5}
+.accueil2026-visuel{min-height:340px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.accueil2026-orbite{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.1);width:95%;aspect-ratio:1;transform:rotate(-25deg);background:radial-gradient(circle,rgba(232,28,36,.12),transparent 72%)}
+.accueil2026-orbite.orbite-b{width:72%;border-color:rgba(232,28,36,.3);transform:rotate(25deg)}
+.accueil2026-robot,.accueil2026-oeuf{position:absolute;width:55%;height:70%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.4))}
+.accueil2026-robot{left:0;top:7%;transform:rotate(-9deg)}
+.accueil2026-oeuf{right:0;top:15%;transform:rotate(10deg)}
+.accueil2026-visuel p{position:absolute;bottom:0;font-size:.74rem;letter-spacing:.19em;font-weight:900;color:#fff;text-align:center}
+.accueil2026-piliers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:12px}
+.accueil2026-piliers a{background:#1d181d;border:1px solid #443138;border-radius:17px;padding:20px 16px;display:flex;flex-direction:column;gap:8px;color:#fff;text-decoration:none!important;transition:transform .15s,border-color .15s}
+.accueil2026-piliers a:hover{transform:translateY(-4px);border-color:#e81c24}
+.accueil2026-piliers span{font-size:1.8rem}.accueil2026-piliers strong{font-size:.97rem}.accueil2026-piliers small{font-size:.82rem;line-height:1.4;color:#d0c3c6}.accueil2026-piliers b{font-size:.83rem;color:#ff646b;margin-top:auto}
+@media(max-width:850px){.accueil2026-grid{grid-template-columns:1fr;min-height:0}.accueil2026-texte{text-align:center}.accueil2026-lead{margin-left:auto;margin-right:auto}.accueil2026-actions{justify-content:center}.accueil2026-visuel{min-height:270px;max-width:460px;width:100%;margin:auto}.accueil2026-piliers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.accueil2026{padding:21px 14px!important;border-radius:16px}.accueil2026 h1{font-size:clamp(2rem,10vw,3rem)}.accueil2026-piliers{grid-template-columns:1fr}.accueil2026-visuel{min-height:235px}.accueil2026-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.accueil2026-btn,.accueil2026-piliers a{transition:none}}
+</style>
 </head>
 <body>
 <canvas id="ciel" aria-hidden="true"></canvas>
@@ -499,42 +528,39 @@ dialog.page ul li { padding-left:16px; border-left:3px solid var(--rouge); }
     <a class="logo logo-petit" href="#haut" aria-label="IA ou PAS IA ?, retour en haut"><span class="ia">IA ou </span><span class="pas">PAS IA ?</span></a>
     <a class="bouton bouton-petit" href="#rejoindre">Rejoindre</a>
     <nav class="onglets" aria-label="Sections du site">
-      <a href="#red-drop">RED DROP</a><a href="#trust-challenge">Trust Challenge</a><a href="#creative-lab">Créer</a><a href="#trust-lab">Vérifier</a><a href="#ia-coins">IAcoins</a><a href="/catalogue.html">Boutique</a><a href="#lab">Boutique 3D</a><a href="#pros">Pros &amp; commerçants</a><a href="#a-venir">Bientôt</a><a href="#quiz">Quiz</a><a href="#avent">Calendrier de l’Avent</a><a href="#pere-noel">Le Père Noël te répond</a><a href="#arnaques">Arnaques à l’IA</a><a href="#rejoindre">Parrainage</a><a href="#accompagnement">Accompagnement</a><a href="#confiance">Confiance</a><a href="#histoire">Notre histoire</a>
+      <a href="#red-drop">Accueil</a><a href="#trust-challenge">Trust Challenge</a><a href="#creative-lab">Créer</a><a href="#trust-lab">Vérifier</a><a href="#ia-coins">IAcoins</a><a href="/catalogue.html">Boutique</a><a href="#lab">Boutique 3D</a><a href="#pros">Pros &amp; commerçants</a><a href="#a-venir">Bientôt</a><a href="#quiz">Quiz</a><a href="#avent">Calendrier de l’Avent</a><a href="#pere-noel">Le Père Noël te répond</a><a href="#arnaques">Arnaques à l’IA</a><a href="#rejoindre">Parrainage</a><a href="#accompagnement">Accompagnement</a><a href="#confiance">Confiance</a><a href="#histoire">Notre histoire</a>
     </nav>
   </header>
   <a class="bandeau" id="bandeau" href="#avent" hidden></a>
 
   <main id="haut">
-    <!-- RED DROP : du 1er décembre 23 h 59 au 4 décembre 23 h 59 (heure de Paris) -->
-    <section class="bloc reddrop" id="red-drop" aria-labelledby="t-rd">
-      <p class="salut"><span lang="br">Degemer mat</span> · <span lang="kab">Azul</span> · <span>Bienvenue</span></p>
-      <p class="surtitre">Black Friday ? On a préféré le</p>
-      <h1 id="t-rd" class="rd-titre">RED DROP</h1>
-      <p class="rd-dates">Du 1<sup>er</sup> décembre 23 h 59 au vendredi 4 décembre 23 h 59</p>
-      <div class="rd-offre" id="rd-offre">
-        <p class="rd-coins"><b>10</b> IAcoins offerts</p>
-        <p>Ta première création <b>ou</b> ta première vérification, offerte. Aux 300 premiers IAouseurs, une fois par personne, sans carte bancaire.</p>
-        <p class="rd-fin" role="timer" aria-live="off">Fin du RED DROP dans <b id="rd-chrono">3 j</b></p>
+    <!-- ACCUEIL IA OU PAS IA - Décembre 2026 -->
+    <section class="bloc accueil2026" id="red-drop" aria-labelledby="t-rd">
+      <div class="accueil2026-grid">
+        <div class="accueil2026-texte">
+          <p class="accueil2026-kicker">AZUL · BIENVENUE DANS NOTRE UNIVERS</p>
+          <h1 id="t-rd">L'IA, C'EST BIEN.<br><em>LA COMPRENDRE, C'EST MIEUX.</em></h1>
+          <p class="accueil2026-lead">Créer. Vérifier. Imaginer. Fabriquer. Avec <strong>IA OU PAS IA ?</strong>, l'intelligence artificielle devient un terrain de jeu, de découverte et de création accessible à tous.</p>
+          <div class="accueil2026-actions">
+            <a class="accueil2026-btn primaire" href="#trust-challenge">🎯 Jouer : IA ou pas IA ?</a>
+            <a class="accueil2026-btn secondaire" href="#creative-lab">✨ Créer avec l'IA</a>
+          </div>
+          <p class="accueil2026-local">❤️ Imaginé à Thorigné-Fouillard, près de Rennes · Créativité, curiosité et esprit critique.</p>
+        </div>
+        <div class="accueil2026-visuel" aria-label="Nos deux mascottes IA et PAS IA">
+          <span class="accueil2026-orbite orbite-a"></span><span class="accueil2026-orbite orbite-b"></span>
+          <svg class="accueil2026-robot" role="img" aria-label="Mascotte robot IA"><use href="#m-ia"/></svg>
+          <svg class="accueil2026-oeuf" role="img" aria-label="Mascotte œuf PAS IA"><use href="#m-pas"/></svg>
+          <p>DEUX MASCOTTES. MILLE IDÉES.</p>
+        </div>
       </div>
-      <div class="portes">
-        <a class="porte porte-creer" href="#creative-lab">
-          <svg aria-hidden="true"><use href="#m-ia"/></svg>
-          <span class="porte-verbe">CRÉER</span>
-          <span class="porte-lab">CREATIVE LAB</span>
-          <span class="porte-cta">Lance ton idée</span>
-        </a>
-        <a class="porte porte-verifier" href="#trust-lab">
-          <svg aria-hidden="true"><use href="#m-pas"/></svg>
-          <span class="porte-verbe">VÉRIFIER</span>
-          <span class="porte-lab">TRUST LAB</span>
-          <span class="porte-cta">Un doute ? On t’explique</span>
-        </a>
+      <div class="accueil2026-piliers">
+        <a href="#trust-lab"><span>🔍</span><strong>VRAI OU FAUX ?</strong><small>Questionner les images et les contenus.</small><b>Explorer →</b></a>
+        <a href="#creative-lab"><span>🎬</span><strong>CRÉATIONS IA</strong><small>Images, idées et vidéos qui surprennent.</small><b>Imaginer →</b></a>
+        <a href="#lab"><span>🧩</span><strong>LAB IMPRESSION 3D</strong><small>Suivre les pièces, du modèle à l'atelier.</small><b>Découvrir →</b></a>
+        <a href="#avent"><span>🎄</span><strong>LES 7 ÉTINCELLES</strong><small>Notre conte de Noël et son calendrier.</small><b>Entrer dans l'histoire →</b></a>
       </div>
-      <p class="lien-defi"><a class="pastille" href="#trust-challenge">Le jeu gratuit : TRUST CHALLENGE</a></p>
-      <p class="rd-plus">Et aussi : <a href="#lab">la boutique du Lab 3D</a> · <a href="#pros">les commerçants</a> · <a href="#avent">la case du jour</a></p>
-      <ul class="confiance-mini">
-        <li>Sans carte bancaire</li><li>Tes photos effacées sous 7 jours</li><li>Aucun entraînement d’IA sur tes fichiers</li><li>Une vraie famille, née à ThoFou</li>
-      </ul>
+      <div id="rd-offre" hidden><span id="rd-chrono"></span></div>
     </section>
 
     <!-- TRUST CHALLENGE : le jeu gratuit -->
