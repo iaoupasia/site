@@ -57,7 +57,8 @@ for (const name of restoredPublicPages) {
     html = html.replace(/<main id="haut">/i, '<main id="haut">\n' + xpHero);
     if (!html.includes('id="xp-accueil"') || !html.includes('id="xp-paths-title"')) throw Error('Accueil nouvelle experience absent');
     // La promo RED DROP (decembre 1-4) ne doit plus etre dans le HTML public.
-    const rdStart = html.indexOf('<section class="bloc reddrop" id="red-drop"');
+    const oldPromo = /<section\b[^>]*\bid="red-drop"[^>]*>/i.exec(html);
+    const rdStart = oldPromo ? oldPromo.index : -1;
     if (rdStart > -1) {
       const sectionTag = /<\/?section\b[^>]*>/gi;
       sectionTag.lastIndex = rdStart;
@@ -68,6 +69,8 @@ for (const name of restoredPublicPages) {
       }
       if (end < 0) throw Error('Section RED DROP mal formee');
       html = html.slice(0, rdStart) + '<!-- RED DROP historique archive (non publie) -->' + html.slice(end);
+      // Supprimer aussi la regle CSS ponctuelle d'archivage, devenue inutile.
+      html = html.replace(/\[id="red-drop"\]\{display:none!important\}/g, '');
     }
     // L'ancien splash de Noel reste une archive invisible; le parcours est dans la nouvelle vitrine.
     html = html.replace(/<section aria-labelledby="lab3d-title" id="lab3d-first"/i, '<section aria-labelledby="lab3d-title" id="lab3d-first" hidden');
