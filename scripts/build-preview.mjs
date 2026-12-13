@@ -30,3 +30,63 @@ const isProduction = process.env.CONTEXT === 'production' || (process.env.CF_PAG
 if (!isProduction) {
   await writeFile(new URL('_headers', output), '/*\n  X-Robots-Tag: noindex, nofollow\n');
 }
+
+
+// Reprise P1 du Work du 11 decembre 2026 : pages publiques uniquement.
+// Conserver les modules et API Cloudflare construits dans le depot actuel.
+const work = new URL('../work-p1/', import.meta.url);
+const restoredPublicPages = [
+  'index.html', 'avant-premieres.html', 'boutique.html', 'studio.html',
+  'lab-3d.html', 'qui-sommes-nous.html', 'refuges-sonores.html',
+  'mer-de-saint-malo.html', 'notice-securite-figurines.html'
+];
+for (const name of restoredPublicPages) {
+  let html = await (await import('node:fs/promises')).readFile(new URL(name, work), 'utf8');
+  // No original archive admin/test pages are ever copied into the public build.
+  html = html.replace(/<\/head>/i,'<link rel="stylesheet" href="/recuperation.css"><script defer src="/recuperation.js"></script></head>');
+  if (name === 'index.html') {
+    // The historical promotion expired on December 4 and must never dominate the landing page.
+    html = html.replace(/<a href="#red-drop">RED DROP<\/a>/g,'<a href="#noel-2026">Noël à ThoFou</a>');
+    html = html.replace(/<section class="bloc reddrop" id="red-drop"/g,'<section hidden class="bloc reddrop" id="red-drop"');
+    html = html.replace(/\/media\/noel-thofou\.webp/g,'/media/noel-thofou.svg');
+    html = html.replace(/\/media\/logo\.webp/g,'/media/logo.svg');
+  }
+  await writeFile(new URL(name, output), html);
+}
+const commonStylesheet = await (await import('node:fs/promises')).readFile(new URL('recuperation.css',work), 'utf8');
+const commonScript = await (await import('node:fs/promises')).readFile(new URL('bridge.js',work), 'utf8');
+await writeFile(new URL('recuperation.css',output),commonStylesheet);
+await writeFile(new URL('recuperation.js',output),commonScript);
+for (const name of ['noel.css','univers.css','commerce.css','studio.css','boutique-noel.css','studio-home.css','atelier-avent.css','edition.css','ouverture.css']) {
+  await writeFile(new URL(name,output),commonStylesheet);
+}
+for (const name of ['noel.js','atelier-avent.js','commerce.js']) {
+  await writeFile(new URL(name,output),commonScript);
+}
+await writeFile(new URL('studio.js',output),commonScript);
+// Build minimal truthfully labeled media and keep public original videos separately until uploaded.
+await mkdir(new URL('media/',output), {recursive:true});
+await writeFile(new URL('media/calendrier.json',output),JSON.stringify({photos:{},videos:{}},null,2));
+const winterBanner = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="628" viewBox="0 0 1200 628"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#240c16"/><stop offset="1" stop-color="#08080b"/></linearGradient></defs><rect width="1200" height="628" fill="url(#b)"/><g fill="#ffb5c3"><circle cx="140" cy="90" r="5"/><circle cx="910" cy="110" r="5"/><circle cx="1050" cy="280" r="7"/><circle cx="225" cy="450" r="4"/><circle cx="800" cy="480" r="5"/></g><text x="600" y="215" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="35" text-anchor="middle" letter-spacing="9">IA OU PAS IA ?</text><text x="600" y="330" fill="#ff4055" font-family="serif" font-weight="900" font-size="96" text-anchor="middle">NOËL À THOFOU</text><text x="600" y="408" fill="#ffffff" font-family="sans-serif" font-size="40" text-anchor="middle">LES SEPT ÉTINCELLES</text><text x="600" y="480" fill="#deb4c1" font-family="sans-serif" font-size="25" text-anchor="middle">L\'IA et l\'imagination, à hauteur d\'humain.</text></svg>';
+const logoSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="560" height="160" viewBox="0 0 560 160"><rect width="560" height="160" rx="18" fill="#0b090d"/><text x="280" y="101" font-family="sans-serif" font-size="62" font-weight="900" text-anchor="middle" fill="#ffffff">IA ou <tspan fill="#ed263e">PAS IA ?</tspan></text></svg>';
+await writeFile(new URL('media/noel-thofou.svg',output),winterBanner);
+await writeFile(new URL('media/logo.svg',output),logoSvg);
+const figures=[
+['atlas-compagnon','Atlas · Le compagnon bleu'],
+['aurelune','La dernière Étincelle'],
+['chou-grognon','Chou Grognon · Le chou-fleur de Noël'],
+['floconix','Floconix · Le bonhomme de neige'],
+['gardien-etincelles','Le Gardien des Étincelles'],
+['lutin-etoile','Le Lutin Étoilé'],
+['noel-noel','Noël-Noël · Le cousin du Père Noël'],
+['pinky-paillette','Pinky Paillette · La Fée dorée'],
+['pistache','Pistache · Le voyageur de Noël'],
+['ren-bip','Ren’Bip · Le renne robot de Noël']
+];
+await mkdir(new URL('figurines/',output),{recursive:true});
+for (const [slug,label] of figures) {
+  const cleanLabel=label.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const isLocked=slug==='aurelune';
+  const page='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+cleanLabel+' | IA OU PAS IA</title><link rel="stylesheet" href="/recuperation.css"></head><body><header class="bar"><div class="wrap"><a class="logo" href="/">IA <em>OU PAS</em> IA ?</a><nav class="nav"><a href="/boutique.html">Boutique</a><a href="/avant-premieres.html">Les Sept Étincelles</a></nav></div></header><main class="wrap block"><p class="eyebrow">Créations de Noël · Lab 3D</p><h1>'+cleanLabel+'</h1><p>'+(isLocked?'Révélation prévue le 24 décembre. Aucune présentation anticipée.':'Figurine présentée dans le projet Les Sept Étincelles. Les photographies réelles, les caractéristiques et les conditions de vente doivent être vérifiées avant toute commande.')+'</p><p><a class="action" href="/boutique.html">Revenir à la boutique</a></p></main></body></html>';
+  await writeFile(new URL('figurines/'+slug+'.html',output),page);
+}
