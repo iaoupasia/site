@@ -123,7 +123,7 @@ for (const [slug,label] of figures) {
   await writeFile(new URL('figurines/'+slug+'.html',output),page);
 }
 
-await restoreMediaArchive('figurines-public.tar.gz',1,'cf96a2031cf680d9a999df13da4584cd4c04922b7087a557a121885e740f1676');
+await restoreMediaArchive('figurines-public',1,'cf96a2031cf680d9a999df13da4584cd4c04922b7087a557a121885e740f1676');
 for(const [slug] of figures) {
   const fname=new URL('figurines/'+slug+'.html',output);
   let page=await (await import('node:fs/promises')).readFile(fname,'utf8');
