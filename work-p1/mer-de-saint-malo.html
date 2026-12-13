@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>La Mer de Saint-Malo | Les Refuges Sonores</title>
+  <link rel="stylesheet" href="/commerce.css">
+  <link rel="stylesheet" href="/univers.css">
+  <script defer src="/mer-de-saint-malo.js"></script>
+</head>
+<body class="univers refuges">
+  <header class="bar">
+    <div class="wrap"><a class="logo" href="/">IA <em>OU PAS</em> IA ?</a><nav class="nav" aria-label="Navigation principale"><a href="/refuges-sonores.html">Les Refuges Sonores</a><a href="#sources">Crédits</a></nav></div>
+  </header>
+  <main>
+    <section class="block">
+      <div class="wrap">
+        <h1>La Mer de Saint-Malo</h1>
+        <p class="sectionlead">La houle et l’écume dès l’ouverture. Des vagues frappent la roche, retombent et se reforment par séries. Cette édition tempête dure douze minutes, avec le seul son de la mer.</p>
+        <video id="film" class="refuges-video" width="1280" height="720" controls playsinline preload="none" poster="/media/mer-saint-malo/miniature-tempete.jpg" aria-label="La Mer de Saint-Malo, vues de vagues sur la côte bretonne avec le son du ressac, sans dialogue">
+          <source src="/media/mer-saint-malo/la-mer-de-saint-malo-tempete.mp4" type="video/mp4">
+          <a href="/media/mer-saint-malo/la-mer-de-saint-malo-tempete.mp4">Ouvrir le film</a>
+        </video>
+        <div class="univers-actions">
+          <button type="button" class="action" id="nuit">Lancer les 3 h de mer</button>
+          <a class="action univers-secondaire" href="/media/mer-saint-malo/la-mer-de-saint-malo-tempete.mp4" download>Télécharger le film · 12 min</a>
+          <a class="action univers-secondaire" href="/media/mer-saint-malo/miniature-tempete.jpg" download>Télécharger la miniature</a>
+        </div>
+        <p id="etat-nuit" role="status">Le mode nuit enchaîne 15 boucles et s’arrête après la dernière.</p>
+        <p><a href="/media/mer-saint-malo/la-mer-de-saint-malo.mp4">Revoir le montage initial</a> · <a href="/plan-chaine.html">Programme, Shorts et réglages VLC–OBS</a></p>
+      </div>
+    </section>
+    <section class="block univers-appel" aria-labelledby="titre-nuit">
+      <div class="wrap">
+        <h2 id="titre-nuit">Pour les nuits où le sommeil tarde</h2>
+        <p>Créneau de diffusion envisagé sur YouTube&nbsp;: de minuit à 3&nbsp;h, heure de Paris. C’est une projection nocturne d’un montage préenregistré.</p>
+        <p>Pour la diffusion, passe par <strong>VLC en boucle</strong>, capturé dans une scène OBS dédiée. Le guide explique comment utiliser un nouveau profil OBS pour conserver les réglages existants. <a href="/plan-chaine.html#obs">Réglages VLC plein écran et OBS</a>.</p>
+        <p>Pour une écoute hors ligne, placez <a href="/media/mer-saint-malo/quinze-boucles-tempete.m3u8" download>la playlist de trois heures</a> dans le même dossier que le MP4, puis ouvrez la playlist dans VLC.</p>
+        <p>Autre option&nbsp;: téléverser le film en une seule vidéo de trois heures. Avec FFmpeg, depuis le dossier contenant le MP4, lancez la commande suivante.</p>
+        <pre style="overflow:auto"><code>ffmpeg -stream_loop 14 -i la-mer-de-saint-malo-tempete.mp4 -t 03:00:00 -map 0:v:0 -map 0:a:0 -c copy -movflags +faststart la-mer-de-saint-malo-3h.mp4</code></pre>
+      </div>
+    </section>
+    <section class="block" id="sources" aria-labelledby="titre-sources">
+      <div class="wrap">
+        <h2 id="titre-sources">Crédits et licence</h2>
+        <p>Le montage réunit le ressac filmé près de Saint-Malo et des plans complémentaires du Raz de Sein. Images recadrées et étalonnées, certains plans ralentis. La bande-son combine des prises originales de vagues et un enregistrement de galets pris sur un autre littoral.</p>
+        <ul>
+          <li>Matti Schneider, <a href="https://commons.wikimedia.org/wiki/File:Ocean_waves.webm">Ocean waves</a> · images et son près de Saint-Malo · CC BY-SA 3.0.</li>
+          <li>Calcineur, <a href="https://commons.wikimedia.org/wiki/File:Courant_du_Raz_de_Sein_vu_de_la_Pointe_du_Raz.ogv">Courant du Raz de Sein vu de la Pointe du Raz</a> et <a href="https://commons.wikimedia.org/wiki/File:Raz_de_Sein,_passage_du_Trouz_yar.ogv">Raz de Sein, passage du Trouz yar</a> · images · CC BY-SA 3.0.</li>
+          <li>Braveoanamzerhiziv, <a href="https://commons.wikimedia.org/wiki/File:Le_Raz_de_Sein_dans_la_temp%C3%AAte,_6_janvier_2014.ogv">Le Raz de Sein dans la tempête, 6 janvier 2014</a> · images · CC BY-SA 3.0.</li>
+          <li>Luftrum, <a href="https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg">Oceanwavescrushing</a> · prise de vagues et de galets · CC BY 3.0.</li>
+        </ul>
+        <p>Montage et mixage Les Refuges Sonores / IA OU PAS IA. Film et miniature distribués sous <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="/media/mer-saint-malo/credits-youtube.txt" download>Télécharger les crédits à reprendre dans la description YouTube</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><a href="/refuges-sonores.html">Les Refuges Sonores</a> · <a href="/boutique.html">Boutique</a></div></footer>
+</body>
+</html>

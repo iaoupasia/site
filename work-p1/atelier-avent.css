@@ -1,0 +1,74 @@
+.atelier-grille,
+.atelier-portraits {
+  display: grid;
+  gap: clamp(.8rem, 2vw, 1.4rem);
+  margin: 1.25rem 0;
+}
+.atelier-grille { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.atelier-portraits { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.atelier-fiche,
+.atelier-portrait {
+  min-width: 0;
+  border: 1px solid #553340;
+  border-radius: 14px;
+  background: #1b1319;
+  color: #fff3f6;
+}
+.atelier-fiche { padding: clamp(1rem, 3vw, 1.5rem); scroll-margin-top: 5rem; }
+.atelier-fiche h3 { margin: .55rem 0 .4rem; }
+.atelier-photo,
+.atelier-film { margin: 0; }
+.atelier-photo img,
+.atelier-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #100d10;
+}
+.atelier-photo img.atelier-photo-originale,
+.atelier-portrait img.atelier-photo-originale { object-fit: contain; }
+.atelier-produit-grille .atelier-photo img.atelier-photo-originale { aspect-ratio: auto; }
+.atelier-photo figcaption,
+.atelier-film figcaption,
+.atelier-details { color: #e2cbd3; font-size: .9rem; }
+.atelier-photo figcaption,
+.atelier-film figcaption { margin-top: .55rem; }
+.atelier-conte { color: #ffd2e0; }
+.atelier-avent { margin-top: 2rem; }
+.atelier-portrait { display: block; padding: .5rem; text-decoration: none; }
+.atelier-portrait span { display: block; padding: .45rem .25rem .25rem; font-weight: 650; }
+.atelier-portrait:hover,
+.atelier-portrait:focus-visible { border-color: #ff9eae; }
+.atelier-film { width: min(100%, 330px); margin-top: 1.5rem; scroll-margin-top: 5rem; }
+.atelier-film video { display: block; width: 100%; height: auto; border-radius: 12px; background: #100d10; }
+
+.atelier-fiche a,
+.atelier-produit a { color: #ffd2e0; }
+.atelier-prix { color: #ffc0cf; font-size: 1.35rem; font-weight: 750; }
+.atelier-portrait-sans-photo { display: grid; align-content: center; }
+.atelier-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.atelier-produit { margin: 0; background: #100d10; color: #fff3f6; font: 1rem/1.6 system-ui, sans-serif; }
+.atelier-produit-conteneur { width: min(1050px, calc(100% - 2rem)); margin: auto; }
+.atelier-produit-barre { border-bottom: 1px solid #553340; }
+.atelier-produit-barre .atelier-produit-conteneur,
+.atelier-produit-barre nav { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+.atelier-produit-barre .atelier-produit-conteneur { justify-content: space-between; padding: 1rem 0; }
+.atelier-retour { display: inline-block; margin: 1.5rem 0 .75rem; }
+.atelier-produit-grille { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); margin-bottom: 2rem; }
+.atelier-produit-sans-photo { grid-template-columns: minmax(0, 1fr); }
+.atelier-produit h1 { margin: .25rem 0 .5rem; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.13; }
+.atelier-produit h2 { margin: 1.5rem 0 .25rem; font-size: 1.25rem; }
+.atelier-produit h2.atelier-finitions-titre { font-size: 1.05rem; }
+.atelier-finitions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; padding: 0; list-style: none; }
+.atelier-finitions li { padding: .2rem .65rem; border: 1px solid #76515e; border-radius: 6px; }
+.atelier-produit dl div { display: grid; grid-template-columns: 7rem 1fr; gap: .5rem; padding: .3rem 0; border-top: 1px solid #553340; }
+.atelier-produit dt { font-weight: 700; }
+.atelier-produit dd { margin: 0; }
+.atelier-produit a.atelier-panier { display: inline-block; padding: .7rem 1rem; border-radius: .5rem; color: #211019; background: #ffc0cf; font-weight: 750; text-decoration: none; }
+@media (max-width: 700px) {
+  .atelier-produit-grille { grid-template-columns: minmax(0, 1fr); }
+  .atelier-produit-grille .atelier-photo { width: min(100%, 240px); }
+}

@@ -1,0 +1,5 @@
+(function(){'use strict';
+if(Date.now()>Date.parse('2026-12-09T23:59:59+01:00'))document.querySelectorAll('.nf-event').forEach(e=>{e.innerHTML='<b>La magie de Noël à ThoFou</b> <span>Découvrez notre vitrine et les Sept Étincelles</span>';});
+async function update(){let media={};try{const r=await fetch('/media/calendrier.json',{cache:'no-store'});if(!r.ok)throw Error('offline');media=await r.json();}catch(e){return;}for(let n of ['5','6']){const card=document.querySelector('[data-episode-video="/media/etincelles-episode-'+n+'.mp4"]');if(!card)continue;const url=media?.videos?.[n],status=card.querySelector('.nf-status'),slot=card.querySelector('.nf-slot');if(!slot||!status)continue;if(url){const v=document.createElement('video');v.controls=true;v.preload='metadata';v.playsInline=true;v.src=url;v.setAttribute('aria-label','Les Sept Étincelles, épisode '+n);slot.replaceChildren(v);status.textContent='✦ Avant-première disponible sur IAouPASIA.com';status.style.color='#ffe1a3';}}}
+update();
+})();
