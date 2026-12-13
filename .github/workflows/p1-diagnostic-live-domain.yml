@@ -1,0 +1,52 @@
+name: P1 - Etat reel du domaine sur Cloudflare
+on:
+  push:
+    branches: [p1-work-full-restore-20261213]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Statut projet Pages et domaines personnalises
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          for endpoint in projects/iaoupasia projects/iaoupasia/domains; do
+            echo "CLOUDFLARE_ENDPOINT:$endpoint"
+            code=$(curl -sS --max-time 25 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -o /tmp/cloudflare.json -w '%{http_code}' "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/$endpoint") || code=000
+            echo "CLOUDFLARE_HTTP:$code"
+            python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/cloudflare.json'))
+          print('API_SUCCESS',d.get('success'))
+          result=d.get('result')
+          if isinstance(result,dict):
+            print('PROJECT',result.get('name'),'SUBDOMAIN',result.get('subdomain'),'PRODUCTION_BRANCH',result.get('production_branch'),'DOMAINS',result.get('domains'))
+            latest=result.get('latest_deployment') or {}
+            print('LATEST',latest.get('id'), latest.get('url'),latest.get('environment'))
+          if isinstance(result,list):
+            for v in result: print('DOMAIN',v.get('name'),'STATUS',v.get('status'),'VALIDATION',v.get('validation_data'))
+          if d.get('errors'): print('API_ERRORS',[(e.get('code'),e.get('message')) for e in d['errors']])
+          PY
+          done
+      - name: Verifier le contenu reel des quatre URLs
+        shell: bash
+        run: |
+          set -u
+          for host in 'c38cafdb.iaoupasia.pages.dev' 'iaoupasia.pages.dev' 'www.iaoupasia.com' 'iaoupasia.com'; do
+            f=$(mktemp)
+            code=$(curl -L -sS --max-time 35 --connect-timeout 8 -o "$f" -w '%{http_code}|%{url_effective}|%{num_redirects}|%{ssl_verify_result}' "https://$host/") || code=000
+            echo "LIVE_RESULT:$host:$code"
+            if grep -Fq 'work-p1-2026-12-11-4b66d80' "$f"; then echo "WORK_MARKER:$host:YES"; else echo "WORK_MARKER:$host:NO"; fi
+            if grep -q 'RED DROP' "$f"; then echo "OLD_CAMPAIGN_TEXT:$host:PRESENT"; else echo "OLD_CAMPAIGN_TEXT:$host:ABSENT"; fi
+            rm -f "$f"
+          done
+          for asset in '/avant-premieres.html' '/media/noel-thofou.webp' '/media/le-film.mp4' '/figurines/lutin-etoile.html'; do
+            code=$(curl -L -sS --max-time 30 --connect-timeout 8 -o /dev/null -w '%{http_code}|%{url_effective}' "https://iaoupasia.pages.dev$asset") || code=000
+            echo "MEDIA_RESULT:$asset:$code"
+          done
