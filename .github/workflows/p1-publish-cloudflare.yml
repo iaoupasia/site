@@ -1,0 +1,71 @@
+name: P1 - Publier IAOU PAS IA sur Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iaoupasia-cloudflare-production
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    steps:
+      - name: Recuperer le site GitHub
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Lancer les tests du parcours commercial (paiements reels verrouilles)
+        run: npm test
+
+      - name: Construire le site public pour Cloudflare
+        env:
+          CF_PAGES: "1"
+          CF_PAGES_BRANCH: main
+        run: npm run build
+
+      - name: Bloquer la publication si le livrable est incomplet
+        run: |
+          set -eu
+          test -s dist/index.html
+          test -s dist/catalogue.html
+          test -s dist/lab-3d.html
+          test -s dist/boutique-achat.html
+          test -s dist/retractation.html
+          test -s dist/sitemap.xml
+          test -s dist/robots.txt
+          test ! -f dist/_headers
+
+      - name: Verifier le droit de publier sur Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CF_ACCOUNT_ID }}
+        run: |
+          set -eu
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Publication bloquee : definir dans GitHub Actions les secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID. Aucun secret ne doit etre colle dans le depot."
+            exit 1
+          fi
+
+      - name: Publier sur Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CF_ACCOUNT_ID }}
+        run: |
+          set -eu
+          npx --yes wrangler@4 pages project create iaoupasia --production-branch=main >/dev/null 2>&1 || true
+          npx --yes wrangler@4 pages deploy dist --project-name=iaoupasia --branch=main
+
+      - name: Verifier que la page de production repond
+        run: |
+          set -eu
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 5 --retry-all-errors https://iaoupasia.pages.dev/ -o /tmp/p1-accueil.html
+          grep -qi 'IA ou PAS IA' /tmp/p1-accueil.html
