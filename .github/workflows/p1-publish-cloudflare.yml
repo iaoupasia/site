@@ -38,6 +38,9 @@ jobs:
           test -s dist/index.html
           test -s dist/catalogue.html
           test -s dist/lab-3d.html
+          grep -Fq 'work-p1-2026-12-11-4b66d80' dist/index.html
+          test -s dist/media/noel-thofou.webp
+          test -s dist/media/le-film.mp4
           test -s dist/boutique-achat.html
           test -s dist/retractation.html
           test -s dist/sitemap.xml
@@ -84,11 +87,30 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN || secrets.CF_TOKEN || secrets.CLOUDFLARE_TOKEN }}
         run: |
           set -eu
-          npx --yes wrangler@4 pages project create iaoupasia --production-branch=main >/dev/null 2>&1 || true
-          npx --yes wrangler@4 pages deploy dist --project-name=iaoupasia --branch=main
+          # Le projet Pages "site" possede deja les deux domaines publics.
+          # Ne creer ni renommer un projet Pages, ne toucher a aucun DNS.
+          npx --yes wrangler@4 pages deploy dist --project-name=site --branch=main
 
-      - name: Verifier que la page de production repond
+      - name: Verifier que www et apex servent le vrai Work
         run: |
           set -eu
-          curl --fail --silent --show-error --location --retry 5 --retry-delay 5 --retry-all-errors https://iaoupasia.pages.dev/ -o /tmp/p1-accueil.html
-          grep -qi 'IA ou PAS IA' /tmp/p1-accueil.html
+          for host in www.iaoupasia.com iaoupasia.com; do
+            ok=0
+            for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+              if curl --fail --silent --show-error --location --max-time 25 "https://$host/" -o /tmp/p1-accueil.html && grep -Fq 'work-p1-2026-12-11-4b66d80' /tmp/p1-accueil.html; then
+                echo "P1_WORK_PUBLIC:$host:YES"
+                ok=1
+                break
+              fi
+              echo "P1_WORK_PUBLIC:$host:NOT_YET ($attempt)"
+              sleep 5
+            done
+            if [ "$ok" != 1 ]; then
+              echo "::error::Le domaine $host sert encore une autre version du site."
+              exit 1
+            fi
+          done
+          for path in /avant-premieres /media/noel-thofou.webp /media/le-film.mp4 /figurines/lutin-etoile; do
+            curl --fail --silent --show-error --location --max-time 35 "https://www.iaoupasia.com$path" -o /dev/null
+            echo "P1_MEDIA_OK:$path"
+          done
