@@ -48,7 +48,6 @@ for (const name of restoredPublicPages) {
     // The historical promotion expired on December 4 and must never dominate the landing page.
     html = html.replace(/<a href="#red-drop">RED DROP<\/a>/g,'<a href="#noel-2026">Noël à ThoFou</a>');
     html = html.replace(/<section class="bloc reddrop" id="red-drop"/g,'<section hidden class="bloc reddrop" id="red-drop"');
-    html = html.replace(/\/media\/logo\.webp/g,'/media/logo.svg');
   }
   await writeFile(new URL(name, output), html);
 }
@@ -71,6 +70,27 @@ await mkdir(new URL('media/',output), {recursive:true});
 await writeFile(new URL('media/calendrier.json',output),JSON.stringify({photos:{},videos:{}},null,2));
 const winterBanner = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="628" viewBox="0 0 1200 628"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#240c16"/><stop offset="1" stop-color="#08080b"/></linearGradient></defs><rect width="1200" height="628" fill="url(#b)"/><g fill="#ffb5c3"><circle cx="140" cy="90" r="5"/><circle cx="910" cy="110" r="5"/><circle cx="1050" cy="280" r="7"/><circle cx="225" cy="450" r="4"/><circle cx="800" cy="480" r="5"/></g><text x="600" y="215" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="35" text-anchor="middle" letter-spacing="9">IA OU PAS IA ?</text><text x="600" y="330" fill="#ff4055" font-family="serif" font-weight="900" font-size="96" text-anchor="middle">NOËL À THOFOU</text><text x="600" y="408" fill="#ffffff" font-family="sans-serif" font-size="40" text-anchor="middle">LES SEPT ÉTINCELLES</text><text x="600" y="480" fill="#deb4c1" font-family="sans-serif" font-size="25" text-anchor="middle">L\'IA et l\'imagination, à hauteur d\'humain.</text></svg>';
 const logoSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="560" height="160" viewBox="0 0 560 160"><rect width="560" height="160" rx="18" fill="#0b090d"/><text x="280" y="101" font-family="sans-serif" font-size="62" font-weight="900" text-anchor="middle" fill="#ffffff">IA ou <tspan fill="#ed263e">PAS IA ?</tspan></text></svg>';
+// Restaurer les medias publics d'origine depuis les segments controles par SHA-256.
+// Les fichiers internes et la revelation du 24 decembre ne sont pas inclus.
+const {execFileSync}=await import('node:child_process');
+const {fileURLToPath}=await import('node:url');
+async function restoreMediaArchive(prefix, count, sha256) {
+  let payload='';
+  for(let i=0;i<count;i++) {
+    const partName=prefix+'-'+String(i).padStart(2,'0')+'.b64';
+    payload+=await (await import('node:fs/promises')).readFile(new URL('b64/'+partName,work),'utf8');
+  }
+  const bytes=Buffer.from(payload,'base64');
+  const digest=(await import('node:crypto')).createHash('sha256').update(bytes).digest('hex');
+  if(digest!==sha256)throw Error('Archive media Work incorrecte: '+prefix);
+  const tempfile=new URL(prefix+'.tar.gz',output);
+  await writeFile(tempfile,bytes);
+  execFileSync('tar',['-xzf',fileURLToPath(tempfile),'-C',fileURLToPath(output)],{stdio:'pipe'});
+  await rm(tempfile,{force:true});
+}
+await restoreMediaArchive('core-images',6,'54bbdf0728cfac1002a17e475a427787b2f060fd3cff81bba13f1b1357a21ace');
+await restoreMediaArchive('core-av',29,'ff71e1e19bb11fc19412b3f27e33360604398247a77de6a2353e725788ff48e8');
+
 const banner64=await (await import('node:fs/promises')).readFile(new URL('b64/noel-thofou.webp.b64',work),'utf8');
 const bannerBytes=Buffer.from(banner64,'base64');
 const actualHash=(await import('node:crypto')).createHash('sha256').update(bannerBytes).digest('hex');
@@ -80,7 +100,6 @@ await writeFile(new URL('media/noel-thofou.svg',output),winterBanner);
 await writeFile(new URL('media/logo.svg',output),logoSvg);
 const figures=[
 ['atlas-compagnon','Atlas · Le compagnon bleu'],
-['aurelune','La dernière Étincelle'],
 ['chou-grognon','Chou Grognon · Le chou-fleur de Noël'],
 ['floconix','Floconix · Le bonhomme de neige'],
 ['gardien-etincelles','Le Gardien des Étincelles'],
