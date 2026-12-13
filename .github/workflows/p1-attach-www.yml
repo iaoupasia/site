@@ -1,0 +1,54 @@
+name: P1 - Lier www.iaoupasia.com au nouveau site Pages
+on:
+  push:
+    branches: [p1-work-full-restore-20261213]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rattacher:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 8
+    steps:
+      - name: Verifier que la nouvelle version du site est servie par Pages
+        run: |
+          set -eu
+          curl -fLsS --max-time 25 https://iaoupasia.pages.dev/ -o /tmp/pages.html
+          grep -q 'work-p1-2026-12-11-4b66d80' /tmp/pages.html
+          echo 'VERSION_WORK_VALIDEE=YES'
+      - name: Rattacher le domaine www sur Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          url="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/iaoupasia/domains"
+          curl -sS --max-time 25 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$url" -o /tmp/before.json
+          if python3 -c "import json; d=json.load(open('/tmp/before.json')); exit(0 if any(x.get('name')=='www.iaoupasia.com' for x in d.get('result',[]) or []) else 1)"; then
+            echo 'WWW_ALREADY_REGISTERED=YES'
+          else
+            echo 'ATTACH_WWW_BEGIN'
+            code=$(curl -sS --max-time 40 -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' --data '{"name":"www.iaoupasia.com"}' -w '%{http_code}' -o /tmp/attach.json "$url") || code=000
+            echo "ATTACH_HTTP:$code"
+            python3 - <<'PY'
+          import json,sys
+          d=json.load(open('/tmp/attach.json'))
+          print('ATTACH_SUCCESS',d.get('success'))
+          r=d.get('result') or {}
+          print('ATTACH_RESULT',r.get('name'),r.get('status'))
+          if d.get('errors'): print('ATTACH_ERRORS',[(e.get('code'),e.get('message')) for e in d['errors']])
+          if not d.get('success'): sys.exit(1)
+          PY
+          fi
+          curl -sS --max-time 25 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$url" -o /tmp/after.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/after.json'))
+          for x in d.get('result',[]) or []:print('PAGES_DOMAIN',x.get('name'),'STATUS',x.get('status'),'VALIDATION',x.get('validation_data'))
+          PY
+      - name: Contrôler maintenant www.iaoupasia.com
+        run: |
+          set -u
+          curl -sSL --max-time 40 -o /tmp/www.html -w 'WWW_HTTP:%{http_code}\nWWW_FINAL:%{url_effective}\n' https://www.iaoupasia.com/ || true
+          if grep -Fq 'work-p1-2026-12-11-4b66d80' /tmp/www.html;then echo 'WWW_WORK_MARKER:YES';else echo 'WWW_WORK_MARKER:NO';fi
