@@ -83,7 +83,7 @@ for (const name of restoredPublicPages) {
   // SEO P1 : un seul H1 dans l'accueil assemble, les titres historiques ne pilotent plus la page.
   if (name === 'index.html') {
     html = html.replace(/<h1 class="logo logo-grand">([\s\S]*?)<\/h1>/i, '<div class="logo logo-grand">$1</div>');
-    html = html.replace(/<h1>À THOFOU,<br><em>NOËL S'ALLUME.<\/em><\/h1>/i, '<h2>À THOFOU,<br><em>NOËL S'ALLUME.</em></h2>');
+    html = html.replace(/<h1>À THOFOU,<br><em>NOËL S'ALLUME.<\/em><\/h1>/i, "<h2>À THOFOU,<br><em>NOËL S'ALLUME.</em></h2>");
     html = html.replace(/<h1 id="titre-edition">([\s\S]*?)<\/h1>/i, '<h2 id="titre-edition">$1</h2>');
     html = html.replace(/<meta property="og:title" content="[^"]*">/i, '<meta property="og:title" content="IA OU PAS IA ? | Création IA et impression 3D à Rennes">');
     html = html.replace(/<meta property="og:description" content="[^"]*">/i, '<meta property="og:description" content="Découvrez IA OU PAS IA : impression 3D, vidéos, créations IA et expériences Vrai/Faux à Thorigné-Fouillard.">');
