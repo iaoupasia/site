@@ -52,7 +52,7 @@ for (const name of restoredPublicPages) {
   if (name === 'index.html') {
     // La nouvelle page d'accueil remplace les anciennes campagnes, sans supprimer les vrais services.
     html = html.replace(/<title>[^<]*<\/title>/i, '<title>IA OU PAS IA ? | Créer, vérifier, fabriquer — l’IA pour les humains</title>');
-    html = html.replace(/<meta name="description" content="[^"]*">/i, '<meta name="description" content="IA OU PAS IA ? L’IA pour les humains : création d’images et de vidéos, Vrai/Faux, impression 3D, studio et expériences accessibles. Né à Thorigné-Fouillard, ouvert à tous.">');
+    html = html.replace(/<meta name="description" content="[^"]*">/i, '<meta name="description" content="IA OU PAS IA ? À Thorigné-Fouillard près de Rennes : impression 3D, création IA, vidéos et enquêtes Vrai/Faux. Découvrez nos expériences.">');
     html = html.replace(/<nav class="onglets" aria-label="Sections du site">[\s\S]*?<\/nav>/i, xpNav);
     html = html.replace(/<main id="haut">/i, '<main id="haut">\n' + xpHero);
     if (!html.includes('id="xp-accueil"') || !html.includes('id="xp-paths-title"')) throw Error('Accueil nouvelle experience absent');
@@ -79,6 +79,21 @@ for (const name of restoredPublicPages) {
     html = html.replace('Un seul porte-monnaie. Deux labs.', 'Un solde pour toute la boutique');
     html = html.replace('Tes IAcoins servent à créer comme à vérifier. Un compte, un solde, zéro abonnement.', 'On prépare un solde IAcoins utilisable dans toute la boutique, pour la création, la vérification, la 3D et les autres prestations.');
     html = html.replace('<a href="/zone-nocturne.html">Zone nocturne · 18+</a>', '<a href="/boutique.html#dark">DARK</a>');
+  }
+  // SEO P1 : un seul H1 dans l'accueil assemble, les titres historiques ne pilotent plus la page.
+  if (name === 'index.html') {
+    html = html.replace(/<h1 class="logo logo-grand">([\s\S]*?)<\/h1>/i, '<div class="logo logo-grand">$1</div>');
+    html = html.replace(/<h1>À THOFOU,<br><em>NOËL S'ALLUME.<\/em><\/h1>/i, '<h2>À THOFOU,<br><em>NOËL S'ALLUME.</em></h2>');
+    html = html.replace(/<h1 id="titre-edition">([\s\S]*?)<\/h1>/i, '<h2 id="titre-edition">$1</h2>');
+    html = html.replace(/<meta property="og:title" content="[^"]*">/i, '<meta property="og:title" content="IA OU PAS IA ? | Création IA et impression 3D à Rennes">');
+    html = html.replace(/<meta property="og:description" content="[^"]*">/i, '<meta property="og:description" content="Découvrez IA OU PAS IA : impression 3D, vidéos, créations IA et expériences Vrai/Faux à Thorigné-Fouillard.">');
+    const h1Count = (html.match(/<h1\b/gi) || []).length;
+    if (h1Count !== 1) throw Error('Accueil SEO : un seul H1 attendu, reçu ' + h1Count);
+  }
+  // Une URL canonique stable par vraie page publique, sans indexer les brouillons.
+  if (!/<link\b[^>]*rel=["']canonical["']/i.test(html)) {
+    const canonicalUrl = name === 'index.html' ? 'https://www.iaoupasia.com/' : 'https://www.iaoupasia.com/' + name;
+    html = html.replace(/<\/head>/i, '<link rel="canonical" href="' + canonicalUrl + '"></head>');
   }
   if (name === 'boutique.html') {
     html = html.replace(/<details>\s*<summary>Simulation de paiement<\/summary>[\s\S]*?<\/details>/gi,'');
