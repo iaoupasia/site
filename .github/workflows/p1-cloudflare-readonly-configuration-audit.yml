@@ -1,11 +1,6 @@
 name: P1 - Cloudflare D1 and Resend config audit (read-only)
 on:
-  # No pull_request trigger: do not expose credentials to unreviewed PR code.
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/p1-cloudflare-readonly-configuration-audit.yml'
-      - 'scripts/audit-cloudflare-commerce-config.mjs'
+  # Manual only: production branch is not protected; no auto-run with a token.
   workflow_dispatch:
 
 permissions:
