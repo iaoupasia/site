@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/boutique",
+      "destination": "/boutique.html",
+      "permanent": true
+    },
+    {
+      "source": "/catalogue",
+      "destination": "/catalogue.html",
+      "permanent": true
+    },
+    {
+      "source": "/retractation",
+      "destination": "/retractation.html",
+      "permanent": true
+    }
+  ]
+}
