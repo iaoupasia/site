@@ -37,7 +37,7 @@ if (!isProduction) {
 const work = new URL('../work-p1/', import.meta.url);
 const xpHero = await (await import('node:fs/promises')).readFile(new URL('experience-2026.html', work), 'utf8');
 const xpCss = await (await import('node:fs/promises')).readFile(new URL('experience-2026.css', work), 'utf8');
-const xpNav = '<nav class="onglets" aria-label="Explorer le site"><a href="/boutique.html">Boutique</a><a href="#xp-univers">Découvrir</a><a href="#creative-lab">Créer</a><a href="#trust-lab">Vérifier</a><a href="/lab-3d.html">Lab 3D</a><a href="/studio.html">Films &amp; sons</a><a href="/avant-premieres.html">Les Sept Étincelles</a><a href="/qui-sommes-nous.html">Qui sommes-nous ?</a></nav>';
+const xpNav = '<nav class="onglets" aria-label="Explorer le site"><a href="/vibrations/">Vibrations &amp; Vérité</a><a href="/voix-citoyenne/">La Voix citoyenne</a><a href="/boutique.html">Boutique</a><a href="#xp-univers">Découvrir</a><a href="#creative-lab">Créer</a><a href="#trust-lab">Vérifier</a><a href="/lab-3d.html">Lab 3D</a><a href="/studio.html">Films &amp; sons</a><a href="/avant-premieres.html">Les Sept Étincelles</a><a href="/qui-sommes-nous.html">Qui sommes-nous ?</a></nav>';
 const restoredPublicPages = [
   'index.html', 'avant-premieres.html', 'boutique.html', 'studio.html',
   'lab-3d.html', 'qui-sommes-nous.html', 'refuges-sonores.html',
@@ -52,7 +52,7 @@ for (const name of restoredPublicPages) {
   if (name === 'index.html') {
     // La nouvelle page d'accueil remplace les anciennes campagnes, sans supprimer les vrais services.
     html = html.replace(/<title>[^<]*<\/title>/i, '<title>IA OU PAS IA ? | Créer, vérifier, fabriquer — l’IA pour les humains</title>');
-    html = html.replace(/<meta name="description" content="[^"]*">/i, '<meta name="description" content="IA OU PAS IA ? À Thorigné-Fouillard près de Rennes : impression 3D, création IA, vidéos et enquêtes Vrai/Faux. Découvrez nos expériences.">');
+    html = html.replace(/<meta name="description" content="[^"]*">/i, '<meta name="description" content="IA OU PAS IA : création, impression 3D, musique et engagement citoyen à Rennes. Découvrez Vibrations &amp; Vérité, nos artistes et notre méthode de vérification.">');
     html = html.replace(/<nav class="onglets" aria-label="Sections du site">[\s\S]*?<\/nav>/i, xpNav);
     html = html.replace(/<main id="haut">/i, '<main id="haut">\n' + xpHero);
     if (!html.includes('id="xp-accueil"') || !html.includes('id="xp-paths-title"')) throw Error('Accueil nouvelle experience absent');
@@ -85,8 +85,8 @@ for (const name of restoredPublicPages) {
     html = html.replace(/<h1 class="logo logo-grand">([\s\S]*?)<\/h1>/i, '<div class="logo logo-grand">$1</div>');
     html = html.replace(/<h1>À THOFOU,<br><em>NOËL S'ALLUME.<\/em><\/h1>/i, "<h2>À THOFOU,<br><em>NOËL S'ALLUME.</em></h2>");
     html = html.replace(/<h1 id="titre-edition">([\s\S]*?)<\/h1>/i, '<h2 id="titre-edition">$1</h2>');
-    html = html.replace(/<meta property="og:title" content="[^"]*">/i, '<meta property="og:title" content="IA OU PAS IA ? | Création IA et impression 3D à Rennes">');
-    html = html.replace(/<meta property="og:description" content="[^"]*">/i, '<meta property="og:description" content="Découvrez IA OU PAS IA : impression 3D, vidéos, créations IA et expériences Vrai/Faux à Thorigné-Fouillard.">');
+    html = html.replace(/<meta property="og:title" content="[^"]*">/i, '<meta property="og:title" content="IA OU PAS IA ? | Création, musique et voix citoyennes">');
+    html = html.replace(/<meta property="og:description" content="[^"]*">/i, '<meta property="og:description" content="Vibrations &amp; Vérité, La Voix citoyenne et nos créations : la technologie au service de l’humain, avec des sources pour comprendre.">');
     const h1Count = (html.match(/<h1\b/gi) || []).length;
     if (h1Count !== 1) throw Error('Accueil SEO : un seul H1 attendu, reçu ' + h1Count);
   }
@@ -200,3 +200,7 @@ await writeFile(boutiquePath, boutique.replace(figurinesMarker, figureCards));
 for (const name of ['boutique-test.html','test-paiement.html','administration-medias.html','conditions-vente-projet.html','confidentialite-projet.html','boutique-preparation.html','atelier-notifications.html','commande-retrait.html','preparation-ouverture.html','preparation-livraison.html','retractation-projet.html','mentions-legales-projet.html']) {
   await rm(new URL(name,output),{force:true});
 }
+
+// Culture et citoyenneté : pages statiques sourcées, sans modifier les services existants.
+const { buildEditorial } = await import('../editorial/site.mjs');
+await buildEditorial(output);
