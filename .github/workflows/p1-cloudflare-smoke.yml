@@ -1,0 +1,25 @@
+name: P1 - Cloudflare Pages smoke test (read-only)
+on:
+  pull_request:
+    paths:
+      - 'scripts/cloudflare-smoke.mjs'
+      - '.github/workflows/p1-cloudflare-smoke.yml'
+      - 'functions/**'
+      - 'lib/**'
+      - 'database/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-cloudflare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout reviewed source (without persisted credentials)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Smoke test Pages URL (GET requests only)
+        run: node scripts/cloudflare-smoke.mjs https://99ff5d19.site-ct9.pages.dev/
