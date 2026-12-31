@@ -204,3 +204,21 @@ for (const name of ['boutique-test.html','test-paiement.html','administration-me
 // Culture et citoyenneté : pages statiques sourcées, sans modifier les services existants.
 const { buildEditorial } = await import('../editorial/site.mjs');
 await buildEditorial(output);
+
+// Les trois clips du réveillon sont stockés en morceaux dans le dépôt.
+// Seuls les MP4 complets et vérifiés sont servis par Pages.
+const { readFile: readPart } = await import('node:fs/promises');
+const { createHash: checksum } = await import('node:crypto');
+for (const [clip, parts, hash] of [
+  ['club-2027.mp4',3,'42113f1bbb57cee513871dc78ec169d0cc1c758c160145e77cf511e0fdd58ed9'],
+  ['club.mp4',2,'f032ffafea536d70cc4cfe7a57040d8d4e862064f8e4094bee4bf136bfec1f1f'],
+  ['voyage.mp4',2,'4b7fa8ccb773e06cd83f6b968ddac74117d6457e92db62393a4e362acd07fea2']
+]) {
+  const buffers = [];
+  for (let n = 0; n < parts; n++) {
+    buffers.push(await readPart(new URL('clips-2027/' + clip + '.0' + n, root)));
+  }
+  const bytes = Buffer.concat(buffers);
+  if (checksum('sha256').update(bytes).digest('hex') !== hash) throw Error('Clip incomplet : ' + clip);
+  await writeFile(new URL('public-media/minuit/' + clip, output), bytes);
+}
