@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réveillon 2027 • Le jeu de l’apéro et les clips | IA ou PAS IA ?</title>
+<meta name="description" content="Formez deux équipes, lancez le son et relevez huit défis entre amis. Les clips, le décompte de Paris et les vœux de paix d’IA ou PAS IA ? Gratuit et sans inscription.">
+<meta name="theme-color" content="#10090e">
+<link rel="canonical" href="https://www.iaoupasia.com/reveillon-2027">
+<meta property="og:title" content="Réveillon 2027 • À vous de jouer !">
+<meta property="og:description" content="Deux équipes, huit défis et du son jusqu’à minuit. Retrouvons-nous sur IA ou PAS IA ?">
+<meta property="og:image" content="https://www.iaoupasia.com/public-media/minuit/les-djs.webp">
+<link rel="preload" href="/public-media/minuit/titre.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/reveillon-2027.css">
+<script defer src="/reveillon-2027.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3v18l15-9z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="5"/></symbol>
+<symbol id="gamepad" viewBox="0 0 24 24"><path d="M8 6h8c3 0 4 2 5 6l1 5c.3 3-2.8 4-5 1l-2-2H9l-2 2c-2.2 3-5.3 2-5-1l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2.5-2h.1"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="m5 12 13-7M5 12l13 7"/><g fill="#151015"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></g></symbol>
+<symbol id="skip" viewBox="0 0 24 24"><path d="M18 5v14"/><path fill="currentColor" d="M5 6v12l9-6Z"/></symbol>
+</svg>
+<header><div class="wrap row">
+<a class="logo" href="/">IA <span>ou PAS</span> IA <i>?</i></a>
+<nav aria-label="Ce soir"><button class="launch">Jeu apéro</button><a href="#son">Sons &amp; clips</a><a href="#voeux">Les vœux</a></nav>
+<button id="shareLink" class="pill"><svg><use href="#share"/></svg> Partager</button>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="titre">
+<div class="art"><img src="/public-media/minuit/les-djs.webp" alt="Le robot et l’œuf aux platines sous les feux d’artifice, avec le canard jaune." fetchpriority="high"></div>
+<div class="wrap stage">
+<div class="invite">
+<div class="eyebrow"><span class="star">✦</span> 31 DÉCEMBRE 2026 <b>•</b> THOFOU</div>
+<h1 id="titre">Réveillon<br><em>2027</em><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M40 1Q44 40 77 41Q44 45 40 85Q36 46 3 41Q36 39 40 1M81 0Q82 16 97 19Q82 21 81 39Q79 21 65 19Q79 16 81 0"/></svg></h1>
+<p>Deux équipes, huit défis et toute la soirée<br class="wide"> pour faire danser le salon.</p>
+<div class="actions"><button class="primary launch"><svg><use href="#gamepad"/></svg> Lancer le jeu</button><button class="outline" id="listen"><svg><use href="#play"/></svg> Lancer le son</button></div>
+<small>Gratuit · Sans inscription · Un seul écran suffit</small>
+</div>
+<button id="clock" aria-label="Agrandir le compte à rebours de Paris"><span id="when">MINUIT À PARIS</span><strong id="digits">00 : 00 : 00</strong><span aria-hidden="true">⤢</span></button>
+</div>
+</section>
+<section class="wrap sound" id="son">
+<div class="sectionTop"><h2>Le son <em>de la fête</em></h2>
+<div class="filters" aria-label="Filtrer la liste"><button aria-pressed="true" data-filter="Tous">Tout</button><button aria-pressed="false" data-filter="Son">Sons</button><button aria-pressed="false" data-filter="Clip">Clips</button></div></div>
+<div class="deck">
+<div class="player">
+<video id="media" playsinline controls preload="none" poster="/public-media/minuit/cover.webp" aria-label="Lecteur de la soirée"></video>
+<div class="row transport"><div class="playing"><small id="kind"></small><h3 id="now"></h3></div>
+<div class="unit"><button id="prev" aria-label="Titre précédent"><svg><use href="#skip"/></svg></button><button id="toggle" aria-label="Lecture"><svg><use href="#play"/></svg></button><button id="next" aria-label="Titre suivant"><svg><use href="#skip"/></svg></button></div></div>
+<p id="error" role="status"></p>
+</div>
+<div class="queue"><div class="row"><strong id="count"></strong><button id="loop" aria-pressed="true">↻ &nbsp; En boucle</button></div><div id="list"></div></div>
+</div>
+<div class="row after"><small>Créations IA ou PAS IA ? · Images, musiques et voix réalisées avec l’aide de l’IA.</small><a href="/studio.html">Voir le studio ↗</a></div>
+</section>
+<section class="strip"><div class="wrap row"><div><div class="eyebrow">LE JEU DE L’APÉRO</div><h2>Robots <em>contre</em> œufs</h2><p>Mime, danse, bluff et quiz. Qui va gagner la dernière manche de l’année ?</p></div><button class="launch primary"><svg><use href="#gamepad"/></svg> On joue !</button></div></section>
+<section class="wrap wishes" id="voeux">
+<div class="eyebrow">✦ &nbsp; NOS VŒUX POUR 2027 &nbsp; ✦</div>
+<h2>La paix, <em>d’abord.</em></h2>
+<p>À minuit, quand on s’embrassera, j’aurai une pensée pour toutes celles et ceux qui donneraient tout pour une seule nuit tranquille. Que les enfants du monde entier puissent s’endormir au bruit d’une fête et se réveiller chez eux, en sécurité.</p>
+<p>En 2027, refusons les extrémismes, d’où qu’ils viennent. Gardons une chaise pour celui qui est seul et une oreille pour celle qui ne pense pas comme nous. Et quand quelqu’un est pris pour cible à cause de son nom, de sa couleur ou de ses convictions, ayons le courage de nous tenir à ses côtés.</p>
+<p><strong>Liberté, Égalité, Fraternité.</strong> L’égalité, surtout, jusque dans les chances qu’on donne et les mains qu’on tend. Voilà ce qui me rend fier d’être français et citoyen du monde.</p>
+<p>De ThoFou jusqu’à l’autre bout de la planète, je vous souhaite de la paix, de l’amour et des fous rires qui font rater le décompte. Bonne année !</p>
+<button class="outline" id="openLetter">♡ &nbsp; La dédicace de minuit</button>
+</section>
+</main>
+<footer><div class="wrap row"><a class="logo" href="/">IA <span>ou PAS</span> IA <i>?</i></a><a href="#titre">Retour en haut ↑</a></div></footer>
+<dialog id="letter" aria-labelledby="to"><button class="close" aria-label="Fermer">×</button><article><h2 id="to">À ceux qu’on aime</h2>
+<p>À ma femme, à nos familles, à nos amis et à celles et ceux qui nous manquent ce soir. Que 2027 nous donne le temps de nous le dire et mille occasions de nous le montrer.</p>
+<p>Avant de relancer la musique, choisissez quelqu’un autour de la table. Offrez-lui un souvenir de 2026 qui vous fait sourire et une chose que vous aimeriez vivre ensemble en 2027.</p></article></dialog>
+<dialog id="game" aria-labelledby="gameTitle"><button class="close" aria-label="Fermer et garder la partie">×</button><div id="board"></div><button id="dj">♫ &nbsp; Lancer le son</button></dialog>
+<dialog id="big" aria-label="Minuit à Paris"><button class="close" aria-label="Fermer">×</button><div class="eyebrow">✦ &nbsp; PARIS &nbsp; ✦</div><h2 id="bigTime"></h2><p>Paix, amour et joie pour 2027</p><button class="primary" id="celebrate">Pluie de confettis</button></dialog>
+<div id="toast" role="status"></div>
+</body></html>
