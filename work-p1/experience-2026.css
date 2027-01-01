@@ -156,3 +156,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .xp-culture-photo a{color:inherit;text-underline-offset:3px}
 @media(max-width:900px){.xp-culture{gap:26px;padding:28px}.xp-culture .xp-buttons{gap:12px}.xp-culture .xp-button{font-size:.9rem}}
 @media(max-width:680px){.xp-culture{grid-template-columns:1fr;padding:24px;margin:34px 0}.xp-culture h2{font-size:clamp(2.7rem,10vw,4.5rem)}.xp-culture-photo img{max-height:380px}.xp-culture .xp-button{width:100%}}
+
+/* Le bal reste jouable quand le rendez-vous collectif est terminé. */
+.xp-world .xp-bal{display:flex;align-items:center;gap:clamp(16px,3vw,40px);margin:24px 0 0;overflow:hidden;border:1px solid #994050;border-radius:22px;background:linear-gradient(112deg,#41101c,#200c15 64%,#4a0f1f);color:#fff7e6;text-decoration:none;text-align:left;line-height:1.28}
+.xp-bal img{align-self:stretch;width:32%;height:auto;object-fit:cover;min-height:180px;mask-image:linear-gradient(to right,#000 79%,transparent)}
+.xp-bal-copy{display:grid;gap:6px;flex:1;padding:20px 0}
+.xp-bal-copy small{color:#ffdc6b;font-size:clamp(10px,1vw,13px);letter-spacing:.085em;font-weight:850}
+.xp-bal-copy strong{font:900 clamp(28px,3.8vw,52px)/1.04 system-ui,sans-serif;letter-spacing:-.05em}
+.xp-bal-copy>span{font-size:clamp(14px,1.3vw,17px);color:#f5dce1}
+.xp-bal-go{flex:none;padding:15px 19px;margin-right:28px;background:#ffdd4d;color:#23080d;border-radius:100px;font-size:16px;font-weight:850}
+.xp-bal:hover .xp-bal-go{background:#fff}
+.xp-bal-past img{width:20%;min-height:100px}
+.xp-bal-past .xp-bal-copy strong{font-size:30px}
+.xp-bal-past .xp-bal-copy>span{display:none}
+@media(max-width:760px){
+ .xp-world .xp-bal{display:grid;grid-template-columns:1fr;gap:0;justify-items:center;text-align:center;padding:0 0 18px}
+ .xp-bal img{width:100%;height:clamp(145px,46vw,230px);min-height:0;mask-image:linear-gradient(#000 78%,transparent);object-position:center 38%}
+ .xp-bal-copy{padding:10px 16px 14px}
+ .xp-bal-go{margin:0;padding:12px 20px;font-size:15px}
+ .xp-bal-past img{display:none}
+ .xp-bal-past .xp-bal-copy{padding-top:18px}
+}

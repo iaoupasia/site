@@ -167,7 +167,7 @@ function render(next){
  stop();phase=next;
  const team=round%2,c=cards[round];
  const heading=next==='intro'?'À vous de jouer !':next==='end'?(scores[0]===scores[1]?'Égalité parfaite !':'Victoire des '+teams[Number(scores[1]>scores[0])]+' !'):c.label;
- board.innerHTML='<div class="eyebrow">'+(next==='intro'?'LE JEU DE L’APÉRO':next==='end'?'FIN DE LA PARTIE':'DÉFI '+(round+1)+' / 8 &nbsp; • &nbsp; AUX '+teams[team].toUpperCase()+' DE JOUER')+'</div><h2 tabindex="-1" id="gameTitle">'+heading+'</h2><div class="points"><span>Robots <b>'+scores[0]+'</b></span><span>Œufs <b>'+scores[1]+'</b></span></div><div id="brief"></div><div class="actions" id="controls"></div>';
+ board.innerHTML='<div class="eyebrow">'+(next==='intro'?'LES HUIT DÉFIS':next==='end'?'FIN DE LA PARTIE':'DÉFI '+(round+1)+' / 8 &nbsp; • &nbsp; AUX '+teams[team].toUpperCase()+' DE JOUER')+'</div><h2 tabindex="-1" id="gameTitle">'+heading+'</h2><div class="points"><span>Robots <b>'+scores[0]+'</b></span><span>Œufs <b>'+scores[1]+'</b></span></div><div id="brief"></div><div class="actions" id="controls"></div>';
  const box=$('brief');
  if(next==='intro'){
   box.innerHTML='<p>Formez deux équipes. À tour de rôle, relevez un défi en 30 secondes. Chaque équipe joue une fois par catégorie. Chaque réussite vaut un point.</p><p><small>Pour le mime et le bluff, seul le joueur qui fait deviner regarde l’écran. Vous pouvez passer un défi à tout moment.</small></p>';
@@ -175,6 +175,8 @@ function render(next){
  }else if(next==='end'){
   box.innerHTML='<p>'+(scores[0]===scores[1]?'La victoire se partage. Les deux équipes inventent ensemble le premier pas de danse de 2027 !':'Les gagnants choisissent le prochain morceau. Tout le monde sur la piste !')+'</p>';
   action('replay','Rejouer',()=>{reset();render('ready');});
+  action('shareScore','Défier mes amis',()=>shareBal('Robots '+scores[0]+' – '+scores[1]+' Œufs au Bal du pyjama ! À vous de jouer en huit défis.', $('score-note')),'outline');
+  const note=document.createElement('p');note.id='score-note';note.setAttribute('role','status');box.append(note);
   action('toMusic','Choisir le son',()=>{game.close();$('son').scrollIntoView();},'outline');confetti(game);
  }else if(next==='ready'){
   const secret=c.type===0||c.type===2;
@@ -210,24 +212,39 @@ function confetti(parent){
   a.onfinish=()=>el.remove();
  }
 }
-const target=Date.parse('2027-01-01T00:00:00+01:00');
-let before=null;
-function time(){
- const s=Math.max(0,Math.ceil((target-Date.now())/1000));
- const val=pad(Math.floor(s/3600))+' : '+pad(Math.floor(s%3600/60))+' : '+pad(s%60);
- if(s===before)return;
- $('when').textContent=s?'MINUIT À PARIS':'BONNE ANNÉE';
- $('digits').textContent=s?val:'2027 ✦';
- $('bigTime').textContent=s?(s<=10?s:val):'Bonne année 2027 !';
- if(before>0&&s===0)confetti(document.querySelector('dialog[open]')||document.body);
- before=s;
+// Le programme de Paris est commun à l’accueil et au bal.
+const danceRoom=$('dance-room'), film=$('dance-film');
+const dancePrompt=$('dance-help').textContent;
+function startDance(){
+ media.pause();
+ $('dance-help').textContent=dancePrompt;
+ film.currentTime=0;
+ film.play().catch(e=>{
+  if(e.name!=='AbortError') $('dance-help').textContent='Appuie sur Lecture, ou retrouve le titre dans la sélection musicale.';
+ });
 }
-time();setInterval(time,250);
-on('clock',()=>$('big').showModal());on('celebrate',()=>confetti($('big')));
-on('shareLink',async()=>{
- const url=location.origin+location.pathname;
- try{
-  if(navigator.share){await navigator.share({title:'Réveillon 2027',text:'Robots ou Œufs ? Rejoins notre soirée !',url});return;}
-  await navigator.clipboard.writeText(url);$('toast').textContent='Lien de la soirée copié !';setTimeout(()=>$('toast').textContent='',2500);
- }catch(e){if(e.name!=='AbortError')window.prompt('Copie le lien de la soirée',url);}
+on('dance',()=>{danceRoom.showModal();startDance();});
+on('again',startDance);
+on('revenge',()=>{danceRoom.close();$('match').click();});
+danceRoom.addEventListener('close',()=>film.pause());
+film.addEventListener('ended',()=>{
+ $('dance-help').textContent='Bien joué ! Défi bonus : mime un canard qui apprend à patiner.';
+ confetti(danceRoom);
 });
+on('clock',()=>$('big').showModal());on('celebrate',()=>confetti($('big')));
+async function shareBal(text, status) {
+ const url = document.querySelector('link[rel="canonical"]').href;
+ try {
+  if (navigator.share) {
+   await navigator.share({title:'Le Bal du pyjama',text,url});
+   return;
+  }
+  const msg = text + '\n' + url;
+  await navigator.clipboard.writeText(msg);
+  status.textContent = 'Invitation copiée !';
+  setTimeout(()=>{status.textContent='';},3000);
+ } catch(e) {
+  if(e.name !== 'AbortError')window.prompt('Copie ton invitation',text + ' ' + url);
+ }
+}
+on('shareLink',()=>shareBal('Robot ou Œuf ? 27 secondes pour danser et huit défis à jouer ensemble !', $('toast')));
