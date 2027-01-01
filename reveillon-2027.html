@@ -3,16 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Réveillon 2027 • Le jeu de l’apéro et les clips | IA ou PAS IA ?</title>
-<meta name="description" content="Formez deux équipes, lancez le son et relevez huit défis entre amis. Les clips, le décompte de Paris et les vœux de paix d’IA ou PAS IA ? Gratuit et sans inscription.">
+<title>Le Bal du pyjama 2027 • Défi danse et jeu gratuit | IA ou PAS IA ?</title>
+<meta name="description" content="Formez deux équipes, lancez le son et relevez huit défis entre amis. Dansez 27 secondes sur À fleur de basse avec les Robots et les Œufs. Gratuit et sans inscription.">
 <meta name="theme-color" content="#10090e">
 <link rel="canonical" href="https://www.iaoupasia.com/reveillon-2027">
-<meta property="og:title" content="Réveillon 2027 • À vous de jouer !">
-<meta property="og:description" content="Deux équipes, huit défis et du son jusqu’à minuit. Retrouvons-nous sur IA ou PAS IA ?">
-<meta property="og:image" content="https://www.iaoupasia.com/public-media/minuit/les-djs.webp">
+<meta property="og:title" content="Le Bal du pyjama • 27 secondes pour danser !">
+<meta property="og:description" content="Pose ton café, choisis ton équipe et monte le son ! Huit défis gratuits, sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.iaoupasia.com/reveillon-2027">
+<meta property="og:image:alt" content="Les deux DJ du Bal du pyjama au petit déjeuner">
+<meta property="og:image" content="https://www.iaoupasia.com/public-media/minuit/bal-pyjama.webp">
 <link rel="preload" href="/public-media/minuit/titre.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/reveillon-2027.css">
-<script defer src="/reveillon-2027.js"></script>
+<link rel="stylesheet" href="/reveillon-2027.css?v=bal1">
+<script defer src="/reveillon-2027.js?v=bal1"></script>
+<script defer src="/bal-2027.js"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,29 +28,41 @@
 </svg>
 <header><div class="wrap row">
 <a class="logo" href="/">IA <span>ou PAS</span> IA <i>?</i></a>
-<nav aria-label="Ce soir"><button class="launch">Jeu apéro</button><a href="#son">Sons &amp; clips</a><a href="#voeux">Les vœux</a></nav>
+<nav aria-label="Le bal"><button class="launch">Les 8 défis</button><a href="#son">Sons &amp; clips</a><a href="#voeux">Les vœux</a></nav>
 <button id="shareLink" class="pill"><svg><use href="#share"/></svg> Partager</button>
 </div></header>
 <main>
 <section class="hero" aria-labelledby="titre">
-<div class="art"><img src="/public-media/minuit/les-djs.webp" alt="Le robot et l’œuf aux platines sous les feux d’artifice, avec le canard jaune." fetchpriority="high"></div>
+<div class="art"><img src="/public-media/minuit/bal-pyjama.webp" width="1550" height="872" alt="Le robot et l’œuf en pyjama mixent au petit déjeuner avec leur canard." fetchpriority="high"></div>
 <div class="wrap stage">
 <div class="invite">
-<div class="eyebrow"><span class="star">✦</span> 31 DÉCEMBRE 2026 <b>•</b> THOFOU</div>
-<h1 id="titre">Réveillon<br><em>2027</em><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M40 1Q44 40 77 41Q44 45 40 85Q36 46 3 41Q36 39 40 1M81 0Q82 16 97 19Q82 21 81 39Q79 21 65 19Q79 16 81 0"/></svg></h1>
-<p>Deux équipes, huit défis et toute la soirée<br class="wide"> pour faire danser le salon.</p>
-<div class="actions"><button class="primary launch"><svg><use href="#gamepad"/></svg> Lancer le jeu</button><button class="outline" id="listen"><svg><use href="#play"/></svg> Lancer le son</button></div>
-<small>Gratuit · Sans inscription · Un seul écran suffit</small>
+<div class="eyebrow"><span class="star">✦</span> 1ᵉʳ JANVIER 2027 <b>•</b> THOFOU</div>
+<h1 id="titre">Le Bal du <br><em>pyjama</em><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M40 1Q44 40 77 41Q44 45 40 85Q36 46 3 41Q36 39 40 1M81 0Q82 16 97 19Q82 21 81 39Q79 21 65 19Q79 16 81 0"/></svg></h1>
+<p id="bal-call">Pose ton café, garde tes chaussons. Danse 27 secondes sur « À fleur de basse » !</p>
+<div class="actions" id="bal-actions">
+  <button class="primary" id="dance"><svg aria-hidden="true"><use href="#play"/></svg> Danser 27 s</button>
+  <button class="outline launch" id="match"><svg aria-hidden="true"><use href="#gamepad"/></svg> Lancer le jeu</button>
 </div>
-<button id="clock" aria-label="Agrandir le compte à rebours de Paris"><span id="when">MINUIT À PARIS</span><strong id="digits">00 : 00 : 00</strong><span aria-hidden="true">⤢</span></button>
+<small>8 défis gratuits · Sans inscription · Un seul écran suffit</small>
+<div class="fb"><a href="https://facebook.com/122116846107535179/posts/122122715883535179" rel="noopener noreferrer" target="_blank">Discussion sur Facebook ↗</a></div>
+</div>
+<button id="clock" aria-label="Agrandir le programme du bal"><span id="when">LE DÉFI</span><strong id="digits">27 SECONDES</strong><span aria-hidden="true">⤢</span></button>
+</div>
+</section>
+<section class="moves" aria-label="Les trois pas du bal">
+<div class="wrap">
+ <div><b aria-hidden="true">01</b><span><strong>Robot</strong>Bloque tes coudes.</span></div>
+ <div><b aria-hidden="true">02</b><span><strong>Œuf</strong>Roule des épaules.</span></div>
+ <div><b aria-hidden="true">03</b><span><strong>Canard</strong>Fais ce qui te chante !</span></div>
 </div>
 </section>
 <section class="wrap sound" id="son">
 <div class="sectionTop"><h2>Le son <em>de la fête</em></h2>
+<button class="outline" id="listen"><svg aria-hidden="true"><use href="#play"/></svg> Lancer le son</button>
 <div class="filters" aria-label="Filtrer la liste"><button aria-pressed="true" data-filter="Tous">Tout</button><button aria-pressed="false" data-filter="Son">Sons</button><button aria-pressed="false" data-filter="Clip">Clips</button></div></div>
 <div class="deck">
 <div class="player">
-<video id="media" playsinline controls preload="none" poster="/public-media/minuit/cover.webp" aria-label="Lecteur de la soirée"></video>
+<video id="media" playsinline controls preload="none" poster="/public-media/minuit/cover.webp" aria-label="Lecteur du bal"></video>
 <div class="row transport"><div class="playing"><small id="kind"></small><h3 id="now"></h3></div>
 <div class="unit"><button id="prev" aria-label="Titre précédent"><svg><use href="#skip"/></svg></button><button id="toggle" aria-label="Lecture"><svg><use href="#play"/></svg></button><button id="next" aria-label="Titre suivant"><svg><use href="#skip"/></svg></button></div></div>
 <p id="error" role="status"></p>
@@ -55,11 +71,11 @@
 </div>
 <div class="row after"><small>Créations IA ou PAS IA ? · Images, musiques et voix réalisées avec l’aide de l’IA.</small><a href="/studio.html">Voir le studio ↗</a></div>
 </section>
-<section class="strip"><div class="wrap row"><div><div class="eyebrow">LE JEU DE L’APÉRO</div><h2>Robots <em>contre</em> œufs</h2><p>Mime, danse, bluff et quiz. Qui va gagner la dernière manche de l’année ?</p></div><button class="launch primary"><svg><use href="#gamepad"/></svg> On joue !</button></div></section>
+<section class="strip"><div class="wrap row"><div><div class="eyebrow">LES HUIT DÉFIS</div><h2>Robots <em>contre</em> œufs</h2><p>Mime, danse, bluff et quiz. Un écran pour deux équipes. Même assis, tout le monde joue !</p></div><button class="launch primary"><svg><use href="#gamepad"/></svg> On joue !</button></div></section>
 <section class="wrap wishes" id="voeux">
 <div class="eyebrow">✦ &nbsp; NOS VŒUX POUR 2027 &nbsp; ✦</div>
 <h2>La paix, <em>d’abord.</em></h2>
-<p>À minuit, quand on s’embrassera, j’aurai une pensée pour toutes celles et ceux qui donneraient tout pour une seule nuit tranquille. Que les enfants du monde entier puissent s’endormir au bruit d’une fête et se réveiller chez eux, en sécurité.</p>
+<p>Pour commencer l’année, j’ai une pensée pour toutes celles et ceux qui donneraient tout pour une seule nuit tranquille. Que les enfants du monde entier puissent s’endormir au bruit d’une fête et se réveiller chez eux, en sécurité.</p>
 <p>En 2027, refusons les extrémismes, d’où qu’ils viennent. Gardons une chaise pour celui qui est seul et une oreille pour celle qui ne pense pas comme nous. Et quand quelqu’un est pris pour cible à cause de son nom, de sa couleur ou de ses convictions, ayons le courage de nous tenir à ses côtés.</p>
 <p><strong>Liberté, Égalité, Fraternité.</strong> L’égalité, surtout, jusque dans les chances qu’on donne et les mains qu’on tend. Voilà ce qui me rend fier d’être français et citoyen du monde.</p>
 <p>De ThoFou jusqu’à l’autre bout de la planète, je vous souhaite de la paix, de l’amour et des fous rires qui font rater le décompte. Bonne année !</p>
@@ -68,9 +84,17 @@
 </main>
 <footer><div class="wrap row"><a class="logo" href="/">IA <span>ou PAS</span> IA <i>?</i></a><a href="#titre">Retour en haut ↑</a></div></footer>
 <dialog id="letter" aria-labelledby="to"><button class="close" aria-label="Fermer">×</button><article><h2 id="to">À ceux qu’on aime</h2>
-<p>À ma femme, à nos familles, à nos amis et à celles et ceux qui nous manquent ce soir. Que 2027 nous donne le temps de nous le dire et mille occasions de nous le montrer.</p>
+<p>À ma femme, à nos familles, à nos amis et à celles et ceux qui nous manquent aujourd’hui. Que 2027 nous donne le temps de nous le dire et mille occasions de nous le montrer.</p>
 <p>Avant de relancer la musique, choisissez quelqu’un autour de la table. Offrez-lui un souvenir de 2026 qui vous fait sourire et une chose que vous aimeriez vivre ensemble en 2027.</p></article></dialog>
 <dialog id="game" aria-labelledby="gameTitle"><button class="close" aria-label="Fermer et garder la partie">×</button><div id="board"></div><button id="dj">♫ &nbsp; Lancer le son</button></dialog>
-<dialog id="big" aria-label="Minuit à Paris"><button class="close" aria-label="Fermer">×</button><div class="eyebrow">✦ &nbsp; PARIS &nbsp; ✦</div><h2 id="bigTime"></h2><p>Paix, amour et joie pour 2027</p><button class="primary" id="celebrate">Pluie de confettis</button></dialog>
+<dialog id="dance-room" aria-labelledby="dance-title">
+<button class="close" aria-label="Fermer le défi">×</button>
+<div class="eyebrow">CLUB DUCK • À FLEUR DE BASSE</div>
+<h2 id="dance-title">À toi de <em>danser !</em></h2>
+<video id="dance-film" controls playsinline preload="none" poster="/public-media/minuit/bal-pyjama.webp" aria-label="Clip du défi de 27 secondes" src="/public-media/minuit/defi-27.mp4"></video>
+<p id="dance-help" role="status">Trois secondes pour choisir ton camp. Au signal, échangez les pas !</p>
+<div class="actions"><button id="again" class="outline">Recommencer</button><button id="revenge" class="primary">Jouer aux 8 défis</button></div>
+</dialog>
+<dialog id="big" aria-label="Le programme du bal"><button class="close" aria-label="Fermer">×</button><div class="eyebrow"><span id="big-when">HEURE DE PARIS</span></div><h2 id="bigTime"></h2><p><span id="big-caption">Paix, amour et joie pour 2027</span></p><button class="primary" id="celebrate">Pluie de confettis</button></dialog>
 <div id="toast" role="status"></div>
 </body></html>
