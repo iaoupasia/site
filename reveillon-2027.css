@@ -197,3 +197,5 @@ dialog p{margin:14px 0}dialog .actions,dialog .eyebrow{justify-content:center}
 .micro-spot:hover b{background:#fff}
 @media(max-width:620px){.micro-spot{gap:10px;padding:10px 3%}.micro-spot img{width:20%;max-width:102px}.micro-spot strong{font-size:19px}.micro-spot small{font-size:10px;letter-spacing:0}.micro-spot b{font-size:12px;margin:0;padding:8px 10px}}
 @media(max-width:374px){.micro-spot img{display:none}}
+
+.art img.night{object-position:50% 50%}

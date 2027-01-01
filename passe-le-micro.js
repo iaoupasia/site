@@ -21,6 +21,16 @@ function switchTo(target, from) {
     }
   });
 }
+const jump = document.querySelector('#jump');
+if (jump) {
+  jump.hidden = false;
+  jump.addEventListener('click', () => {
+    track.pause();
+    active = video;
+    video.currentTime = 70;
+    switchTo(video, track);
+  });
+}
 watch.addEventListener('click', () => switchTo(video, track));
 listen.addEventListener('click', () => {
   if (!track.paused) { track.pause(); return; }
