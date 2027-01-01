@@ -48,7 +48,7 @@ for (const name of restoredPublicPages) {
   // No original archive admin/test pages are ever copied into the public build.
   // Pages publiques seulement : ne jamais conserver le noindex de l'archive de pre-ouverture.
   html = html.replace(/<meta name="robots" content="noindex, nofollow">/gi, '<meta name="robots" content="index, follow">');
-  html = html.replace(/<\/head>/i,'<link rel="stylesheet" href="/recuperation-media.css"><link rel="stylesheet" href="/experience-2026.css"><script defer src="/recuperation.js"></script></head>');
+  html = html.replace(/<\/head>/i,'<link rel="stylesheet" href="/recuperation-media.css"><link rel="stylesheet" href="/experience-2026.css?v=micro1"><script defer src="/recuperation.js"></script></head>');
   if (name === 'index.html') {
     // La nouvelle page d'accueil remplace les anciennes campagnes, sans supprimer les vrais services.
     html = html.replace(/<title>[^<]*<\/title>/i, '<title>IA OU PAS IA ? | Créer, vérifier, fabriquer — l’IA pour les humains</title>');
@@ -205,11 +205,12 @@ for (const name of ['boutique-test.html','test-paiement.html','administration-me
 const { buildEditorial } = await import('../editorial/site.mjs');
 await buildEditorial(output);
 
-// Les trois clips du réveillon sont stockés en morceaux dans le dépôt.
+// Les clips les plus volumineux sont stockés en morceaux dans le dépôt.
 // Seuls les MP4 complets et vérifiés sont servis par Pages.
 const { readFile: readPart } = await import('node:fs/promises');
 const { createHash: checksum } = await import('node:crypto');
 for (const [clip, parts, hash] of [
+  ['micro.mp4',3,'2c4190dddb20ed5fc72bddcc519b3c44e0c1c9a531b2b46621088dee88e42304'],
   ['club-2027.mp4',3,'42113f1bbb57cee513871dc78ec169d0cc1c758c160145e77cf511e0fdd58ed9'],
   ['club.mp4',2,'f032ffafea536d70cc4cfe7a57040d8d4e862064f8e4094bee4bf136bfec1f1f'],
   ['voyage.mp4',2,'4b7fa8ccb773e06cd83f6b968ddac74117d6457e92db62393a4e362acd07fea2']
@@ -220,5 +221,6 @@ for (const [clip, parts, hash] of [
   }
   const bytes = Buffer.concat(buffers);
   if (checksum('sha256').update(bytes).digest('hex') !== hash) throw Error('Clip incomplet : ' + clip);
-  await writeFile(new URL('public-media/minuit/' + clip, output), bytes);
+  const folder = clip === 'micro.mp4' ? 'son' : 'minuit';
+  await writeFile(new URL('public-media/' + folder + '/' + clip, output), bytes);
 }

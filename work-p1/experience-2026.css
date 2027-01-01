@@ -177,3 +177,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
  .xp-bal-past img{display:none}
  .xp-bal-past .xp-bal-copy{padding-top:18px}
 }
+
+/* Le son du soir */
+.xp-world .xp-son{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);color:#ffe8bc;text-decoration:none;background:#18100d;border:1px solid #9a3a2a;border-radius:20px;overflow:hidden;text-align:left;margin:24px auto 0}
+.xp-son img{width:32%;height:auto;object-fit:cover;align-self:stretch}
+.xp-son-text{flex:1;display:grid;gap:6px;padding:20px 0}
+.xp-son-text small{color:#ff6449;letter-spacing:.095em;font-size:clamp(11px,1vw,14px);font-weight:850}
+.xp-son-text strong{font:900 clamp(28px,3.8vw,52px)/1.05 system-ui,sans-serif;letter-spacing:-.05em}
+.xp-son-cta{flex:none;padding:14px 18px;margin-right:24px;background:#ffe8bc;color:#19100d;border-radius:100px;font-weight:850;font-size:16px}
+.xp-son:hover .xp-son-cta{background:#fff}
+@media(max-width:850px){.xp-world .xp-son{display:grid;grid-template-columns:100%;justify-items:center;gap:0;text-align:center;padding-bottom:19px}.xp-son img{width:100%;height:auto}.xp-son-text{padding:16px 19px;font-size:16px}.xp-son-cta{margin:0}}
+@media(max-width:380px){.entete{gap:7px;padding-inline:11px}.entete .logo-petit{font-size:1.04rem}.entete .logo-petit .sigle-marque{width:26px;height:26px}.entete .bouton-petit{font-size:.84rem;padding:9px 10px}.entete .onglets{margin-inline:0}}

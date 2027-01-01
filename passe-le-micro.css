@@ -1,0 +1,53 @@
+@font-face{font-family:Affiche;src:url('/public-media/minuit/titre.ttf');font-display:swap}
+@font-face{font-family:Bloc;src:url('/public-media/minuit/club.ttf');font-display:swap}
+:root{color-scheme:dark;--red:#ff492f;--cream:#ffe8bc;--line:#4d3e35;--ink:#13100e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#ffefdb;background:radial-gradient(ellipse at 87% 22%,#37150f,transparent 45%),var(--ink);font:17px/1.53 Arial,sans-serif}
+.wrap{width:min(92%,1390px);margin:auto}
+header{background:#100d0b;border-bottom:1px solid var(--line)}
+.bar,.links{display:flex;align-items:center;gap:24px}
+.bar{min-height:74px}
+a,button,summary{color:inherit;cursor:pointer;text-underline-offset:5px}
+button{border:none;background:none;padding:0}
+a:hover,button:hover,summary:hover{color:var(--red)}
+:focus-visible{outline:3px solid white;outline-offset:4px}
+.logo{margin-right:auto;font:32px Affiche;text-decoration:none;text-transform:uppercase}
+.logo span,h1 em,blockquote em{color:var(--red);font-style:inherit}
+.logo span{font-size:.77em}
+.share,.listen,.links,.links button,.stamp,summary,.ina,.info{font:16px/1.4 Bloc,sans-serif}
+.share{border:1px solid var(--line);border-radius:50px;padding:8px 18px}
+.listen{text-decoration:none}
+.hero{display:grid;grid-template-columns:30fr 70fr;gap:5%;align-items:center;padding:clamp(34px,4.6vw,80px) 0}
+.stamp,.info{letter-spacing:.1em;color:var(--cream);font-size:clamp(12px,1vw,15px)}
+.stamp span{display:inline-block;width:11px;height:11px;background:var(--red);border-radius:100%;margin-right:5px}
+h1,h2,blockquote{font-family:Affiche,Impact,sans-serif;text-transform:uppercase;line-height:.9;color:var(--cream);font-weight:400}
+h1{font-size:min(7.5vw,117px);margin:21px 0 28px;transform:rotate(-3deg);transform-origin:left center}
+h1 em{font-size:1.28em}
+.note{margin:0 0 26px;max-width:37ch;font-size:clamp(17px,1.45vw,22px);line-height:1.36}
+.screen{position:relative;background:#0c0907;box-shadow:0 0 0 1px #ffdec043,0 16px 50px #100a0788}
+video{display:block;width:100%;aspect-ratio:16/9}
+#watch{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);white-space:nowrap;display:flex;align-items:center;gap:10px;font:18px Bloc;padding:13px 23px;border:2px solid var(--cream);border-radius:40px;color:var(--cream);background:#100d0b;box-shadow:0 4px 14px #0007}
+#watch span{font:16px Arial;color:var(--red)}
+#watch:hover{color:black;background:var(--cream)}
+.links{position:relative;margin:20px 0 0;justify-content:space-between}
+.links button{text-decoration:underline;text-underline-offset:5px}
+audio{margin-top:15px;width:100%}
+#state:not(:empty){font:16px Bloc;color:var(--cream);margin-top:16px}
+.credits{border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:9%;padding:48px 0}
+blockquote{font-size:clamp(41px,4.6vw,74px);margin:0;line-height:.99}
+h2{font-size:clamp(32px,3vw,54px);line-height:1.02;margin:0}
+summary,.ina{color:var(--cream)}
+summary{padding:10px 0}
+.origin p,.words>p,small,footer{color:#d2c2b5}
+small{display:block;margin-top:8px}
+footer{padding:26px 0 45px;font-size:14px;max-width:98ch}
+@media(max-width:850px){
+.bar{gap:15px;min-height:61px}.hero,.credits{grid-template-columns:100%;gap:24px}.hero{padding:32px 0 26px}.note{max-width:58ch;margin:0}.info{margin-top:16px}h1{font-size:clamp(44px,13vw,88px);white-space:nowrap;margin:10px 0 21px;transform:rotate(-2deg)}h1 br{display:none}h1 em{font-size:1em;padding-left:.16em}.credits{padding:30px 0}
+}
+@media(max-width:550px){
+.bar{gap:10px}.share,.listen{font-size:13px}.logo{font-size:25px}.share{padding:7px 10px}.links,.links button{font-size:clamp(12px,3.55vw,16px)}.links{gap:7px;margin:14px 0 0}.note{font-size:16px}.info{display:none}#watch{font-size:15px;padding:8px 12px;top:69%}#watch span{font-size:12px}.hero{gap:20px}h1{font-size:13vw}
+}
+@media(max-width:370px){.listen{display:none}}
+#watch span{font-size:0;width:0;height:0;border-left:13px solid var(--red);border-top:8px solid transparent;border-bottom:8px solid transparent}
+@media(max-width:550px){#watch{top:80%}}
