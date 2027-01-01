@@ -5,7 +5,8 @@ const rand=n=>Math.floor(Math.random()*n);
 const pad=n=>String(n).padStart(2,'0');
 const minuit='/public-media/minuit/';
 const songs=[
- ['Passe le micro','Le son du soir • Dub et hip-hop','/public-media/son/micro.mp4','2:20','/public-media/son/affiche.webp','/public-media/son/micro.vtt'],
+ ['Passe le micro','Hommage • JoeyStarr en archive','/public-media/vague/hommage.mp4','2:20','/public-media/son/affiche.webp','/public-media/vague/hommage.vtt'],
+ ['Passe le micro','Première version • Dub et hip-hop','/public-media/son/micro.mp4','2:20','/public-media/son/affiche.webp','/public-media/son/micro.vtt'],
  ['À fleur de basse','Club Duck • Le nouveau clip','club-2027.mp4','3:40'],
  ['Le Fil rouge','Dream Psy Dub • Version longue','fil-rouge.mp3','10:00'],
  ['Voyage dub psychédélique','Vertical • 9:16','voyage.mp4','0:36'],
@@ -23,7 +24,8 @@ const songs=[
  ['Le mystère de ThoFou','Fiction audio','/media/mystere-thofou.mp3','1:00','/media/noel-thofou.webp'],
  ['IA ou PAS IA ?','Le film','/media/le-film.mp4','1:09','/media/le-film.webp','/media/le-film.vtt'],
  ['Dans le studio','Coulisses','/media/studio-demo.mp4','0:17','/media/studio-poster.webp','/media/studio-demo.vtt'],
- ['Passe le micro','Le son du soir • Version audio','/public-media/son/micro.mp3','2:20','/public-media/son/affiche.webp'],
+ ['Passe le micro','Hommage • Version audio','/public-media/vague/hommage.mp3','2:20','/public-media/son/affiche.webp'],
+ ['Passe le micro','Première version • Audio','/public-media/son/micro.mp3','2:20','/public-media/son/affiche.webp'],
  ['Les Sept Étincelles','À l’atelier • Sans son','/media/atelier-avent/les-sept-etincelles-atelier.mp4','0:22','/media/noel-thofou.webp']
 ].map(([title,version,file,time,poster,captions],i)=>({title,version,file:file.startsWith('/')?file:minuit+file,time,poster:poster||minuit+(title==='À fleur de basse'?'cover.webp':'les-djs.webp'),captions,i,type:file.endsWith('mp4')?'Clip':'Son'}));
 const media=$('media');

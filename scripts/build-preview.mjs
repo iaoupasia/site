@@ -210,6 +210,7 @@ await buildEditorial(output);
 const { readFile: readPart } = await import('node:fs/promises');
 const { createHash: checksum } = await import('node:crypto');
 for (const [clip, parts, hash] of [
+  ['hommage.mp4',3,'31d13d77ba7ba5fe9d6ddcd76a55450c3ebb866b4654c33f07cf8e9e3d4114b4'],
   ['micro.mp4',3,'2c4190dddb20ed5fc72bddcc519b3c44e0c1c9a531b2b46621088dee88e42304'],
   ['club-2027.mp4',3,'42113f1bbb57cee513871dc78ec169d0cc1c758c160145e77cf511e0fdd58ed9'],
   ['club.mp4',2,'f032ffafea536d70cc4cfe7a57040d8d4e862064f8e4094bee4bf136bfec1f1f'],
@@ -221,6 +222,6 @@ for (const [clip, parts, hash] of [
   }
   const bytes = Buffer.concat(buffers);
   if (checksum('sha256').update(bytes).digest('hex') !== hash) throw Error('Clip incomplet : ' + clip);
-  const folder = clip === 'micro.mp4' ? 'son' : 'minuit';
+  const folder = clip === 'hommage.mp4' ? 'vague' : clip === 'micro.mp4' ? 'son' : 'minuit';
   await writeFile(new URL('public-media/' + folder + '/' + clip, output), bytes);
 }
